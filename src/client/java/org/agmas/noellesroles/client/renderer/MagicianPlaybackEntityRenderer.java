@@ -170,8 +170,21 @@ public class MagicianPlaybackEntityRenderer extends LivingEntityRenderer<Magicia
             int light
     ) {
         this.model = this.resolvePlaybackModel(entity);
-        this.setModelPose(entity);
-        super.render(entity, entityYaw, tickDelta, matrices, vertexConsumers, light);
+        /*
+         * FA+Player 等 EMF 动作模型使用实体级 is_riding 判断坐姿，而皮套为了保持逐帧回放坐标，
+         * 不会真的骑上 Wathe 的 SeatEntity。只在完整渲染调用内暴露录制乘坐状态，可以同时覆盖：
+         * 1. LivingEntityRenderer 写入 PlayerEntityModel.riding 的原版路径；
+         * 2. EMF/JEM 主模型的 is_riding 表达式；
+         * 3. 护甲等同一渲染调用中的 EMF 特性模型。
+         * finally 必须无条件清理临时状态，避免资源包或其它 feature 渲染异常后影响实体 tick 与后续帧。
+         */
+        entity.beginReplaySittingRender();
+        try {
+            this.setModelPose(entity);
+            super.render(entity, entityYaw, tickDelta, matrices, vertexConsumers, light);
+        } finally {
+            entity.endReplaySittingRender();
+        }
     }
 
     /**
@@ -195,10 +208,15 @@ public class MagicianPlaybackEntityRenderer extends LivingEntityRenderer<Magicia
     public Vec3d getPositionOffset(MagicianPlaybackEntity entity, float tickDelta) {
         Vec3d originalOffset = super.getPositionOffset(entity, tickDelta);
         PlayerEntityModel<MagicianPlaybackEntity> playbackModel = this.resolvePlaybackModel(entity);
-        if (!usesEmfCustomModel(playbackModel)) {
+        if (!usesEmfCustomModel(playbackModel) || entity.isInPose(net.minecraft.entity.EntityPose.SLEEPING)) {
             return originalOffset;
         }
 
+        /*
+         * 下面两模型像素的基线只用于修正 FA+Player 的站立与蹲姿骨骼。
+         * 原版玩家睡眠 renderer 不添加垂直 position offset；若睡眠仍套用站立基线，
+         * 整个横躺模型会被额外抬高 2 / 16 方块，表现为悬浮在床面上。
+         */
         float sneakingOffset = entity.isInSneakingPose() ? PLAYER_SNEAKING_POSITION_OFFSET : 0.0F;
         double verticalOffset = entity.getScale()
                 * (EMF_PLAYER_STANDING_ALIGNMENT_OFFSET + sneakingOffset);

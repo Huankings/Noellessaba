@@ -149,6 +149,16 @@ public class MagicianPlaybackEntity extends LivingEntity {
     /** 原版 PlayerEntity 的前后步幅振幅；LivingEntity 没有这两个玩家专属字段，因此在皮套侧复刻。 */
     private float prevCapeStrideDistance;
     private float capeStrideDistance;
+    /**
+     * 仅在客户端渲染当前皮套的调用栈内为真，使 EMF 的 {@code is_riding} 能读取录制帧中的乘坐状态。
+     *
+     * <p>皮套必须继续按录制坐标逐帧移动，不能真的骑上 Wathe 的 SeatEntity；否则载具会接管乘客位置，
+     * 并且 SeatEntity 还会按所在方块和乘客状态自行销毁。另一方面，FA+Player 等 EMF 动作资源包读取的是
+     * 实体级 {@link #hasVehicle()}，而不是玩家模型上的 {@code riding} 字段。因此渲染器只在
+     * {@code LivingEntityRenderer#render} 的调用期间打开这个上下文，渲染结束后立即关闭，避免客户端 tick、
+     * 服务端交互、碰撞或其它游戏逻辑误以为皮套拥有一个实际不存在的载具。</p>
+     */
+    private boolean replaySittingRenderContext;
 
     public MagicianPlaybackEntity(EntityType<? extends LivingEntity> entityType, World world) {
         super(entityType, world);
@@ -246,6 +256,33 @@ public class MagicianPlaybackEntity extends LivingEntity {
 
     public boolean isReplaySitting() {
         return this.dataTracker.get(REPLAY_SITTING);
+    }
+
+    /**
+     * 开启本次渲染调用的临时乘坐语义。
+     *
+     * <p>该方法只能由皮套渲染器配合 {@code try/finally} 使用；是否真正报告乘坐仍由当前录制帧的
+     * {@link #isReplaySitting()} 决定，所以普通站立帧不会被错误识别为坐姿。</p>
+     */
+    public void beginReplaySittingRender() {
+        this.replaySittingRenderContext = true;
+    }
+
+    /** 清除渲染期临时乘坐语义，防止状态泄漏到渲染以外的实体逻辑。 */
+    public void endReplaySittingRender() {
+        this.replaySittingRenderContext = false;
+    }
+
+    /**
+     * 在渲染期把录制到的乘坐状态暴露给原版 renderer 与 EMF 表达式。
+     *
+     * <p>真实载具关系始终优先保留；录制坐姿只在渲染上下文内作为视觉状态补充。这样
+     * FA+Player 的 {@code var.sit = if(is_riding, 1, 0)} 可以得到与录制玩家相同的输入，
+     * 同时 {@link #getVehicle()} 在正常游戏逻辑中仍保持真实、可空的原版语义。</p>
+     */
+    @Override
+    public boolean hasVehicle() {
+        return super.hasVehicle() || (this.replaySittingRenderContext && this.isReplaySitting());
     }
 
     public void setReplayUseState(boolean usingItem, @Nullable Hand activeHand) {
@@ -452,7 +489,18 @@ public class MagicianPlaybackEntity extends LivingEntity {
      */
     @Override
     public void tick() {
+        /*
+         * 睡眠姿态、步态、披风与 EMF 变量仍完整执行原版 LivingEntity.tick()；这里只保存 tick 开始时
+         * 的回放锚点，并在 tick 结束后丢弃睡眠物理或自动起床造成的临时位置变化。这样既不会让皮套
+         * 在两次服务端轨迹帧之间下沉/弹回，也不会修改上床前后任何动作状态或资源包动画历史。
+         */
+        boolean lockSleepingPosition = this.isSleeping()
+                || this.isInPose(net.minecraft.entity.EntityPose.SLEEPING);
+        net.minecraft.util.math.Vec3d sleepingPlaybackPosition = lockSleepingPosition ? this.getPos() : null;
         super.tick();
+        if (sleepingPlaybackPosition != null) {
+            this.setPosition(sleepingPlaybackPosition);
+        }
         this.noClip = true;
         this.setNoGravity(true);
         this.fallDistance = 0.0f;
