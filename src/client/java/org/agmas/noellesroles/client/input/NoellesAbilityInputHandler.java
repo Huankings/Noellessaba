@@ -24,6 +24,7 @@ public final class NoellesAbilityInputHandler {
                 || client.player == null) {
             return;
         }
+        if (org.agmas.noellesroles.client.roles.medium.MediumClient.ability(client)) return;
         if (VultureAbilityInputHandler.handleAbility(client)) {
             return;
         }

@@ -36,6 +36,7 @@ public final class NoellesClientResetHandler {
     }
 
     public static void reset() {
+        org.agmas.noellesroles.client.roles.medium.MediumClient.reset();
         NoellesAppearanceClientState.reset();
         InsaneObserverClientState.reset();
         CowardClientEffects.reset();

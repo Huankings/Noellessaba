@@ -29,6 +29,7 @@ public final class NoellesInventoryButtons {
     }
 
     public static void register() {
+        org.agmas.noellesroles.client.ui.roles.medium.MediumInventoryButtons.register();
         SwapperInventoryButtons.register();
         ThiefInventoryButtons.register();
         MorphlingInventoryButtons.register();

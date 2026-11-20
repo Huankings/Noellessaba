@@ -9,6 +9,14 @@ import net.minecraft.util.Identifier;
  * 拆出来后，记录事件的业务代码和注册 formatter 的代码可以共享同一份定义。</p>
  */
 public final class NoellesEventIds {
+    public static final Identifier MEDIUM_ALIVE_EVENT = NoellesRolesCore.id("medium_alive");
+    public static final Identifier MEDIUM_SENT_EVENT = NoellesRolesCore.id("medium_sent");
+    public static final Identifier MEDIUM_IGNORED_EVENT = NoellesRolesCore.id("medium_ignored");
+    public static final Identifier MEDIUM_ACCEPTED_EVENT = NoellesRolesCore.id("medium_accepted");
+    public static final Identifier MEDIUM_TRANSITION_OFFLINE_EVENT = NoellesRolesCore.id("medium_transition_offline");
+    public static final Identifier MEDIUM_POSSESSED_EVENT = NoellesRolesCore.id("medium_possessed");
+    public static final Identifier MEDIUM_PASSIVE_EVENT = NoellesRolesCore.id("medium_passive");
+    public static final Identifier MEDIUM_ACTIVE_EVENT = NoellesRolesCore.id("medium_active");
     /** 酸液托盘扩展效果 id。 */
     public static final Identifier KILLER_QUEEN_ACID_TRAY_EFFECT = NoellesRolesCore.id("killer_queen_acid");
     /** 酸液拿取后添加杀手皇后标记。 */

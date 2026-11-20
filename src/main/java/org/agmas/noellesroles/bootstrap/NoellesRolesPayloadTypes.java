@@ -47,6 +47,10 @@ public final class NoellesRolesPayloadTypes {
     }
 
     public static void register() {
+        PayloadTypeRegistry.playC2S().register(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID, org.agmas.noellesroles.packet.role.medium.MediumActionC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumStateS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumStateS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumAppearanceS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumAppearanceS2C.CODEC);
+        PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumRosterS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumRosterS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(ThiefAllaySummonC2SPacket.ID, ThiefAllaySummonC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(MorphC2SPacket.ID, MorphC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(AbilityC2SPacket.ID, AbilityC2SPacket.CODEC);

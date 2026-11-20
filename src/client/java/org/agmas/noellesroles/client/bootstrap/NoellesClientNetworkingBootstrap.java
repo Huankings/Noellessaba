@@ -12,6 +12,7 @@ public final class NoellesClientNetworkingBootstrap {
     }
 
     public static void register() {
+        org.agmas.noellesroles.client.roles.medium.MediumClient.registerPackets();
         SpiritualistClientController.init();
         ClientPlayNetworking.registerGlobalReceiver(SpiritualistPossessionViewS2CPacket.ID, (payload, context) ->
                 context.client().execute(() -> SpiritualistClientController.handlePossessionViewPacket(payload)));

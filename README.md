@@ -206,6 +206,7 @@ src/main/owned-resources/roles/rememberer/assets/noellesroles/
 - 酒保（`bartender`）
 - 风灵师（`winder`）
 - 灵术师（`spiritualist`）
+- 灵媒（`medium`）
 - 接线员（`operator`）
 - 大嗓门（`noisemaker`）
 - 巫毒师（`voodoo`）
@@ -265,6 +266,7 @@ src/main/owned-resources/roles/rememberer/assets/noellesroles/
 - 酒保：`BartenderPlayerComponent` 追踪防御瓶充能和护甲，`BartenderDeathProtectionHandler` 把护甲当一次免死，`DefenseVialApplyMixin`、`PoisonToHealsMixin` 和 `CocktailItemMixin` 改酒和毒的处理。
 - 风灵师：`WinderPlayerComponent` 记录已选目标和漂浮状态，`WinderAbility` 开关漂浮，`WinderTargetAbility` 负责选人，`WindMarkPlayerComponent` 负责风印记，`WinderShopHandler` 卖风弹和风印。
 - 灵术师：`SpiritualistAbility` 一枚 G 键分出“出窍 / 附身 / 结束”几种行为，`SpiritualistPlayerComponent` 是主状态中心，`SpiritualistHostComponent` 保存被附身者状态，`SpiritualistManager` 负责控制输入、视角、回写背包、语音转发和结束冷却，`SpiritualistDeathProtectionHandler` 负责免死；脱体本体的玩家碰撞通过 Wathe `PlayerCollisionApi` 返回 `NO_COLLISION`，附身本体的不可见/不可选中/不可交互通过 `TargetVisibilityApi` 处理，只有原版投射物命中仍保留一个窄 mixin 兜底。
+- 灵媒：`MediumManager` 驱动邀请、7 秒过渡、控制权交接和幂等解除；`MediumBody` 负责借用/归还背包、心情、毒、体力和物品冷却；`MediumRules` 通过 Wathe `PlayerParticipationApi` 将有效职业临时解析为平民，但保留原始职业供结算，并把任务收益归给灵媒；`MediumRewind` 原子保存附身会话并防止回溯只恢复一方；`MediumReplay` 登记申请、接受、接管、解除和替死回放。常量集中在 `MediumConstants`，客户端选人、HUD、外观与网络状态分别位于 `client/ui/roles/medium`、`client/roles/medium` 和 `packet/role/medium`。
 - 接线员：`OperatorAbility`、`OperatorPlayerComponent` 和 `OperatorCommunicationManager` 负责把两个人接通或把某个人广播出去，持续时间、成功冷却和失败冷却都在 `OperatorConstants`。
 - 大嗓门：`NoisemakerGlowC2SPacket` 点亮目标，`NoisemakerPlayerComponent` 管主动技能冷却，`NoisemakerGlowTargetComponent` 负责追踪发光结束并补回放事件，`NoisemakerBodySpawnHandler` 让自己死亡后的尸体也会发光。
 - 巫毒师：`VoodooTargetAbility` 负责选人，`VoodooDeathHandler` 在 `DeathApi` 死亡流程里把目标一起杀掉；默认配置下只有“有击杀者的死亡”会触发，是否允许自然死亡触发由 `voodooNonKillerDeaths` 控制。
@@ -1071,3 +1073,17 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 `PartyAnimalTargetHud` 使用 `Placement.ABOVE_NAME` 且保持与名字相同字号；其它能力提示按
 `Placement.BELOW_COHORT` 统一排版。新增关系行应继续按职业/词条拆分 handler，由客户端 bootstrap
 负责注册顺序，不要恢复旧的固定坐标 `registerExtraHud` 实现。
+
+## 灵媒附身与临时参与者
+
+灵媒服务端状态机由 `MediumManager` 保存，阶段为 `INVITED -> TRANSITION -> POSSESSED -> IDLE`。C2S 只提交选中 UUID 或当前会话号；服务端重新验证开局名单、`isPlayerAliveAndSurvival` / `isPlayerSpectatingOrCreative`、Wathe 正式死亡标记、时间狭缝、冷却、双方在线和会话占用。Wathe `PlayerLifeStateComponent.isRoundDead()` 用于区分实际死亡者与管理员临时旁观者，不能只用 spectator 模式推断死者；该标记由 Wathe `TimekeeperSnapshots` 一并捕获与恢复。
+
+接管不是灵术师那种把输入转写给宿主的附身：被召唤者变为 Adventure 控制者，灵媒成为 Wathe 特殊存活的锁视角观察者；旁观者看到的外观/名字使用灵媒身份。灵媒真实角色表不变，接管灵魂的 `getRole(...)` 暂时解析为 `WatheRoles.CIVILIAN`；`getAssignedRole(...)` 保留身份快照。Wathe `PlayerParticipationApi` 让这组控制关系只计灵媒的一个胜负席位、镜像方停止心情 tick、锁定相机、关闭代理商店/被动收入，并把当前控制者完成的任务收益与完成回放归给灵媒。账号金币仍属于各自 UUID，不随借用背包交换。
+
+身体库存以移交而非复制方式交接，解除时返还实际剩余内容；心情任务在当前控制者和观察者之间镜像，观察者不另行派发或完成任务。恋人配对与关联词条在接受时清理；影子小丑配对解除但保留已有待处理死亡；其它原词条在会话期间暂停，结束时恢复。死者离线、灵媒离线/死亡、灵魂替死、主动解除、回合结束均进入同一幂等收尾入口。语音与聊天通过服务端双方过滤，不能只拦客户端发送。
+
+代理身体受到确认致死伤害时，灵媒侧在 `DeathApi` 标记 `DeathContext.markProxyDeath()`：Wathe 保留正式死亡记录和死者频道处理，但不生成代理尸体、不掉落代理库存、不发默认击杀奖励、不增加平民死亡加时。`confirmedDeath()` 对代理死亡为 false；其它 `DeathApi` handler 仍会运行，任何职业真实击杀奖励都要再检查该标记。灵媒自身死亡不是代理死亡，继续使用普通 DeathApi 与时间狭缝流程。
+
+结算前使用 Wathe `GameEvents.BEFORE_ROUND_END_SNAPSHOT` 解除会话，确保 RoundEndData 中灵魂仍显示原始职业并标记死亡、灵媒恢复为正常 Adventure；停局/管理员直接结束另外由 `BEFORE_GAME_STOP` 清理。时间回溯通过 `MediumRewind` 将会话、身体归属和双方快照作为一组恢复：participant id 使用 `noellesroles:medium_sessions`，生命周期 listener 使用不同的 `noellesroles:medium_rewind_listener`；两类注册共享唯一 ID 命名空间，不能复用同一个 id。发出但未接受的邀请在回溯开始时作废；已附身的双方保护资格联动，禁止只回滚一方或把借用物品栏复制成两份。此参与者数据是灵媒机制专属，不应改成把整个 `GameWorldComponent` 纳入快照。
+
+联机回归至少覆盖：死者和灵媒在邀请、过渡、接管、解除各阶段掉线/重连；双方分别死亡；代理刀击与 Wathe 环境伤害；任务/经济仅结算一次；原阵营胜负和 RoundEndData；恋人、影子小丑绑定；结算快照与管理员直接停局；回溯双方均受保护、均不受保护及历史帧只有一侧处于附身的情况；聊天/空间语音/语音组隔离。

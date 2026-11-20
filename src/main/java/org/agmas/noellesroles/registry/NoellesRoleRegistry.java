@@ -22,6 +22,7 @@ import org.agmas.noellesroles.roles.kidnapper.KidnapperConstants;
 import org.agmas.noellesroles.roles.killer_queen.KillerQueenConstants;
 import org.agmas.noellesroles.roles.licensed_villain.LicensedVillainConstants;
 import org.agmas.noellesroles.roles.lich.LichConstants;
+import org.agmas.noellesroles.roles.medium.MediumConstants;
 import org.agmas.noellesroles.roles.vecna.VecnaConstants;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
 import org.agmas.noellesroles.roles.magician.MagicianConstants;
@@ -55,6 +56,8 @@ public final class NoellesRoleRegistry {
 /**
  * 好人：存活到最后即可胜利
  */
+    //灵媒(好人)：可以让死者玩家附身自己，附身状态受到普通伤害会让灵魂抵消并且让自己解除被附身状态
+    public static final Role MEDIUM = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.MEDIUM_ID,MediumConstants.ROLE_COLOR, true, false, Role.MoodType.REAL,WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //天使(好人)：自身san值下降速度减缓一半，可安抚周围人san值不掉一段时间，可保护其中一个玩家，在该玩家被伤害的时候牺牲自己而保护别人
     public static final Role ANGEL = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.ANGEL_ID, new Color(236, 220, 239).getRGB(), true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //记者(好人)：有便条和撬棍

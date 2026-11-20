@@ -112,6 +112,19 @@ public class TimekeeperWorldComponent implements AutoSyncedComponent, ServerTick
         this.rewinding = true;
         this.protectedPlayers.clear();
         collectConsumedProtectionPlayers(player.getServerWorld());
+        org.agmas.noellesroles.roles.medium.MediumRewind.includeCurrentPartners(player.getServerWorld(), this.protectedPlayers);
+        // 遇到只有单方能恢复的灵媒历史帧，停在相邻的完整帧，避免拆开借用库存。
+        for (int i = this.playbackCursor; i >= this.targetIndex; i--) {
+            if (!org.agmas.noellesroles.roles.medium.MediumRewind.canRestoreFrame(player.getServerWorld(),
+                    this.snapshots.get(i).mediumSessionState(), this.protectedPlayers)) {
+                if (i == this.playbackCursor) {
+                    this.snapshots.add(TimekeeperSnapshots.capture(player.getServerWorld()));
+                    this.playbackCursor++;
+                }
+                this.targetIndex = i + 1;
+                break;
+            }
+        }
         freezeUnprotectedPlayers(player.getServerWorld());
         /*
          * 外部职业需要在历史帧开始播放后暂停自己的静态 Map、延迟任务和自定义实体

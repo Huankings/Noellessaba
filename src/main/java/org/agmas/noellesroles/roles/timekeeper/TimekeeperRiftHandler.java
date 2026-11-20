@@ -298,7 +298,8 @@ public final class TimekeeperRiftHandler {
         if (player == null || TimekeeperPlayerComponent.KEY.get(player).isInTimeRift()) {
             return false;
         }
-        return GameFunctions.isPlayerAliveAndSurvival(player);
+        return GameFunctions.isPlayerAliveAndSurvival(player)
+                && dev.doctor4t.wathe.api.PlayerParticipationApi.countsForVictory(player);
     }
 
     private static boolean hasKnownNoellesVictoryBlocker(

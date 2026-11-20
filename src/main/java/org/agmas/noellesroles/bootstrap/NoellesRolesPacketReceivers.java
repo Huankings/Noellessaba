@@ -95,6 +95,8 @@ public final class NoellesRolesPacketReceivers {
     }
 
     public static void register() {
+        ServerPlayNetworking.registerGlobalReceiver(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID,
+                (payload, context) -> context.server().execute(() -> org.agmas.noellesroles.roles.medium.MediumManager.handle(context.player(), payload)));
         ServerPlayNetworking.registerGlobalReceiver(ThiefAllaySummonC2SPacket.ID, (payload, context) -> context.server().execute(() -> {
             if (shouldBlockTimeRiftAction(context.player())) {
                 return;

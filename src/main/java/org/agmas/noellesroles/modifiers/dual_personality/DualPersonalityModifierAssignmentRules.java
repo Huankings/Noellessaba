@@ -21,6 +21,8 @@ public final class DualPersonalityModifierAssignmentRules {
             return;
         }
         initialized = true;
+        ModifierAssignmentApi.registerModifierExcludesRole(NoellesRolesCore.id("medium_excludes_dual_personality"),
+                0, org.agmas.noellesroles.registry.NoellesModifierRegistry.DUAL_PERSONALITY, org.agmas.noellesroles.registry.NoellesRoleRegistry.MEDIUM);
 
         ModifierAssignmentApi.registerBeforeAssignmentHandler(
                 NoellesRolesCore.id("dual_personality_refresh_modifier_limit"),

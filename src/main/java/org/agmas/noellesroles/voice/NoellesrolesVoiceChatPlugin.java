@@ -93,6 +93,7 @@ public class NoellesrolesVoiceChatPlugin implements VoicechatPlugin {
     public void paranoidEvent(MicrophonePacketEvent event) {
         VoicechatServerApi api = event.getVoicechat();
         ServerPlayerEntity spectator = resolveServerPlayer(event.getSenderConnection());
+
         if (spectator == null) {
             return;
         }
@@ -424,6 +425,11 @@ public class NoellesrolesVoiceChatPlugin implements VoicechatPlugin {
     }
 
     private boolean shouldBlockVoiceBetween(ServerPlayerEntity sender, ServerPlayerEntity receiver) {
+        boolean senderAttached = org.agmas.noellesroles.roles.medium.MediumManager.blocksCommunication(sender.getUuid());
+        boolean receiverAttached = org.agmas.noellesroles.roles.medium.MediumManager.blocksCommunication(receiver.getUuid());
+        // 附身双方与存活玩家双向隔音，但仍允许旁观/创造玩家听见他们的语音。
+        if ((senderAttached && !GameFunctions.isPlayerSpectatingOrCreative(receiver))
+                || (receiverAttached && !GameFunctions.isPlayerSpectatingOrCreative(sender))) return true;
         /*
          * 回溯/狭缝期间没有保护的玩家既不能发声，也不能听见外界语音。
          * 这里必须同时检查 sender 与 receiver：有些语音包可能不是从 MicrophonePacketEvent

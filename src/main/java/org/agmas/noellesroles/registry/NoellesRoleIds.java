@@ -9,6 +9,7 @@ import net.minecraft.util.Identifier;
  * 这样后续新增职业时，可以先在这里登记 id，再去对应注册类里决定阵营和属性。</p>
  */
 public final class NoellesRoleIds {
+    public static final Identifier MEDIUM_ID = NoellesRolesCore.id("medium");
     public static final Identifier JESTER_ID = NoellesRolesCore.id("jester");
     public static final Identifier MORPHLING_ID = NoellesRolesCore.id("morphling");
     public static final Identifier CONDUCTOR_ID = NoellesRolesCore.id("conductor");

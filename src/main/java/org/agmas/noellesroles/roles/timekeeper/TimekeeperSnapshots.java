@@ -114,6 +114,7 @@ import org.agmas.noellesroles.roles.thief.ThiefAllayEntity;
 import org.agmas.noellesroles.roles.thief.ThiefPlayerComponent;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.ladysnake.cca.api.v3.component.Component;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 
@@ -549,6 +550,11 @@ public final class TimekeeperSnapshots {
             return playerSnapshot != null && playerSnapshot.isPlayableAlive();
         }
 
+        /** 扩展用已捕获的元数据判断一组玩家的快照能否原子恢复。 */
+        public @Nullable NbtCompound mediumSessionState() {
+            return this.participantWorldData.get(org.agmas.noellesroles.roles.medium.MediumRewind.ID.toString());
+        }
+
         public void apply(@NotNull ServerWorld world, @NotNull Set<UUID> protectedPlayers, boolean syncClientState) {
             RegistryWrapper.WrapperLookup registryLookup = world.getRegistryManager();
 
@@ -773,6 +779,7 @@ public final class TimekeeperSnapshots {
         private final boolean aliveAndSurvival;
         private final GameMode gameMode;
         private final boolean aliveOverride;
+        private final boolean roundDead;
         private final boolean invisible;
         private final boolean noGravity;
         private final boolean noClip;
@@ -800,6 +807,7 @@ public final class TimekeeperSnapshots {
 
             NbtCompound lifeStateData = captureComponent(PlayerLifeStateComponent.KEY, player, registryLookup);
             this.aliveOverride = lifeStateData.getBoolean(ALIVE_IN_NON_SURVIVAL_MODE_KEY);
+            this.roundDead = lifeStateData.getBoolean("RoundDead");
 
             this.invisible = player.isInvisible();
             this.noGravity = player.hasNoGravity();
@@ -829,6 +837,7 @@ public final class TimekeeperSnapshots {
             this.aliveAndSurvival = other.aliveAndSurvival;
             this.gameMode = other.gameMode;
             this.aliveOverride = other.aliveOverride;
+            this.roundDead = other.roundDead;
             this.invisible = other.invisible;
             this.noGravity = other.noGravity;
             this.noClip = other.noClip;
@@ -880,6 +889,7 @@ public final class TimekeeperSnapshots {
                 }
             }
 
+            PlayerLifeStateComponent.KEY.get(player).setRoundDead(this.roundDead);
             player.teleport(player.getServerWorld(), this.position.x, this.position.y, this.position.z, this.yaw, this.pitch);
             player.setVelocity(this.velocity);
             player.velocityModified = true;

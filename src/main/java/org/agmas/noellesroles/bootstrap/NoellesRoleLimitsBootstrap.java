@@ -25,6 +25,7 @@ public final class NoellesRoleLimitsBootstrap {
     }
 
     public static void initStaticLimits() {
+        Harpymodloader.setRoleMaximum(NoellesRoleIds.MEDIUM_ID, org.agmas.noellesroles.roles.medium.MediumConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.CONDUCTOR_ID, 1);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.EXECUTIONER_ID, 1);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.VULTURE_ID, 1);

@@ -35,6 +35,7 @@ public final class NoellesClientInputBootstrap {
         JasonInputRules.register();
         ViolatorInputRules.register();
         DualPersonalityInputRules.register();
+        org.agmas.noellesroles.client.roles.medium.MediumClient.registerInput();
         NoellesWeaponActionRules.register();
     }
 }

@@ -119,6 +119,7 @@ public final class NoellesRolesBootstrap {
         NoellesRolesRoundEndBootstrap.init();
         NoellesRolesMoodTaskBootstrap.init();
         NoellesRolesBlackoutBootstrap.init();
+        org.agmas.noellesroles.roles.medium.MediumManager.init();
         TimekeeperCommunicationManager.init();
         SpiritualistManager.init();
         SpiritualistCommunicationManager.init();

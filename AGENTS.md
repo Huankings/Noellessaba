@@ -28,6 +28,10 @@
 - `wathe/src/main/java/dev/doctor4t/wathe/api/stamina/PlayerStaminaApi.java`
 - `wathe/src/main/java/dev/doctor4t/wathe/api/mood/PlayerMoodTypeApi.java`
 - `wathe/src/main/java/dev/doctor4t/wathe/api/round/RoundEndFactionApi.java`
+- `wathe/src/main/java/dev/doctor4t/wathe/api/PlayerParticipationApi.java`：临时控制者的有效职业、胜负席位、商店、心情 tick、相机和任务收益归属。
+- `wathe/src/main/java/dev/doctor4t/wathe/api/death/DeathContext.java`：分阶段死亡上下文及代理死亡标记。
+- `wathe/src/main/java/dev/doctor4t/wathe/api/event/GameEvents.java`：包括结算快照读取前与停局/大厅重置前的收尾时序。
+- `wathe/src/main/java/dev/doctor4t/wathe/cca/PlayerLifeStateComponent.java`：特殊存活授权、验尸死亡与本局正式死亡标记。
 - `wathe/src/main/java/dev/doctor4t/wathe/api/movement/PlayerMovementApi.java`
 - `wathe/src/main/java/dev/doctor4t/wathe/api/client/tooltip/ItemTooltipApi.java`
 - `wathe/README_ITEM_TOOLTIP_API.md`
@@ -83,6 +87,14 @@
 - `src/main/java/org/agmas/noellesroles/roles/timekeeper/TimekeeperRiftHandler.java`：时间狭缝入口、动态失效检测、以及排除狭缝玩家后的胜利收束判断。
 - `src/main/java/org/agmas/noellesroles/roles/timekeeper/TimekeeperSnapshots.java`：时停者回溯的玩家 / 世界组件快照白名单和恢复逻辑；新增运行态组件后必须检查这里。
 - `src/main/java/org/agmas/noellesroles/roles/timekeeper/TimekeeperWorldStateSnapshot.java`：时停者回溯覆盖的门、火等可控世界状态。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumManager.java`：灵媒申请、过渡、身体接管、掉线/死亡/停局收尾的服务端状态机。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumBody.java`：灵媒身体库存、心情、毒、体力、物品冷却快照和转移。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumRules.java`：原身份权限暂停、Wathe 临时参与规则、任务过滤和代理死亡接入。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumRewind.java`：灵媒会话的 TimekeeperSnapshotParticipant / RewindListener，保证双方作为同一历史状态恢复；快照 participant id 和 listener id 必须不同，因为 Wathe 对所有扩展回溯注册共用一个唯一 ID 空间。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumReplay.java`：灵媒申请、接受、接管和解除事件的回放格式化注册。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumConstants.java`：灵媒冷却、过渡、HUD 和传输限制；新增玩法数值需附中文常量注释。
+- `src/client/java/org/agmas/noellesroles/client/roles/medium/MediumClient.java`：灵媒阶段、参赛名单和接管外观的客户端缓存与输入规则。
+- `src/client/java/org/agmas/noellesroles/client/roles/medium/MediumStatusHud.java`、`src/client/java/org/agmas/noellesroles/client/ui/roles/medium/MediumInventoryButtons.java`：灵媒状态 HUD 与背包头像选择。
 - `src/main/java/org/agmas/noellesroles/ModItems.java`
 - `src/main/java/org/agmas/noellesroles/NoellesRolesShops.java`
 - `src/main/java/org/agmas/noellesroles/shop/NoellesRolesShopBootstrap.java`
@@ -166,6 +178,7 @@ NoellesRoles 的职业 / 词条运行时资源在源码中按所有者拆分，�
 - 接线员：`roles/operator`，参考双人选择、语音/聊天桥接、持续状态、回放。
 - 魔术师：`roles/magician`，参考复杂状态机、播放实体、动作记录、强制清理、回放。
 - 时停者：`roles/timekeeper`，参考新货币、物品多状态、商店保护、全局快照、时间回溯、时间狭缝、语音/聊天隔离；新增 CCA 运行态组件时重点参考 `TimekeeperSnapshots`，新增独立胜利或阻拦普通结算的规则时重点检查 `TimekeeperRiftHandler`。
+- 灵媒：`roles/medium`，参考 Wathe `PlayerParticipationApi` 的有效身份与单一胜负席位、`DeathContext.markProxyDeath()` 代理死亡、结算/停局收尾和成对时间回溯；附身期间的身体状态由管理器与 `MediumRewind` participant 一起处理。
 
 ### Wathe 公共 API 优先于新 mixin
 
@@ -489,6 +502,14 @@ NoellesRoles 的网络优化以“状态变化才同步、收件人尽量收窄�
 
 处理原则：如果排除当前处于时间狭缝的玩家后，游戏已经只剩一个可获胜阵营，狭缝玩家应立即 `finishTimeRift()` 转回普通死亡旁观和死亡语音频道，让 Wathe 正常结算；如果排除狭缝后仍有真正存活的独立阻拦者，则继续保留狭缝。后续新增这类职业时，要把“非狭缝存活阻拦条件”补进 `TimekeeperRiftHandler`，并测试“阻拦者正常存活”和“阻拦者死亡进入狭缝”两种局面。
 
+### 灵媒代理身份、替死与结算
+
+灵媒通过 Wathe `PlayerParticipationApi` 临时把附身灵魂的有效职业解析为平民，并从独立胜负席位中排除灵魂；灵媒本人代表唯一存活席位。禁止为附身临时调用 `GameWorldComponent.addRole(...)` 改写原角色表，结算职业要使用 Wathe 原始角色映射。
+
+附身灵魂被确认致死时，灵媒 `MediumRules` 在 Wathe `DeathApi` 的死亡阶段标记 `DeathContext.markProxyDeath()`。Wathe 会保留这笔死亡记录，但不会生成代理尸体、掉落当前借用库存、发放默认杀手奖励或增加平民死亡加时；`confirmedDeath()` 返回 false。DeathApi 的其它 handler 仍会执行，所以任何职业击杀奖励/招募必须检查代理标记，避免把“死者玩家结束代理生命”当成真实职业淘汰。灵媒本人死亡不可标记为代理死亡，仍走正常狭缝。
+
+结算需在 Wathe `GameEvents.BEFORE_ROUND_END_SNAPSHOT` 里解除会话，让灵魂以真实职业和死亡状态写入结算快照；`BEFORE_GAME_STOP` 还需处理直接停局、管理员结束等不一定走普通胜利入口的清理路径。时序清理必须幂等，不能等 RoundEndData 生成后再解除。
+
 ### 时间狭缝与死亡/复活状态
 
 时间狭缝使用 `PlayerLifeStateApi` 给 spectator 增加 alive override，因此狭缝玩家同时满足 `GameFunctions.isPlayerAliveAndSurvival(...)`，但玩法上已经死亡；此时 `GameFunctions.isPlayerSpectatingOrCreative(...)` 也不会返回普通旁观结果。凡是“真实存活”“死亡后清理”“可交互目标”“奖励归属”的机制，都必须在 Wathe 判断之外显式排除 `TimekeeperPlayerComponent#isInTimeRift()`，不要把狭缝玩家当作普通活人。
@@ -529,6 +550,21 @@ NoellesRoles 的网络优化以“状态变化才同步、收件人尽量收窄�
 击杀奖励、重复死亡保护、致死确认前转化、确认死亡后清理、心情重置前处理、尸体生成回调优先接 Wathe `DeathApi`，不要再新增 `GameFunctions.killPlayer(...)` mixin。NoellesRoles 侧按职业或词条拆 handler，例如 `roles/timekeeper/TimekeeperDeathHandler`、`modifiers/dual_personality/DualPersonalityDeathHandler`、`roles/bounty_hunter/BountyHunterDeathHandler`，然后只在 `NoellesRolesDeathBootstrap` 里注册。通用尸体死因和职业已经由 Wathe 自动写入，不得重新增加 `CoronerBodySpawnHandler` 或私有死因组件。
 
 死亡优先级以 Wathe `DeathApi` 常量为准：重复死亡吞噬最高，其次是特殊存活保护、死亡流程状态、回放上下文、致死确认前拦截、普通逻辑、确认死亡后的奖励/二段机制、最终清理。priority 越大越先执行；同 priority 后注册的规则先执行。新增 handler 时必须在中文注释里说明它选用该阶段和 priority 的原因，避免反火、免死、赏金、时间狭缝和双重人格转化互相抢顺序。
+
+Wathe 新增的 `DeathContext.markProxyDeath()` 只表示本次确认死亡发生在代理实体上，不等于新增一个真实职业死亡：`confirmedDeath()` 将返回 false，Wathe 默认尸体、代理库存掉落、击杀奖励和平民死亡加时会跳过，但其余 `DeathApi` handler 仍然执行。代理玩法的职业死亡 handler 必须主动排除此标记，不能把 Wathe 有正常 death record 误解为真实击杀奖励也应照发。灵媒用 `PlayerParticipationApi` 保留原职业结算身份，同时把代理控制者从额外胜负席位排除。
+
+Wathe 的 `GameEvents.BEFORE_ROUND_END_SNAPSHOT` 和 `BEFORE_GAME_STOP` 是不同边界：前者在 Wathe 读取最终 `RoundEndData` 前执行，后者在切换 STOPPING / 大厅重置前执行。灵媒在两处调用同一个幂等解除逻辑；其它临时控制/双玩家背包借用机制也要分别考虑最终结算标记与非标准停局清理。
+
+### 灵媒附身接入约束
+
+- 接受申请时必须确认目标具有 Wathe 本局正式死亡标记 `PlayerLifeStateComponent.isRoundDead()`，且不在时间狭缝；不要把管理员临时 spectator 当死者。
+- Wathe `PlayerLifeStateComponent` 的本局正式死亡标记已由 `TimekeeperSnapshots` 捕获与恢复；修改生命状态字段时同步检查该快照，不要只更新灵媒会话 participant。
+- 有效职业只通过 Wathe `PlayerParticipationApi` 解析，真实角色表不能改写；结算前解除附身，并让原始灵魂显示原职业/死亡标记，灵媒恢复自己的存活模式。
+- 当前操作者单侧推进任务和心情；镜像方的 Wathe mood tick 必须暂停，任务发放/完成要通过 `MoodTaskApi` 拦截，完成收益与任务回放只归灵媒一次。
+- 附身会话的灵魂与灵媒属于同一快照事务。回溯保护资格应联动；历史帧只允许成对恢复或保留，不能从一个时间点恢复模式、从另一个时间点恢复同一份借用背包。新邀请在回溯开始时失效。
+- 代理死者的 `DeathApi` 清理要在时间狭缝确认器之前标出 `isProxyDeath()`，否则灵媒替死会错误地再次进入狭缝。灵媒本人死亡仍走正常时间狭缝流程。
+- 会话清理必须幂等并覆盖灵魂/灵媒各自掉线、致死、主动解除、回合结束和回溯 reset；语音频道恢复要区分接管者死亡旁观和存活灵媒。
+- 回归至少覆盖游戏在附身中结束、双方分别受保护的回溯、普通死亡狭缝、代理击杀收益抑制、聊天与语音双向隔离、原职业和词条暂停/恢复。
 
 ## 商店和经济
 

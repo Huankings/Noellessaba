@@ -45,7 +45,7 @@ public final class TimekeeperDeathHandler {
                 DeathApi.PRIORITY_POST_CONFIRMED_DEATH,
                 context -> {
                     ServerPlayerEntity victim = context.serverVictim();
-                    if (victim != null && context.confirmedDeath()
+                    if (victim != null && context.confirmedDeath() && !context.isProxyDeath()
                             && !NoellesDeathReasons.OUTLAW_OFFLINE_DEATH_REASON.equals(context.deathReason())) {
                         /*
                          * 时间狭缝必须等 Wathe 确认死亡后再启动：

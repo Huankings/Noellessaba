@@ -22,6 +22,7 @@ import org.agmas.noellesroles.client.roles.jason.JasonWoundedSelfHud;
 import org.agmas.noellesroles.client.roles.jason.JasonWoundedTargetHud;
 import org.agmas.noellesroles.client.roles.kidnapper.KidnapperControlledHud;
 import org.agmas.noellesroles.client.roles.lich.LichStatusHud;
+import org.agmas.noellesroles.client.roles.medium.MediumStatusHud;
 import org.agmas.noellesroles.client.roles.vecna.VecnaStatusHud;
 import org.agmas.noellesroles.client.roles.magician.MagicianPlaybackNameHud;
 import org.agmas.noellesroles.client.roles.magician.MagicianStatusHud;
@@ -59,6 +60,7 @@ public final class NoellesHudHandlers {
     }
 
     public static void register() {
+        MediumStatusHud.register();
         CommonerRevivalHud.register();
         LoversPartnerHud.register();
         DualPersonalityPartnerHud.register();

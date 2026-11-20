@@ -17,6 +17,7 @@ public final class NoellesRolesReplayBootstrap {
     }
 
     public static void register() {
+        org.agmas.noellesroles.roles.medium.MediumReplay.register();
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.DELUSION_SYRINGE), NoellesRolesReplayFormatters::formatSyringeInjectionUse);
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.TIMED_BOMB), NoellesRolesReplayFormatters::formatTimedBombUse);
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.THROWING_AXE), NoellesRolesReplayFormatters::formatThrowingAxeUse);

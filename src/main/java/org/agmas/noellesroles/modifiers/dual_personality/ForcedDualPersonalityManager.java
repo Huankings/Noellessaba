@@ -85,7 +85,9 @@ public final class ForcedDualPersonalityManager {
         for (DualPersonalityComponent.Pair pair : requestedPairs) {
             ServerPlayerEntity main = participants.get(pair.main());
             ServerPlayerEntity sub = participants.get(pair.sub());
-            if (main == null || sub == null) {
+            if (main == null || sub == null
+                    || dev.doctor4t.wathe.cca.GameWorldComponent.KEY.get(world).isRole(main, org.agmas.noellesroles.registry.NoellesRoleRegistry.MEDIUM)
+                    || dev.doctor4t.wathe.cca.GameWorldComponent.KEY.get(world).isRole(sub, org.agmas.noellesroles.registry.NoellesRoleRegistry.MEDIUM)) {
                 // 指令指定的人不在本局时，不保留到下一局，避免旧指令长期污染之后的游戏。
                 skippedPairs++;
                 continue;

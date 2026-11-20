@@ -33,6 +33,7 @@ public final class NoellesClientRoleBootstrap {
     }
 
     public static void register() {
+        org.agmas.noellesroles.client.roles.medium.MediumClient.registerRules();
         CowardGunTargetHandler.init();
         DualPersonalityTimeHud.register();
         OutlawTimeHud.register();
