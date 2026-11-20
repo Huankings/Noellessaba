@@ -27,6 +27,7 @@ import org.agmas.harpymodloader.config.HarpyModLoaderConfig;
 import org.agmas.harpymodloader.events.ModdedRoleAssigned;
 import org.agmas.noellesroles.AbilityPlayerComponent;
 import org.agmas.noellesroles.packet.role.vulture.VultureEatC2SPacket;
+import org.agmas.noellesroles.roles.timekeeper.TimekeeperPlayerComponent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -48,8 +49,10 @@ public final class VultureAbility {
         var gameWorld = GameWorldComponent.KEY.get(world);
         var ability = AbilityPlayerComponent.KEY.get(player);
 
-        // 检查角色和状态
-        if (!gameWorld.isRole(player, NoellesRoleRegistry.VULTURE) || !GameFunctions.isPlayerAliveAndSurvival(player)) {
+        // 狭缝玩家仍被 Wathe 判为特殊存活，能力入口也必须单独拒绝吞噬。
+        if (!gameWorld.isRole(player, NoellesRoleRegistry.VULTURE)
+                || !GameFunctions.isPlayerAliveAndSurvival(player)
+                || TimekeeperPlayerComponent.KEY.get(player).isInTimeRift()) {
             return;
         }
         if (ability.cooldown > 0) return;

@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.client.input;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
@@ -29,6 +30,11 @@ public final class NoellesAbilityInputHandler {
             return;
         }
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(client.player.getWorld());
+        // 幻灵死亡后不再发送隐身技能请求，服务端仍会独立校验存活状态。
+        if (gameWorld.isRole(client.player, NoellesRoleRegistry.PHANTOM)
+                && !GameFunctions.isPlayerAliveAndSurvival(client.player)) {
+            return;
+        }
         if (gameWorld.isRole(client.player, NoellesRoleRegistry.MYERS)) {
             return;
         }
