@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPsychoHandler;
 import org.agmas.noellesroles.roles.bounty_hunter.BountyHunterPsychoHandler;
 import org.agmas.noellesroles.roles.cook.CookPsychoHandler;
 import org.agmas.noellesroles.roles.jason.JasonPsychoHandler;
@@ -41,6 +42,7 @@ public final class NoellesRolesPsychoBootstrap {
         LichPsychoHandler.init();
         VecnaPsychoHandler.init();
         MyersPsychoHandler.init();
+        DemonHunterPsychoHandler.init();
         KillerQueenPsychoHandler.init();
     }
 }

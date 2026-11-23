@@ -1,5 +1,6 @@
 package org.agmas.noellesroles;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPsychoHandler;
 import dev.doctor4t.wathe.api.shop.ShopApi;
 import dev.doctor4t.wathe.api.economy.EconomyApi;
 import dev.doctor4t.wathe.api.shop.ShopPurchaseContext;
@@ -204,6 +205,9 @@ public class NoellesRolesShops {
         if (item == ModItems.EVIL_POSSESS) {
             return MyersPsychoHandler.start(player);
         }
+        if (item == ModItems.DEMON_HUNTING_TIME) {
+            return DemonHunterPsychoHandler.start(player);
+        }
         if (item == ModItems.PSYCHO_KILLER_QUEEN) {
             return KillerQueenPsychoHandler.start(player);
         }
@@ -271,6 +275,7 @@ public class NoellesRolesShops {
                 || item == ModItems.PSYCHO_LICH
                 || item == ModItems.PSYCHO_VECNA
                 || item == ModItems.EVIL_POSSESS
+                || item == ModItems.DEMON_HUNTING_TIME
                 || item == ModItems.PSYCHO_KILLER_QUEEN
                 || item == ModItems.VECNA_ADDTIME
                 || item == ModItems.POWER_RESTORATION

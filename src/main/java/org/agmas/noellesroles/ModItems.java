@@ -1,5 +1,8 @@
 package org.agmas.noellesroles;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterGunItem;
+import org.agmas.noellesroles.roles.demon_hunter.DemonHuntingMarkItem;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import com.mojang.serialization.Codec;
@@ -160,6 +163,13 @@ public class ModItems {
             entries.add(SILENCED_REVOLVER);
             entries.add(SILENT_GRENADE);
             entries.add(BUTCHER_KNIFE);
+
+            // 猎魔人整组装备，便于在创造物品栏拿取和查看说明。
+            entries.add(HUNTING_GUN);
+            entries.add(DEMON_HUNTING_MARK);
+            entries.add(DEMON_HUNTING_TIME);
+            entries.add(DEMON_HUNTING_RIGHT_GUN);
+            entries.add(DEMON_HUNTING_LEFT_GUN);
 
             // 角色机制与功能道具
             entries.add(MASTER_KEY);
@@ -649,6 +659,16 @@ public class ModItems {
                     .attributeModifiers(MarkerStaffItem.createAttributeModifiers())),
             "marker_staff"
     );
+    /** 蓄力对玩家或自己施加猎魔爪印。 */
+    public static final Item DEMON_HUNTING_MARK = register(new DemonHuntingMarkItem(new Item.Settings().maxCount(DemonHunterConstants.MARK_STACK_SIZE)), "demon_hunting_mark");
+    /** 开局配发的猎枪，非猎魔人可按普通左轮规则使用。 */
+    public static final Item HUNTING_GUN = register(new DemonHunterGunItem(new Item.Settings().maxCount(DemonHunterConstants.EQUIPMENT_STACK_SIZE)), "hunting_gun");
+    /** 猎魔时刻的主手枪。 */
+    public static final Item DEMON_HUNTING_RIGHT_GUN = register(new DemonHunterGunItem(new Item.Settings().maxCount(DemonHunterConstants.EQUIPMENT_STACK_SIZE)), "demon_hunting_right_gun");
+    /** 猎魔时刻的副手枪。 */
+    public static final Item DEMON_HUNTING_LEFT_GUN = register(new DemonHunterGunItem(new Item.Settings().maxCount(DemonHunterConstants.EQUIPMENT_STACK_SIZE)), "demon_hunting_left_gun");
+    /** 立即启动猎魔时刻的商店图标。 */
+    public static final Item DEMON_HUNTING_TIME = register(new Item(new Item.Settings().maxCount(DemonHunterConstants.EQUIPMENT_STACK_SIZE)), "demon_hunting_time");
     /** 购买后立即启动杀手皇后疯魔的商店图标。 */
     public static final Item PSYCHO_KILLER_QUEEN = register(
             new Item(new Item.Settings().maxCount(KillerQueenConstants.ITEM_MAX_COUNT)),

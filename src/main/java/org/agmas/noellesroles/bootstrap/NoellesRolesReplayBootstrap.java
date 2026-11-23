@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterReplay;
 import dev.doctor4t.wathe.record.replay.ReplayRegistry;
 import net.minecraft.item.Items;
 import org.agmas.noellesroles.ModItems;
@@ -58,6 +59,7 @@ public final class NoellesRolesReplayBootstrap {
         ReplayRegistry.registerItemHitFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.COLORFUL_AXE), NoellesRolesReplayFormatters::formatAxeHit);
         ReplayRegistry.registerItemHitFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.BLOWGUN), NoellesRolesReplayFormatters::formatBlowgunHit);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.MYERS_DOOR_BROKEN_EVENT, NoellesRolesReplayFormatters::formatMyersDoorBroken);
+        DemonHunterReplay.init();
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.KILLER_QUEEN_ACID_MARK_EVENT, NoellesRolesReplayFormatters::formatKillerQueenAcidMark);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.KILLER_QUEEN_SPEED_START_EVENT, NoellesRolesReplayFormatters::formatKillerQueenSpeedStart);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.KILLER_QUEEN_SPEED_END_EVENT, NoellesRolesReplayFormatters::formatKillerQueenSpeedEnd);

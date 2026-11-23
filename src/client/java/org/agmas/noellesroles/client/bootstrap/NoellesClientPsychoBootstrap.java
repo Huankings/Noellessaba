@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import dev.doctor4t.wathe.api.client.psycho.PsychoModeClientApi;
 import org.agmas.noellesroles.NoellesRolesSounds;
 import org.agmas.noellesroles.roles.lich.LichConstants;
@@ -17,5 +18,6 @@ public final class NoellesClientPsychoBootstrap {
                 LichConstants.PSYCHO_LICH_BACKGROUND_FADE_TICKS
         );
         PsychoModeClientApi.registerBackgroundAmbience(NoellesRolesSounds.AMBIENT_VECNA, 20);
+        PsychoModeClientApi.registerBackgroundAmbience(NoellesRolesSounds.AMBIENT_DEMON_HUNTER, DemonHunterConstants.MUSIC_FADE_TICKS);
     }
 }

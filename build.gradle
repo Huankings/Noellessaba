@@ -91,10 +91,11 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    def localWatheJar = findLatestLocalModJar("wathe")
+    // 本地 Wathe 必须匹配声明的接口版本，不按时间戳挑选可能更新过的旧包。
+    def localWatheJar = file("libs/wathe-${project.wathe_version}.jar")
     def localHarpyJar = findLatestLocalModJar("harpymodloader")
     // 先走本地联调 jar，找不到时再回退到 Maven 坐标，兼顾开发联调与纯净构建环境。
-    modApi(localWatheJar != null ? files(localWatheJar) : "dev.doctor4t:wathe:${project.wathe_version}")
+    modApi(localWatheJar.isFile() ? files(localWatheJar) : "dev.doctor4t:wathe:${project.wathe_version}")
     modApi(localHarpyJar != null ? files(localHarpyJar) : "maven.modrinth:harpymodloader:${project.harpy_mod_loader_version}")
     modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
     modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
@@ -116,12 +117,14 @@ processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
     inputs.property "loader_version", project.loader_version
+    inputs.property "wathe_version", project.wathe_version
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version,
                 "minecraft_version": project.minecraft_version,
-                "loader_version": project.loader_version
+                "loader_version": project.loader_version,
+                "wathe_version": project.wathe_version
     }
 }
 

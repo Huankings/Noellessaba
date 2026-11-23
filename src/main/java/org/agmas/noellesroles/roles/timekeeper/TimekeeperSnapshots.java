@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import dev.doctor4t.wathe.api.PlayerLifeStateApi;
 import dev.doctor4t.wathe.cca.GameRoundEndComponent;
 import dev.doctor4t.wathe.cca.GameTimeComponent;
@@ -210,6 +211,7 @@ public final class TimekeeperSnapshots {
             component("noellesroles:coroner", CoronerPlayerComponent.KEY),
             component("noellesroles:controller", ControllerPlayerComponent.KEY),
             component("noellesroles:controlled", ControlledPlayerComponent.KEY),
+            component("noellesroles:demon_hunter", DemonHunterPlayerComponent.KEY),
             component("noellesroles:stunned", StunnedPlayerComponent.KEY),
             component("noellesroles:killer_queen_player", KillerQueenPlayerComponent.KEY),
             component("noellesroles:stalker", StalkerPlayerComponent.KEY),

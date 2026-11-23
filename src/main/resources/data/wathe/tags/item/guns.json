@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "noellesroles:hunting_gun",
+    "noellesroles:demon_hunting_right_gun",
+    "noellesroles:demon_hunting_left_gun",
     "noellesroles:fake_revolver",
     "noellesroles:robber_pistol",
     "noellesroles:silenced_revolver",

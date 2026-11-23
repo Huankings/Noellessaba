@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roleassign;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterLifecycle;
 import org.agmas.harpymodloader.events.ModdedRoleAssigned;
 import org.agmas.noellesroles.AbilityPlayerComponent;
 import org.agmas.noellesroles.config.NoellesRolesConfig;
@@ -148,6 +149,7 @@ public final class NoellesRolesRoleAssignedBootstrap {
             CommonerRoleAssignedHandler.onRoleAssigned(player, role);
             OutlawRoleAssignedHandler.onRoleAssigned(player, role);
             MyersRoleAssignedHandler.onRoleAssigned(player, role);
+            DemonHunterLifecycle.onRoleAssigned(player, role);
             KillerQueenRoleAssignedHandler.onRoleAssigned(player, role);
 
             /*

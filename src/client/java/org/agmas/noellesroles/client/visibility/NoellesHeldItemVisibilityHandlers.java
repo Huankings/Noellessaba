@@ -32,6 +32,8 @@ public final class NoellesHeldItemVisibilityHandlers {
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.ENGINEER, ModItems.CAPTURE_DEVICE);
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.PHYSICIAN, ModItems.PILL);
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.MUZZLER, ModItems.TAPE);
+        // 仅隐藏其它人看到的猎魔人手中爪印，沿用 Wathe 的存活观察者判断。
+        HeldItemInvisibilityApi.registerHiddenItems(NoellesRoleRegistry.DEMON_HUNTER, List.of(ModItems.DEMON_HUNTING_MARK));
         HeldItemInvisibilityApi.registerHiddenItems(NoellesRoleRegistry.TRAPPER, List.of(
                 Items.PAPER,
                 ModItems.ROLE_MINE

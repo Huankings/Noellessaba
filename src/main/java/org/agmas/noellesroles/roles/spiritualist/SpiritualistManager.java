@@ -9,6 +9,7 @@ import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.api.psycho.PsychoModeApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.api.mood.PlayerMoodReductionApi.MoodReductionCause;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.game.GameConstants;
@@ -1425,7 +1426,9 @@ public final class SpiritualistManager {
             droppedGun.setPickupDelay(10);
             droppedGun.setThrower(host);
         }
-        PlayerMoodComponent.KEY.get(host).setMood(0);
+        // 代理开枪在这里独立结算左轮误伤，使用和 Wathe 原生左轮相同的强制扣值来源。
+        PlayerMoodComponent.KEY.get(host).setMoodWithCause(
+                GameConstants.GUN_FRIENDLY_FIRE_PENALTY_MOOD, MoodReductionCause.GUN_FRIENDLY_FIRE_PENALTY);
         host.playerScreenHandler.sendContentUpdates();
     }
 

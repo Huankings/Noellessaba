@@ -403,6 +403,15 @@ Wathe 已经把玩家体力和移动速度公开化了。NoellesRoles 侧不需�
 - 如果某个职业或词条需要专属移动分支，按 `roles/<role>/<RoleName>MovementHandler.java` 或 `modifiers/<modifier>/*MovementHandler.java` 拆开，再由 `NoellesRolesMovementBootstrap` 聚合注册。
 - 厨师疯魔的实现位于 `roles/cook/CookStaminaHandler.java`：成功启动时只回满一次，之后跳过 Wathe 正常体力消耗。不得重新引入巨大临时上限、每 tick 回满或在 `CookPlayerComponent` 保存体力上限备份。
 
+## 真实心情扣减保护
+
+`NoellesRolesMoodReductionBootstrap` 汇总各职业与词条的 Wathe `PlayerMoodReductionApi` 接入。
+猎魔时刻的保护由 `DemonHunterMoodProtectionHandler` 注册，服务端与客户端预测都依据已同步的猎魔时刻状态。
+期间可以免除任务自然掉心情与普通技能扣值，任务完成仍然恢复心情。
+已成立的枪械误伤惩罚使用 `GUN_FRIENDLY_FIRE_PENALTY` 强制清空真实心情，管理员可用 `/wathe:setMood` 强制设置真实心情。
+厨师疯魔、镇静试剂和天使安抚只跳过 `TASK_DRAIN`。期间仍可恢复心情或被普通技能扣值；保护结束后继续按当前掉速衰减。
+天使本职的半速掉心情和其它真实倍率不变。
+
 ## 动态心情类型与结算阵营接入
 
 Wathe 的 `PlayerMoodTypeApi` 负责按玩家转换 REAL、FAKE、NONE；`Role#getMoodType()` 只表示职业注册基础值。
@@ -796,8 +805,8 @@ NoellesRoles 的职业雾效统一接入 Wathe：
 cd "D:\哈比快车最新源码\wathe\Wathe - 副本1"
 .\gradlew.bat build
 
-Copy-Item "build\libs\wathe-1.3.3-1.21.1.jar" `
-  "D:\哈比快车最新源码\noellesroles\NoellesRoles - 副本 - 副本 - 副本5.7.1\libs\wathe-1.3.3-1.21.1.jar" `
+Copy-Item "build\libs\wathe-1.3.4-1.21.1.jar" `
+  "D:\哈比快车最新源码\noellesroles\NoellesRoles - 副本 - 副本 - 副本5.7.1\libs\wathe-1.3.4-1.21.1.jar" `
   -Force
 
 cd "D:\哈比快车最新源码\noellesroles\NoellesRoles - 副本 - 副本 - 副本5.7.1"
@@ -1080,7 +1089,7 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 
 接管不是灵术师那种把输入转写给宿主的附身：被召唤者变为 Adventure 控制者，灵媒成为 Wathe 特殊存活的锁视角观察者；旁观者看到的外观/名字使用灵媒身份。灵媒真实角色表不变，接管灵魂的 `getRole(...)` 暂时解析为 `WatheRoles.CIVILIAN`；`getAssignedRole(...)` 保留身份快照。Wathe `PlayerParticipationApi` 让这组控制关系只计灵媒的一个胜负席位、镜像方停止心情 tick、锁定相机、关闭代理商店/被动收入，并把当前控制者完成的任务收益与完成回放归给灵媒。账号金币仍属于各自 UUID，不随借用背包交换。
 
-身体库存以移交而非复制方式交接，解除时返还实际剩余内容；心情任务在当前控制者和观察者之间镜像，观察者不另行派发或完成任务。恋人配对与关联词条在接受时清理；影子小丑配对解除但保留已有待处理死亡；其它原词条在会话期间暂停，结束时恢复。死者离线、灵媒离线/死亡、灵魂替死、主动解除、回合结束均进入同一幂等收尾入口。语音与聊天通过服务端双方过滤，不能只拦客户端发送。
+身体库存以移交而非复制方式交接，解除时返还实际剩余内容。镇静的免自然衰减、左轮冷却减半和过量判定共用同一份身体状态，与安抚的剩余时间一并移交；守护目标不会移交。心情任务在当前控制者和观察者之间镜像，观察者不另外扣心情、派发或完成任务。恋人配对与关联词条在接受时清理；影子小丑配对解除但保留已有待处理死亡；其它原词条在会话期间暂停，结束时恢复。死者离线、灵媒离线/死亡、灵魂替死、主动解除、回合结束均进入同一幂等收尾入口。语音与聊天通过服务端双方过滤，不能只拦客户端发送。
 
 代理身体受到确认致死伤害时，灵媒侧在 `DeathApi` 标记 `DeathContext.markProxyDeath()`：Wathe 保留正式死亡记录和死者频道处理，但不生成代理尸体、不掉落代理库存、不发默认击杀奖励、不增加平民死亡加时。`confirmedDeath()` 对代理死亡为 false；其它 `DeathApi` handler 仍会运行，任何职业真实击杀奖励都要再检查该标记。灵媒自身死亡不是代理死亡，继续使用普通 DeathApi 与时间狭缝流程。
 

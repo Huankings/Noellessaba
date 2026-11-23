@@ -27,6 +27,7 @@
 - `wathe/src/main/java/dev/doctor4t/wathe/cca/PlayerStaminaComponent.java`
 - `wathe/src/main/java/dev/doctor4t/wathe/api/stamina/PlayerStaminaApi.java`
 - `wathe/src/main/java/dev/doctor4t/wathe/api/mood/PlayerMoodTypeApi.java`
+- `wathe/src/main/java/dev/doctor4t/wathe/api/mood/PlayerMoodReductionApi.java`：任务自然掉心情、普通扣值和强制改值来源。
 - `wathe/src/main/java/dev/doctor4t/wathe/api/round/RoundEndFactionApi.java`
 - `wathe/src/main/java/dev/doctor4t/wathe/api/PlayerParticipationApi.java`：临时控制者的有效职业、胜负席位、商店、心情 tick、相机和任务收益归属。
 - `wathe/src/main/java/dev/doctor4t/wathe/api/death/DeathContext.java`：分阶段死亡上下文及代理死亡标记。
@@ -71,6 +72,7 @@
 - `src/main/java/org/agmas/noellesroles/death/NoellesRolesDeathBootstrap.java`：`AllowPlayerDeath` 保护链和 Wathe `DeathApi` 分阶段击杀流程接入总引导。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMovementBootstrap.java`：体力与移动速度修正总引导。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodTypeBootstrap.java`：有效心情类型转换聚合入口，当前为空，具体规则按职业/词条拆 handler。
+- `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodReductionBootstrap.java`：心情扣减规则聚合入口，只调用各职业或词条的 handler。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesRoundEndBootstrap.java`：结算阵营迁移聚合入口，当前为空，具体规则按职业/词条拆 handler。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesEconomyBootstrap.java`：金币 HUD、任务收入、被动收入和经济词条接入。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesReplayBootstrap.java`：回放 formatter 注册。
@@ -88,7 +90,7 @@
 - `src/main/java/org/agmas/noellesroles/roles/timekeeper/TimekeeperSnapshots.java`：时停者回溯的玩家 / 世界组件快照白名单和恢复逻辑；新增运行态组件后必须检查这里。
 - `src/main/java/org/agmas/noellesroles/roles/timekeeper/TimekeeperWorldStateSnapshot.java`：时停者回溯覆盖的门、火等可控世界状态。
 - `src/main/java/org/agmas/noellesroles/roles/medium/MediumManager.java`：灵媒申请、过渡、身体接管、掉线/死亡/停局收尾的服务端状态机。
-- `src/main/java/org/agmas/noellesroles/roles/medium/MediumBody.java`：灵媒身体库存、心情、毒、体力、物品冷却快照和转移。
+- `src/main/java/org/agmas/noellesroles/roles/medium/MediumBody.java`：灵媒身体库存、心情、毒、体力、物品冷却、完整镇静和受安抚剩余时间的快照和转移。
 - `src/main/java/org/agmas/noellesroles/roles/medium/MediumRules.java`：原身份权限暂停、Wathe 临时参与规则、任务过滤和代理死亡接入。
 - `src/main/java/org/agmas/noellesroles/roles/medium/MediumRewind.java`：灵媒会话的 TimekeeperSnapshotParticipant / RewindListener，保证双方作为同一历史状态恢复；快照 participant id 和 listener id 必须不同，因为 Wathe 对所有扩展回溯注册共用一个唯一 ID 空间。
 - `src/main/java/org/agmas/noellesroles/roles/medium/MediumReplay.java`：灵媒申请、接受、接管和解除事件的回放格式化注册。
@@ -253,6 +255,14 @@ Wathe 已经公开了玩家体力和移动速度。NoellesRoles 侧如果要改�
 - 中等惩罚开启时，`mood < MID_MOOD_THRESHOLD` 只在疾跑时扣体力；如果只开中等惩罚，低落心情也沿用中等规则。
 - 如果某个职业 / 词条真的需要特殊移动分支，就按职业或词条拆到 `roles/<role>/<RoleName>MovementHandler` 或 `modifiers/<modifier>/*MovementHandler`，再由 `NoellesRolesMovementBootstrap` 聚合注册。
 - 纯消耗规则可命名 `*StaminaHandler` 并继续由 MovementBootstrap 聚合。厨师疯魔只允许 `CookStaminaHandler` 跳过消耗，启动时回满一次；禁止恢复巨大体力上限、每 tick fill 或在 CookPlayerComponent 保存上限备份。
+
+### 真实心情扣减保护
+
+- 用 `PlayerMoodReductionApi.registerRule(id, priority, rule)` 注册保护规则。将生效条件放在各职业或词条的 handler，由 `NoellesRolesMoodReductionBootstrap` 在通用初始化调用。
+- 自然掉心情两端共用规则。猎魔人的 `DemonHunterMoodProtectionHandler` 直接读取同步的猎魔时刻状态，结束时自动恢复普通扣减规则。
+- 厨师疯魔、镇静试剂、天使安抚只跳过 `TASK_DRAIN`，不清零职业掉速，也不另写 Wathe 保护倒计时。镇静仅向本人及有权读取该玩家心情的观察者同步计时，不同步施加者。
+- 灵媒交接时转移整份镇静状态（自然衰减、左轮冷却、过量判定）与安抚剩余时间；镜像不复制这些效果，回溯仍走已有的玩家组件和会话快照。
+- 已经判定成立的枪械误伤使用 `setMoodWithCause(..., GUN_FRIENDLY_FIRE_PENALTY)`，与 Wathe 管理员调试指令一样可穿透保护。普通技能直接扣减继续调用 `setMood(float)`。
 
 ### 动态心情类型与结算阵营
 

@@ -4,6 +4,7 @@
   "package": "org.agmas.noellesroles.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "roles.demon_hunter.DemonHunterRootJumpMixin",
     "roles.bartender.CocktailItemMixin",
     "host.MasterKeySmallDoorMixin",
     "host.MasterKeyTrainDoorMixin",

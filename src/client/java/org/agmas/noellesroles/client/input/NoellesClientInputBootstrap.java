@@ -3,6 +3,8 @@ package org.agmas.noellesroles.client.input;
 import org.agmas.noellesroles.client.modifiers.dual_personality.DualPersonalityInputRules;
 import org.agmas.noellesroles.client.modifiers.violator.ViolatorInputRules;
 import org.agmas.noellesroles.client.roles.controller.ControllerInputRules;
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterGunInput;
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterRootInputRules;
 import org.agmas.noellesroles.client.roles.engineer.StunnedInputRules;
 import org.agmas.noellesroles.client.roles.jason.JasonInputRules;
 import org.agmas.noellesroles.client.roles.kidnapper.KidnapperInputRules;
@@ -28,6 +30,8 @@ public final class NoellesClientInputBootstrap {
         registered = true;
 
         ControllerInputRules.register();
+        DemonHunterGunInput.register();
+        DemonHunterRootInputRules.register();
         StunnedInputRules.register();
         SpiritualistInputRules.register();
         TimekeeperInputRules.register();

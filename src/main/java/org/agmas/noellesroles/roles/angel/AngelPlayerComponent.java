@@ -15,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
+import org.ladysnake.cca.api.v3.component.tick.ClientTickingComponent;
 import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 
 import java.util.UUID;
@@ -32,7 +33,7 @@ import java.util.UUID;
  * 是因为你要求离开半径后效果仍持续到结束，
  * 这类效果最稳的做法就是直接绑在被影响玩家自己身上持续倒计时。</p>
  */
-public class AngelPlayerComponent implements AutoSyncedComponent, ServerTickingComponent {
+public class AngelPlayerComponent implements AutoSyncedComponent, ServerTickingComponent, ClientTickingComponent {
     public static final ComponentKey<AngelPlayerComponent> KEY = ComponentRegistry.getOrCreate(
             Identifier.of(NoellesRolesCore.MOD_ID, "angel"),
             AngelPlayerComponent.class
@@ -89,9 +90,16 @@ public class AngelPlayerComponent implements AutoSyncedComponent, ServerTickingC
     }
 
     public void applySoothe(int ticks) {
-        int sanitizedTicks = Math.max(0, ticks);
-        if (sanitizedTicks > this.soothedTicks) {
-            this.soothedTicks = sanitizedTicks;
+        if (ticks > this.soothedTicks) {
+            this.restoreSoothe(ticks);
+        }
+    }
+
+    /** 身体交接需要精确移交剩余安抚时间（也可以清零），不动守护目标和施法粒子。 */
+    public void restoreSoothe(int ticks) {
+        int remaining = Math.max(0, ticks);
+        if (this.soothedTicks != remaining) {
+            this.soothedTicks = remaining;
             this.sync();
         }
     }
@@ -134,7 +142,7 @@ public class AngelPlayerComponent implements AutoSyncedComponent, ServerTickingC
                 this.sync();
             } else {
                 this.soothedTicks--;
-                if (this.soothedTicks == 0 || this.soothedTicks % 20 == 0) {
+                if (this.soothedTicks == 0 || this.soothedTicks % AngelConstants.SOOTHE_SYNC_INTERVAL_TICKS == 0) {
                     this.sync();
                 }
             }
@@ -142,6 +150,14 @@ public class AngelPlayerComponent implements AutoSyncedComponent, ServerTickingC
 
         if (this.sootheParticleTicks > 0) {
             this.tickSootheParticles();
+        }
+    }
+
+    @Override
+    public void clientTick() {
+        // 只推进被安抚的倒计时；粒子仍由服务器生成。
+        if (this.soothedTicks > 0) {
+            this.soothedTicks--;
         }
     }
 

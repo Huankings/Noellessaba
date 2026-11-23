@@ -3,9 +3,9 @@ package org.agmas.noellesroles.roles.angel;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
+import dev.doctor4t.wathe.api.PlayerParticipationApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
-import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.record.GameRecordManager;
 import net.minecraft.entity.player.PlayerEntity;
@@ -133,15 +133,15 @@ public final class AngelAbility {
             if (other.getUuid().equals(player.getUuid())) {
                 continue;
             }
-            if (!GameFunctions.isPlayerAliveAndSurvival(other)) {
+            // 灵媒镜像只用于观察，安抚应落在能实际行动和结算心情的身体上。
+            if (!GameFunctions.isPlayerAliveAndSurvival(other) || !PlayerParticipationApi.ticksMood(other)) {
                 continue;
             }
             if (other.squaredDistanceTo(player) > AngelConstants.SOOTHE_RADIUS_SQUARED) {
                 continue;
             }
 
-            PlayerMoodComponent mood = PlayerMoodComponent.KEY.get(other);
-            mood.setMoodDrainProtectionTicks(AngelConstants.SOOTHE_PROTECTION_TICKS);
+            // 保护规则直接读取安抚组件，不再另外写一份 Wathe 保护时间。
             AngelPlayerComponent.KEY.get(other).applySoothe(AngelConstants.SOOTHE_PROTECTION_TICKS);
             other.sendMessage(
                     Text.translatable("message.noellesroles.angel.soothed")

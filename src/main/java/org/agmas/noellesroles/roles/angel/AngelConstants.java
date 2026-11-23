@@ -35,6 +35,9 @@ public final class AngelConstants {
      */
     public static final int SOOTHE_PROTECTION_TICKS = GameConstants.getInTicks(0, 30);
 
+    /** 安抚倒计时在客户端自行递减，服务端按此间隔校准。 */
+    public static final int SOOTHE_SYNC_INTERVAL_TICKS = GameConstants.getInTicks(0, 1);
+
     /**
      * 安抚技能冷却：90 秒。
      */

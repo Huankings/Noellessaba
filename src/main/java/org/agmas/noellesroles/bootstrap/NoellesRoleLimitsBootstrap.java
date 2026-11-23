@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.noellesroles.modifiers.lovers.LoversConstants;
 import org.agmas.noellesroles.registry.NoellesRoleIds;
@@ -25,6 +26,7 @@ public final class NoellesRoleLimitsBootstrap {
     }
 
     public static void initStaticLimits() {
+        Harpymodloader.setRoleMaximum(NoellesRoleIds.DEMON_HUNTER_ID, DemonHunterConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.MEDIUM_ID, org.agmas.noellesroles.roles.medium.MediumConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.CONDUCTOR_ID, 1);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.EXECUTIONER_ID, 1);

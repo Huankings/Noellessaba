@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.economy.EconomyApi;
@@ -44,7 +45,11 @@ public final class NoellesRolesEconomyBootstrap {
                 context -> context.role() == NoellesRoleRegistry.MYERS
         );
 
+        TaskCompletionApi.registerTaskIncomeProvider(NoellesRolesCore.id("demon_hunter_task_income"),
+                TaskCompletionApi.DEFAULT_PRIORITY, context -> context.role() == NoellesRoleRegistry.DEMON_HUNTER
+                        ? DemonHunterConstants.TASK_INCOME : 0);
         EconomyApi.registerBalanceHudRoles(List.of(
+                NoellesRoleRegistry.DEMON_HUNTER,
                 NoellesRoleRegistry.BARTENDER,
                 NoellesRoleRegistry.BELLRINGER,
                 NoellesRoleRegistry.DETECTIVE,
@@ -146,6 +151,7 @@ public final class NoellesRolesEconomyBootstrap {
         );
 
         EconomyApi.registerPassiveIncomeRoles(List.of(
+                NoellesRoleRegistry.DEMON_HUNTER,
                 NoellesRoleRegistry.NOISEMAKER,
                 NoellesRoleRegistry.MIMIC,
                 NoellesRoleRegistry.JESTER,

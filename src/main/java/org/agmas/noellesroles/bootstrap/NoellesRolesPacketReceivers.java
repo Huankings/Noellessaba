@@ -1,9 +1,13 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterShotC2S;
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterGunHandler;
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.agmas.noellesroles.packet.host.AbilityC2SPacket;
 import org.agmas.noellesroles.packet.item.BayonetKnockbackC2SPacket;
@@ -95,6 +99,8 @@ public final class NoellesRolesPacketReceivers {
     }
 
     public static void register() {
+        ServerPlayNetworking.registerGlobalReceiver(DemonHunterShotC2S.ID,
+                guardItemAction((payload, context) -> DemonHunterGunHandler.fire(context.player(), payload)));
         ServerPlayNetworking.registerGlobalReceiver(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID,
                 (payload, context) -> context.server().execute(() -> org.agmas.noellesroles.roles.medium.MediumManager.handle(context.player(), payload)));
         ServerPlayNetworking.registerGlobalReceiver(ThiefAllaySummonC2SPacket.ID, (payload, context) -> context.server().execute(() -> {
@@ -131,16 +137,17 @@ public final class NoellesRolesPacketReceivers {
                     }
                     NoisemakerGlowC2SPacket.handle(packet, context.player().networkHandler);
                 }));
-        ServerPlayNetworking.registerGlobalReceiver(CrystalBallMarkC2SPacket.ID, (payload, context) -> context.server().execute(() -> ProphetAbility.handleCrystalBallMark(context.player(), payload.targetId(), payload.offHand())));
-        ServerPlayNetworking.registerGlobalReceiver(BayonetKnockbackC2SPacket.ID, new BayonetKnockbackC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(BayonetStabC2SPacket.ID, new BayonetStabC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(BloodAxeKnockbackC2SPacket.ID, new BloodAxeKnockbackC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(BloodAxeStabC2SPacket.ID, new BloodAxeStabC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(ColorfulAxeAttackC2SPacket.ID, new ColorfulAxeAttackC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(DelusionSyringeC2SPacket.ID, new DelusionSyringeC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(HuntingKnifeC2SPacket.ID, new HuntingKnifeC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(PanC2SPacket.ID, new PanC2SPacket.Receiver());
-        ServerPlayNetworking.registerGlobalReceiver(SniperRifleShootC2SPacket.ID, SniperRifleShootC2SPacket::handle);
+        ServerPlayNetworking.registerGlobalReceiver(CrystalBallMarkC2SPacket.ID, guardItemAction((payload, context) ->
+                ProphetAbility.handleCrystalBallMark(context.player(), payload.targetId(), payload.offHand())));
+        ServerPlayNetworking.registerGlobalReceiver(BayonetKnockbackC2SPacket.ID, guardItemAction(new BayonetKnockbackC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(BayonetStabC2SPacket.ID, guardItemAction(new BayonetStabC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(BloodAxeKnockbackC2SPacket.ID, guardItemAction(new BloodAxeKnockbackC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(BloodAxeStabC2SPacket.ID, guardItemAction(new BloodAxeStabC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(ColorfulAxeAttackC2SPacket.ID, guardItemAction(new ColorfulAxeAttackC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(DelusionSyringeC2SPacket.ID, guardItemAction(new DelusionSyringeC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(HuntingKnifeC2SPacket.ID, guardItemAction(new HuntingKnifeC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(PanC2SPacket.ID, guardItemAction(new PanC2SPacket.Receiver()));
+        ServerPlayNetworking.registerGlobalReceiver(SniperRifleShootC2SPacket.ID, guardItemAction(SniperRifleShootC2SPacket::handle));
         ServerPlayNetworking.registerGlobalReceiver(ConvenerMorphC2SPacket.ID, (payload, context) -> {
             /*
              * 头像点击只是客户端展示，真正能否切换伪装必须在服务端二次校验。
@@ -276,7 +283,7 @@ public final class NoellesRolesPacketReceivers {
         }));
         ServerPlayNetworking.registerGlobalReceiver(PerceiverAwarenessC2SPacket.ID, (payload, context) ->
                 context.server().execute(() -> PerceiverAbility.handleAwarenessReport(payload, context.player())));
-        ServerPlayNetworking.registerGlobalReceiver(BlowgunC2SPacket.ID, new BlowgunC2SPacket.Receiver());
+        ServerPlayNetworking.registerGlobalReceiver(BlowgunC2SPacket.ID, guardItemAction(new BlowgunC2SPacket.Receiver()));
         ServerPlayNetworking.registerGlobalReceiver(TimekeeperWatchModeC2SPacket.ID, (payload, context) -> context.server().execute(() -> TimekeeperAbility.switchWatchMode(context.player(), payload.modeOrdinal())));
         ServerPlayNetworking.registerGlobalReceiver(AbilityC2SPacket.ID, (payload, context) -> context.server().execute(() -> {
             var player = context.player();
@@ -332,6 +339,14 @@ public final class NoellesRolesPacketReceivers {
         }));
     }
 
+    /** 扩展武器包不经过 Fabric 的常规物品使用回调，在分发前检查定身。 */
+    private static <T extends CustomPayload> ServerPlayNetworking.PlayPayloadHandler<T> guardItemAction(
+            ServerPlayNetworking.PlayPayloadHandler<T> handler) {
+        return (payload, context) -> context.server().execute(() -> {
+            if (!DemonHunterPlayerComponent.isRooted(context.player())) handler.receive(payload, context);
+        });
+    }
+
     private static boolean shouldBlockTimeRiftAction(ServerPlayerEntity player) {
         /*
          * 时间狭缝玩家处于“已经死亡但等待 30 秒内回溯”的状态。
@@ -343,6 +358,7 @@ public final class NoellesRolesPacketReceivers {
          * 这里只拦 NoellesRoles 的职业/词条能力包，不影响聊天指令、语音隔离和 Wathe 自己的旁观移动。
          */
         return TimekeeperPlayerComponent.KEY.get(player).isInTimeRift()
-                || JasonWoundManager.isWoundedActionLocked(player);
+                || JasonWoundManager.isWoundedActionLocked(player)
+                || DemonHunterPlayerComponent.isRooted(player);
     }
 }

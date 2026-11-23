@@ -27,8 +27,6 @@ import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.roles.angel.AngelConstants;
 import org.agmas.noellesroles.roles.avaricious.AvariciousPayoutHandler;
-import org.agmas.noellesroles.roles.cook.CookConstants;
-import org.agmas.noellesroles.roles.cook.CookPsychoHandler;
 import org.agmas.noellesroles.roles.coward.CowardPlayerComponent;
 import org.agmas.noellesroles.roles.hacker.HackerConstants;
 import org.agmas.noellesroles.roles.jason.JasonAbilityManager;
@@ -120,14 +118,6 @@ public final class NoellesRolesEventBootstrap {
                     if (GameFunctions.isPlayerAliveAndSurvival(player)
                             && JasonAbilityPlayerComponent.KEY.get(player).getScaredTicks() > 0) {
                         moodDrainMultiplier *= org.agmas.noellesroles.roles.jason.JasonConstants.ABILITY_SCARE_MOOD_DRAIN_MULTIPLIER;
-                    }
-                    /*
-                     * 厨师疯魔期间用户要求不掉心情。
-                     * 这里乘以 0 而不是直接写死 0 前面的分支，是为了保留天使/懦夫/惊吓等机制的组合顺序：
-                     * 只要厨师疯魔存在，最终掉心情倍率就归零。
-                     */
-                    if (CookPsychoHandler.isCookPsychoActive(player)) {
-                        moodDrainMultiplier *= CookConstants.PSYCHO_COOK_MOOD_DRAIN_MULTIPLIER;
                     }
                     PlayerMoodComponent.KEY.get(player).setMoodDrainMultiplier(moodDrainMultiplier);
                 }

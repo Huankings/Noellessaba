@@ -4,6 +4,7 @@
   "package": "org.agmas.noellesroles.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "roles.demon_hunter.DemonHunterMuzzleRenderMixin",
     "framing.DelusionFovMixin",
     "roles.coward.CowardFovMixin",
     "roles.coward.CowardCameraMixin",

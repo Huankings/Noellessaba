@@ -11,10 +11,12 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import org.agmas.noellesroles.mixin.roles.convener.ItemCooldownEntryAccessor;
 import org.agmas.noellesroles.mixin.roles.convener.ItemCooldownManagerAccessor;
+import org.agmas.noellesroles.roles.angel.AngelPlayerComponent;
+import org.agmas.noellesroles.roles.coward.SedativePlayerComponent;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import java.util.List;
 
-/** 身体只有一份可交互库存。转移时先清交出方，再在接管方按槽位恢复。 */
+/** 身体只有一份可交互库存和身体效果。转移时先清交出方，再在接管方恢复。 */
 final class MediumBody {
     private MediumBody() {}
 
@@ -25,6 +27,10 @@ final class MediumBody {
         body.put("mood", capture(player, PlayerMoodComponent.KEY));
         body.put("poison", capture(player, PlayerPoisonComponent.KEY));
         body.put("stamina", capture(player, PlayerStaminaComponent.KEY));
+        // 镇静要保存完整组件，含剩余时间和施加者；只复制掉心情保护会漏掉枪械和过量判定。
+        body.put("sedative", capture(player, SedativePlayerComponent.KEY));
+        // 只有受安抚的倒计时随身体走，不能把天使的守护对象或粒子演出转给观察方。
+        body.putInt("soothed_ticks", AngelPlayerComponent.KEY.get(player).getSoothedTicks());
         NbtCompound cooldowns = new NbtCompound();
         var accessor = (ItemCooldownManagerAccessor) (Object) player.getItemCooldownManager();
         accessor.noellesroles$getEntries().forEach((item, value) -> {
@@ -44,6 +50,8 @@ final class MediumBody {
         restore(player, PlayerMoodComponent.KEY, body.getCompound("mood"));
         restore(player, PlayerPoisonComponent.KEY, body.getCompound("poison"));
         restore(player, PlayerStaminaComponent.KEY, body.getCompound("stamina"));
+        restore(player, SedativePlayerComponent.KEY, body.getCompound("sedative"));
+        AngelPlayerComponent.KEY.get(player).restoreSoothe(body.getInt("soothed_ticks"));
         var manager = player.getItemCooldownManager();
         var accessor = (ItemCooldownManagerAccessor) (Object) manager;
         for (Item item : List.copyOf(accessor.noellesroles$getEntries().keySet())) manager.remove(item);
@@ -56,9 +64,19 @@ final class MediumBody {
         }
     }
 
-    static void clearInventory(ServerPlayerEntity player) {
+    /** 交出身体时直接移走库存和效果，不触发服用、过量或自然结束的重复事件。 */
+    static NbtCompound take(ServerPlayerEntity player) {
+        NbtCompound body = capture(player);
         player.getInventory().clear();
         player.currentScreenHandler.sendContentUpdates();
+        clearBodyEffects(player);
+        return body;
+    }
+
+    /** 原身体已被快照保存，留在镜像侧的状态不能继续推进或产生效果。 */
+    static void clearBodyEffects(ServerPlayerEntity player) {
+        SedativePlayerComponent.KEY.get(player).reset();
+        AngelPlayerComponent.KEY.get(player).restoreSoothe(0);
     }
 
     static NbtCompound capture(ServerPlayerEntity player, ComponentKey<?> key) {

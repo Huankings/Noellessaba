@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMoodHud;
 import org.agmas.noellesroles.client.modifiers.dual_personality.DualPersonalityKeybinds;
 import org.agmas.noellesroles.client.modifiers.dual_personality.DualPersonalityTimeHud;
 import org.agmas.noellesroles.client.roles.convener.ConvenerMoodHud;
@@ -54,6 +55,7 @@ public final class NoellesClientRoleBootstrap {
         JasonAbilityFogHandler.register();
         SpringTrapMoodHud.register();
         ShadowJesterMoodHud.register();
+        DemonHunterMoodHud.register();
         KillerQueenMoodHud.register();
     }
 }

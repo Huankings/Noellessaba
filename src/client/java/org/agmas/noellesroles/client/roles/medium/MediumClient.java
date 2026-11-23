@@ -6,6 +6,9 @@ import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.api.client.appearance.PlayerAppearanceApi;
 import dev.doctor4t.wathe.api.client.gui.RoleNameHudApi;
 import dev.doctor4t.wathe.api.client.input.ClientInputApi;
+import dev.doctor4t.wathe.api.mood.PlayerMoodReductionApi;
+import dev.doctor4t.wathe.api.mood.PlayerMoodReductionApi.MoodReductionCause;
+import dev.doctor4t.wathe.api.mood.PlayerMoodReductionApi.MoodReductionResult;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -59,6 +62,11 @@ public final class MediumClient {
             }
         });
         int priority = MediumConstants.CLIENT_RULE_PRIORITY;
+        // 镜像心情由服务端定期复制控制者的值，客户端不应额外预测一遍掉落，也不需要复制身体效果。
+        PlayerMoodReductionApi.registerRule(NoellesRolesCore.id("mood_reduction/medium_mirror_client"), priority,
+                context -> context.cause() == MoodReductionCause.TASK_DRAIN
+                        && context.player().getWorld().isClient() && watching(context.player())
+                        ? MoodReductionResult.SKIP : MoodReductionResult.PASS);
         PlayerAppearanceApi.registerPlayerSkin(NoellesRolesCore.id("medium_skin"), priority, player -> {
             UUID id = disguise(player);
             return id == null ? null : PlayerAppearanceApi.resolveOriginalSkinTextures(id, true);

@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.instinct;
 
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterInstinctHandler;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import net.minecraft.util.Identifier;
@@ -63,6 +64,7 @@ public final class NoellesInstinctHandlers {
         InsaneDamnedKillerInstinctHandler.register();
         SpringTrapInstinctHandler.register();
         JasonInstinctHandler.register();
+        DemonHunterInstinctHandler.register();
         JesterInstinctHandler.register();
         WinderInstinctHandler.register();
         VecnaInstinctHandler.register();

@@ -45,6 +45,8 @@ public final class NoellesClientItemBootstrap {
 
     private static void registerTooltips() {
         ItemTooltipApi.registerItems(
+                ModItems.DEMON_HUNTING_MARK, ModItems.HUNTING_GUN, ModItems.DEMON_HUNTING_TIME,
+                ModItems.DEMON_HUNTING_RIGHT_GUN, ModItems.DEMON_HUNTING_LEFT_GUN,
                 ModItems.TOOLBOX, ModItems.CAPTURE_DEVICE, ModItems.POWER_RESTORATION,
                 ModItems.FAKE_KNIFE, ModItems.FAKE_GRENADE, ModItems.FAKE_REVOLVER, ModItems.MASTER_KEY,
                 ModItems.DELUSION_VIAL, ModItems.WIND_MARK, ModItems.DEFENSE_VIAL, ModItems.SEDATIVE,

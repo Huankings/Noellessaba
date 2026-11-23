@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.shop;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterShopHandler;
 import org.agmas.noellesroles.registry.NoellesFramingShopEntries;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
@@ -206,6 +207,7 @@ public final class NoellesRolesShopBootstrap {
         registerStatic(NoellesRoleRegistry.HACKER, HackerShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.INITIATE, InitiateShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.LICENSED_VILLAIN, LicensedVillainShopHandler::getShopEntries);
+        registerStatic(NoellesRoleRegistry.DEMON_HUNTER, DemonHunterShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.KILLER_QUEEN, KillerQueenShopHandler::getShopEntries);
 
         // 杀手动态商店：按阶段状态实时变化。

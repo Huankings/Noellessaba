@@ -22,6 +22,8 @@ import org.agmas.noellesroles.packet.role.controller.ControllerReleaseC2SPacket;
 import org.agmas.noellesroles.packet.role.convener.ConvenerMorphC2SPacket;
 import org.agmas.noellesroles.packet.role.corpsemaker.CorpsemakerC2SPacket;
 import org.agmas.noellesroles.packet.role.goddess.GoddessC2SPacket;
+import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterMuzzleS2C;
+import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterShotC2S;
 import org.agmas.noellesroles.packet.role.jason.JasonAbilitySoundS2CPacket;
 import org.agmas.noellesroles.packet.role.morphling.MorphC2SPacket;
 import org.agmas.noellesroles.packet.role.noisemaker.NoisemakerGlowC2SPacket;
@@ -47,6 +49,8 @@ public final class NoellesRolesPayloadTypes {
     }
 
     public static void register() {
+        PayloadTypeRegistry.playC2S().register(DemonHunterShotC2S.ID, DemonHunterShotC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(DemonHunterMuzzleS2C.ID, DemonHunterMuzzleS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID, org.agmas.noellesroles.packet.role.medium.MediumActionC2S.CODEC);
         PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumStateS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumStateS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumAppearanceS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumAppearanceS2C.CODEC);

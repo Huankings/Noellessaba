@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMuzzleEffects;
 import net.minecraft.client.MinecraftClient;
 import org.agmas.noellesroles.client.appearance.NoellesAppearanceClientState;
 import org.agmas.noellesroles.client.appearance.roles.insane_observer.InsaneObserverClientState;
@@ -36,6 +37,7 @@ public final class NoellesClientResetHandler {
     }
 
     public static void reset() {
+        DemonHunterMuzzleEffects.reset();
         org.agmas.noellesroles.client.roles.medium.MediumClient.reset();
         NoellesAppearanceClientState.reset();
         InsaneObserverClientState.reset();

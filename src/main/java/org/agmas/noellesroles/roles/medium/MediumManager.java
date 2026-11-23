@@ -189,6 +189,8 @@ public final class MediumManager {
         soul.closeHandledScreen();
         // 记录死者自己的存档，先解除会产生死亡联动的绑定，再授予特殊存活。
         session.originalSoul = MediumBody.capture(soul);
+        // 死者自有的镇静和安抚只保留在原身快照里，不在过渡期观察镜像上继续运行。
+        MediumBody.clearBodyEffects(soul);
         MediumRules.detachOriginalAbilities(world, session);
         session.phase = MediumPhase.TRANSITION;
         session.deadline = world.getTime() + MediumConstants.TRANSITION_TICKS;
@@ -207,8 +209,8 @@ public final class MediumManager {
                                  ServerPlayerEntity medium, ServerPlayerEntity soul) {
         medium.closeHandledScreen();
         soul.closeHandledScreen();
-        NbtCompound body = MediumBody.capture(medium);
-        MediumBody.clearInventory(medium);
+        // 旧控制者先交出效果，镜像侧不保留镇静或安抚副本。
+        NbtCompound body = MediumBody.take(medium);
         session.phase = MediumPhase.POSSESSED;
         session.deadline = 0;
         updateCommunication(session);
@@ -254,8 +256,8 @@ public final class MediumManager {
         if (possessed && soul != null && medium != null) {
             soul.closeHandledScreen();
             medium.closeHandledScreen();
-            NbtCompound body = MediumBody.capture(soul);
-            MediumBody.clearInventory(soul);
+            // 解除时归还附身期间的最新状态，包含在附身期间获得或消耗的效果时间。
+            NbtCompound body = MediumBody.take(soul);
             MediumBody.moveTo(medium, soul);
             MediumBody.apply(medium, body);
         }

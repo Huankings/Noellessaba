@@ -1,8 +1,10 @@
 package org.agmas.noellesroles.client.bootstrap;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMuzzleEffects;
 import org.agmas.noellesroles.client.roles.jason.JasonAbilityClientSoundController;
 import org.agmas.noellesroles.client.roles.spiritualist.SpiritualistClientController;
+import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterMuzzleS2C;
 import org.agmas.noellesroles.packet.role.jason.JasonAbilitySoundS2CPacket;
 import org.agmas.noellesroles.packet.role.spiritualist.SpiritualistPossessionViewS2CPacket;
 
@@ -14,6 +16,8 @@ public final class NoellesClientNetworkingBootstrap {
     public static void register() {
         org.agmas.noellesroles.client.roles.medium.MediumClient.registerPackets();
         SpiritualistClientController.init();
+        ClientPlayNetworking.registerGlobalReceiver(DemonHunterMuzzleS2C.ID, (payload, context) ->
+                context.client().execute(() -> DemonHunterMuzzleEffects.receive(context.client(), payload)));
         ClientPlayNetworking.registerGlobalReceiver(SpiritualistPossessionViewS2CPacket.ID, (payload, context) ->
                 context.client().execute(() -> SpiritualistClientController.handlePossessionViewPacket(payload)));
         ClientPlayNetworking.registerGlobalReceiver(JasonAbilitySoundS2CPacket.ID, (payload, context) ->

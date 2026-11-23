@@ -5,11 +5,13 @@ import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
-import dev.doctor4t.wathe.cca.PlayerMoodComponent;
+import dev.doctor4t.wathe.api.PlayerParticipationApi;
+import dev.doctor4t.wathe.api.sync.PlayerComponentSyncApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.record.GameRecordManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
@@ -19,6 +21,7 @@ import org.jetbrains.annotations.Nullable;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
+import org.ladysnake.cca.api.v3.component.tick.ClientTickingComponent;
 import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 
 import java.util.UUID;
@@ -26,7 +29,7 @@ import java.util.UUID;
 /**
  * 镇静效果玩家组件。
  */
-public class SedativePlayerComponent implements AutoSyncedComponent, ServerTickingComponent {
+public class SedativePlayerComponent implements AutoSyncedComponent, ServerTickingComponent, ClientTickingComponent {
     public static final ComponentKey<SedativePlayerComponent> KEY = ComponentRegistry.getOrCreate(
             Identifier.of(NoellesRolesCore.MOD_ID, "sedative"),
             SedativePlayerComponent.class
@@ -59,6 +62,10 @@ public class SedativePlayerComponent implements AutoSyncedComponent, ServerTicki
     }
 
     public void startSedative(ServerPlayerEntity player, @Nullable UUID applierUuid) {
+        // 灵媒镜像不承载身体效果；真正服用的控制者才会得到镇静或触发过量。
+        if (!PlayerParticipationApi.ticksMood(player)) {
+            return;
+        }
         if (this.isActive()) {
             NbtCompound deathData = new NbtCompound();
             if (applierUuid != null) {
@@ -70,7 +77,7 @@ public class SedativePlayerComponent implements AutoSyncedComponent, ServerTicki
 
         this.sedativeTicks = CowardConstants.SEDATIVE_DURATION_TICKS;
         this.applierUuid = applierUuid;
-        PlayerMoodComponent.KEY.get(player).setMoodDrainProtectionTicks(this.sedativeTicks);
+        // 自然衰减规则、枪械和过量判定都只读取这份镇静状态。
         this.sync();
 
         player.sendMessage(
@@ -94,8 +101,6 @@ public class SedativePlayerComponent implements AutoSyncedComponent, ServerTicki
         this.sedativeTicks--;
 
         if (this.player instanceof ServerPlayerEntity serverPlayer) {
-            PlayerMoodComponent.KEY.get(serverPlayer).setMoodDrainProtectionTicks(this.sedativeTicks);
-
             if (this.sedativeTicks == 0) {
                 serverPlayer.sendMessage(
                         Text.translatable("message.noellesroles.coward.sedative_ended").withColor(NoellesRoleRegistry.COWARD.color()),
@@ -107,14 +112,30 @@ public class SedativePlayerComponent implements AutoSyncedComponent, ServerTicki
             }
         }
 
-        if (this.sedativeTicks % 20 == 0) {
+        if (this.sedativeTicks % CowardConstants.SEDATIVE_SYNC_INTERVAL_TICKS == 0) {
             this.sync();
         }
     }
 
     @Override
-    public boolean shouldSyncWith(ServerPlayerEntity player) {
-        return this.player.equals(player);
+    public void clientTick() {
+        // 只预测倒计时，结束提示、回放及过量死亡由服务端处理。
+        if (this.sedativeTicks > 0) {
+            this.sedativeTicks--;
+        }
+    }
+
+    @Override
+    public boolean shouldSyncWith(ServerPlayerEntity recipient) {
+        return PlayerComponentSyncApi.shouldSyncWith(KEY.getId(), this.player, recipient);
+    }
+
+    @Override
+    public void writeSyncPacket(RegistryByteBuf buf, ServerPlayerEntity recipient) {
+        // 施加者只随服务端存档和身体交接保存。仍用 NBT 编码，以兼容 Wathe 撤销观察权限时发出的空 NBT。
+        NbtCompound state = new NbtCompound();
+        state.putInt("sedativeTicks", this.sedativeTicks);
+        buf.writeNbt(state);
     }
 
     @Override

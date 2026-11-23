@@ -230,11 +230,6 @@ public final class CookConstants {
     public static final int PSYCHO_COOK_COOLDOWN_TICKS = GameConstants.getInTicks(3, 45);
 
     /**
-     * 厨师疯魔期间的心情下降倍率，0 表示完全不掉心情。
-     */
-    public static final float PSYCHO_COOK_MOOD_DRAIN_MULTIPLIER = 0.0F;
-
-    /**
      * 是否在厨师疯魔购买成功后给予夜视效果。
      * 默认开启；改为 false 时，厨师疯魔仍正常启动，但不会再额外获得夜视。
      */

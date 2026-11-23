@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.crosshair;
 
+import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterCrosshair;
 import org.agmas.noellesroles.client.roles.assassin.AssassinBayonetCrosshair;
 import org.agmas.noellesroles.client.roles.bounty_hunter.BountyHunterGunCrosshair;
 import org.agmas.noellesroles.client.roles.cook.CookPanCrosshair;
@@ -45,6 +46,7 @@ public final class NoellesCrosshairHandlers {
         ThiefCrosshair.register();
         TimekeeperWatchCrosshairOverlay.register();
         LichStaffCrosshair.register();
+        DemonHunterCrosshair.register();
         MyersButcherKnifeCrosshair.register();
     }
 }

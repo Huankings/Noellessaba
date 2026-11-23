@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.combat;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterGunHandler;
 import org.agmas.noellesroles.roles.assassin.AssassinGunHandler;
 import org.agmas.noellesroles.roles.assassin.AssassinGrenadeHandler;
 import org.agmas.noellesroles.roles.bounty_hunter.BountyHunterGunHandler;
@@ -70,6 +71,7 @@ public final class NoellesRolesCombatBootstrap {
         ShadowJesterGunHandler.init();
         MorphlingGunPenaltyHandler.init();
         VecnaGunHandler.init();
+        DemonHunterGunHandler.init();
         KillerQueenGunHandler.init();
         PartyAnimalCombatHandler.init();
         DualPersonalityKnifeCooldownHandler.init();

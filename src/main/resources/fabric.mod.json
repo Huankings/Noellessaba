@@ -106,6 +106,7 @@
       "noellesroles:outlaw_world",
       "noellesroles:licensed_villain_moment"
       ,"noellesroles:myers",
+      "noellesroles:demon_hunter",
       "noellesroles:killer_queen_player",
       "noellesroles:killer_queen"
       ,"noellesroles:party_animal"
@@ -123,7 +124,7 @@
     "fabricloader": ">=${loader_version}",
     "fabric": "*",
     "minecraft": "${minecraft_version}",
-    "wathe": "*",
+    "wathe": ">=${wathe_version}",
     "harpymodloader": "*"
   }
 }

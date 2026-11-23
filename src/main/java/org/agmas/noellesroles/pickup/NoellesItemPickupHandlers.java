@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.pickup;
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterItemPickupHandler;
 import org.agmas.noellesroles.modifiers.dual_personality.DualPersonalityItemPickupHandler;
 import org.agmas.noellesroles.roles.executioner.ExecutionerItemPickupHandler;
 import org.agmas.noellesroles.roles.jason.JasonItemPickupHandler;
@@ -32,6 +33,7 @@ public final class NoellesItemPickupHandlers {
          */
         DualPersonalityItemPickupHandler.init();
         JasonItemPickupHandler.init();
+        DemonHunterItemPickupHandler.init();
         KillerQueenItemPickupHandler.init();
         JesterItemPickupHandler.init();
         LicensedVillainItemPickupHandler.init();

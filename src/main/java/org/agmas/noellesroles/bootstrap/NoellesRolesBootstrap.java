@@ -114,6 +114,8 @@ public final class NoellesRolesBootstrap {
         NoellesRolesMovementBootstrap.init();
         NoellesRolesReplayBootstrap.register();
         NoellesRolesPsychoBootstrap.init();
+        // 自然掉心情由两端共用规则，因此在通用入口注册。
+        NoellesRolesMoodReductionBootstrap.init();
         // 心情类型与结算阵营属于独立职责，预留空分类入口；不在总入口堆入具体职业/词条判定。
         NoellesRolesMoodTypeBootstrap.init();
         NoellesRolesRoundEndBootstrap.init();

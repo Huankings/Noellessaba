@@ -1,6 +1,7 @@
 package org.agmas.noellesroles;
 
 
+import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import org.agmas.noellesroles.death.DeathProcessComponent;
@@ -160,6 +161,7 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerEntity.class, JasonAbilityPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(JasonAbilityPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, JasonAbilityBlindnessComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(JasonAbilityBlindnessComponent::new);
         /* 酸液速度和晕眩都是局内时间线状态，复活不复制，由时停者快照负责回滚。 */
+        registry.beginRegistration(PlayerEntity.class, DemonHunterPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(DemonHunterPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, KillerQueenPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(KillerQueenPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, PartyAnimalPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PartyAnimalPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, HeliumBuzzPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(HeliumBuzzPlayerComponent::new);

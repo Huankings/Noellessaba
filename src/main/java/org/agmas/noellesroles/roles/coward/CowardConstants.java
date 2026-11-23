@@ -15,6 +15,8 @@ public final class CowardConstants {
     public static final int SENSE_LEAVE_GRACE_TICKS = GameConstants.getInTicks(0, 4);
     /** 镇静试剂的持续时间。 */
     public static final int SEDATIVE_DURATION_TICKS = GameConstants.getInTicks(0, 45);
+    /** 镇静倒计时在客户端自行递减，服务端按此间隔校准。 */
+    public static final int SEDATIVE_SYNC_INTERVAL_TICKS = GameConstants.getInTicks(0, 1);
 
     /** 杀意感知的最大检测半径，超过这个距离的玩家不会参与计算。 */
     public static final float SENSE_RADIUS = 15.0f;

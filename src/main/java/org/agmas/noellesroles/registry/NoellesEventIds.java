@@ -251,4 +251,13 @@ public final class NoellesEventIds {
 
     private NoellesEventIds() {
     }
+
+    // 猎魔人爪印回放和疯魔护盾。
+    public static final Identifier DEMON_MARK_APPLIED = NoellesRolesCore.id("demon_mark_applied");
+    public static final Identifier DEMON_MARK_EXPIRED = NoellesRolesCore.id("demon_mark_expired");
+    public static final Identifier DEMON_MARK_ROOT_END = NoellesRolesCore.id("demon_mark_root_end");
+    public static final Identifier DEMON_MARK_SELF_ROOT = NoellesRolesCore.id("demon_mark_self_root");
+    public static final Identifier DEMON_MARK_VICTIM_ROOT = NoellesRolesCore.id("demon_mark_victim_root");
+    public static final Identifier DEMON_MOMENT_SHIELD = NoellesRolesCore.id("demon_moment_shield");
+    public static final Identifier DEMON_MOMENT_START = NoellesRolesCore.id("demon_moment_start");
 }
