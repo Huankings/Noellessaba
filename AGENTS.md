@@ -798,3 +798,13 @@ HUD/UI/准星/本能/心情图标：普通屏幕 HUD 优先走 `HudOverlayApi`�
 - 所有观察者信息必须使用 `GameFunctions.isPlayerSpectatingOrCreative(viewer)`，特殊存活授权玩家不属于观察者。
 - 赏金猎人目标是受限同步数据：只向普通非存活观察者发送，观察者恢复存活或目标职业变化时必须清理客户端缓存。
 - 新增或迁移准心 HUD 时按职业/词条拆 handler，并在对应客户端 bootstrap 注册；不要重新使用旧固定坐标 `registerExtraHud`。
+
+### 灵媒姿态交接和观察者身份覆盖
+
+- `roles/medium/MediumBodyPose` 保存完整头身方向及物理姿态，切相机前由 `MediumManager.lock` 镜像方向，实际接管/回归使用统一交接数据。Wathe 会先切死亡旁观再调用 afterMarkedDead，因此致死姿态在 `MediumRules` 的 beforeAttempt 捕获。
+- `MediumSession.lastBodyPose` 与 `soulBodyColor` 是会话运行态，`MediumRewind` 捕获与恢复该字段。`client/roles/medium/MediumPoseClientHandler` 负责交接帧和短暂追踪等待，并使用会话 UUID 校验。网络注册分别进入现有 payload、networking 和 tick bootstrap。 受保护配对沿用当前姿态和保存色。
+- `MediumObserverDisplayHandler` 通过 Wathe `ObserverRoleDisplayApi` 统一返回灵媒职业与资料 UUID，Harpy 从该 UUID 读取词条，关系行通过 `RoleNameHudApi.registerAdditionalLine` 排版。观看资格使用 `isPlayerSpectatingOrCreative`。
+- `OVERRIDE_OBSERVER_ROLE_DISPLAY`、`PRESERVE_SOUL_BODY_ROLE_COLOR` 默认开启。相关优先级、缩放、姿态标记位和等待时间集中在 `MediumConstants`，每项保留中文注释。
+- 原尸体显示色采用接受召唤前的真实分配职业色。`MediumBodyColorComponent` 保存机制专属 RGB，组件 id 为 `noellesroles:medium_body_color`，同时登记 CCA 和 fabric.mod.json。Wathe 的验尸快照独立保存死亡时职业。
+- 尸体快照已覆盖完整实体 NBT，所以显示色随实体恢复；`MediumRewind` 最终收束补发组件，包括显式未保存标记的清除状态。人工伪尸体使用原有伪造资料。
+- 修改 Wathe 显示 API 后先构建 Wathe，再替换 Harpy/Noelles 的 libs，构建 Harpy 并传递其 jar，最后构建 Noelles 与相关下游扩展。

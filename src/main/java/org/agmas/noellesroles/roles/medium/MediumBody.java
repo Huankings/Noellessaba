@@ -90,9 +90,4 @@ final class MediumBody {
         key.sync(player);
     }
 
-    static void moveTo(ServerPlayerEntity player, ServerPlayerEntity body) {
-        player.teleport(body.getServerWorld(), body.getX(), body.getY(), body.getZ(), body.getYaw(), body.getPitch());
-        player.setVelocity(body.getVelocity());
-        player.velocityModified = true;
-    }
 }

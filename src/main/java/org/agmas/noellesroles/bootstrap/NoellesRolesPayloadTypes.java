@@ -54,6 +54,8 @@ public final class NoellesRolesPayloadTypes {
         PayloadTypeRegistry.playC2S().register(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID, org.agmas.noellesroles.packet.role.medium.MediumActionC2S.CODEC);
         PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumStateS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumStateS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumAppearanceS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumAppearanceS2C.CODEC);
+        // 身体交接的姿态只在状态边界发送，独立载荷避免日常状态包携带完整姿态。
+        PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumPoseS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumPoseS2C.CODEC);
         PayloadTypeRegistry.playS2C().register(org.agmas.noellesroles.packet.role.medium.MediumRosterS2C.ID, org.agmas.noellesroles.packet.role.medium.MediumRosterS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(ThiefAllaySummonC2SPacket.ID, ThiefAllaySummonC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(MorphC2SPacket.ID, MorphC2SPacket.CODEC);

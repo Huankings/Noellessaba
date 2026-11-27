@@ -30,6 +30,7 @@
   "announcement.role.noellesroles.medium": "Medium",
   "announcement.goals.noellesroles.medium": "Let the souls of the dead possess you, and lead the others to uncover the truth...",
   "hud.noellesroles.medium.unselected": "None selected",
+  "hud.noellesroles.medium.observer_possessed_by": "Possessed by %s",
   "hud.noellesroles.medium.inventory": "Choose a soul to summon: %s",
   "hud.noellesroles.medium.selected": "Selected player: %s",
   "hud.noellesroles.medium.cooldown": "Ability ready in %s seconds",

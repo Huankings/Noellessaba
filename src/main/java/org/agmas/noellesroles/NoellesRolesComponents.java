@@ -3,6 +3,7 @@ package org.agmas.noellesroles;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
+import org.agmas.noellesroles.roles.medium.MediumBodyColorComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import org.agmas.noellesroles.death.DeathProcessComponent;
 import org.agmas.noellesroles.framing.DelusionPlayerComponent;
@@ -101,6 +102,8 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerEntity.class, VoodooPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(VoodooPlayerComponent::new);
         registry.beginRegistration(PlayerBodyEntity.class, BodyConsumedComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(BodyConsumedComponent::new);
         registry.beginRegistration(PlayerBodyEntity.class, CorpsemakerBodyComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(CorpsemakerBodyComponent::new);
+        // 灵媒原尸体的召唤前显示色随尸体 NBT 保存，并由 Wathe 观察者颜色 API 读取。
+        registry.beginRegistration(PlayerBodyEntity.class, MediumBodyColorComponent.KEY).end(MediumBodyColorComponent::new);
         registry.beginRegistration(PlayerEntity.class, AbilityPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(AbilityPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, ThiefPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ThiefPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, DousedPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(DousedPlayerComponent::new);

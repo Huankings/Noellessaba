@@ -74,6 +74,17 @@ final class MediumRules {
                     return session != null && session.phase == MediumPhase.TRANSITION && session.soul.equals(context.victim().getUuid())
                             ? DeathDecision.CANCEL : DeathDecision.PASS;
                 });
+        DeathApi.registerBeforeAttempt(NoellesRolesCore.id("medium_body_pose_before_death"),
+                DeathApi.PRIORITY_DEATH_PROCESS_STATE, context -> {
+                    ServerPlayerEntity victim = context.serverVictim();
+                    MediumSession session = victim == null ? null : find(victim);
+                    if (session == null || !session.phase.attached()) return;
+                    UUID controller = session.phase == MediumPhase.TRANSITION ? session.medium : session.soul;
+                    if (controller.equals(victim.getUuid())) {
+                        // 此时尚未被 Wathe 切为旁观，能完整记录致死瞬间的潜行、头部及身体姿态。
+                        session.lastBodyPose = MediumBodyPose.capture(victim);
+                    }
+                });
         DeathApi.registerAfterMarkedDead(NoellesRolesCore.id("medium_confirmed_death"),
                 DeathApi.PRIORITY_DEATH_PROCESS_STATE + MediumConstants.HOOK_PRIORITY_OFFSET, context -> {
                     ServerPlayerEntity victim = context.serverVictim();

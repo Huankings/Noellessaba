@@ -1096,3 +1096,20 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 结算前使用 Wathe `GameEvents.BEFORE_ROUND_END_SNAPSHOT` 解除会话，确保 RoundEndData 中灵魂仍显示原始职业并标记死亡、灵媒恢复为正常 Adventure；停局/管理员直接结束另外由 `BEFORE_GAME_STOP` 清理。时间回溯通过 `MediumRewind` 将会话、身体归属和双方快照作为一组恢复：participant id 使用 `noellesroles:medium_sessions`，生命周期 listener 使用不同的 `noellesroles:medium_rewind_listener`；两类注册共享唯一 ID 命名空间，不能复用同一个 id。发出但未接受的邀请在回溯开始时作废；已附身的双方保护资格联动，禁止只回滚一方或把借用物品栏复制成两份。此参与者数据是灵媒机制专属，不应改成把整个 `GameWorldComponent` 纳入快照。
 
 联机回归至少覆盖：死者和灵媒在邀请、过渡、接管、解除各阶段掉线/重连；双方分别死亡；代理刀击与 Wathe 环境伤害；任务/经济仅结算一次；原阵营胜负和 RoundEndData；恋人、影子小丑绑定；结算快照与管理员直接停局；回溯双方均受保护、均不受保护及历史帧只有一侧处于附身的情况；聊天/空间语音/语音组隔离。
+
+### 灵媒身体姿态与观察者显示
+
+身体交接使用 `MediumBodyPose` 保存视线、头部、身体朝向、上一帧角度/位置、速度、着地和潜行/冲刺/游泳姿态。`MediumManager.lock` 在切相机前镜像方向，接管和解除使用同一份姿态交接。`MediumRules` 在 Wathe 死亡模式切换之前捕获身体，灵魂替死后的回归可保留致死瞬间姿态。会话保存最近姿态与接受时真实职业色，掉线收尾和 `MediumRewind` 同步使用。 受回溯保护的配对保留当前身体方向与已保存尸体色，最终帧统一同步。
+
+客户端 `MediumPoseClientHandler` 在交接边界应用姿态，清理旧的实体位置及头部网络插值，并承接本地观察到的相对头身角度。尚未追踪目标实体时短暂等待，世界变化和会话阶段变化负责清理等待状态。`medium_pose` 载荷在状态边界发送，普通 tick 本地镜像锁定观察者方向。`medium_appearance` 增加会话 UUID，服务端与客户端需配套使用本次构建。
+
+`MediumObserverDisplayHandler` 使用 Wathe `ObserverRoleDisplayApi` 注册身份与尸体透视色覆盖。普通非存活观察者查看接管身体时，职业名、职业色、阵营和词条资料统一来自灵媒。Harpy 继续将职业与词条合成一行。准心关系提示使用 `RoleNameHudApi.registerAdditionalLine` 的动态下方行，显示“被%s附身”，参数使用灵魂真实账号名，文字为灵媒职业色。
+
+`MediumConstants` 提供两个默认开启的独立开关。
+
+- `OVERRIDE_OBSERVER_ROLE_DISPLAY` 控制接管身体的观察者职业名、职业色和身体词条资料覆盖。
+- `PRESERVE_SOUL_BODY_ROLE_COLOR` 控制原尸体的召唤前职业色保存与显示。
+
+原尸体颜色在灵魂接受申请前使用 `getAssignedRole` 取值，保存在每具已有真实尸体的 `MediumBodyColorComponent` 中。比如玩家以幻灵身份死亡，死后改为秃鹫再接受申请，原尸体透视色保存秃鹫色。颜色在本次附身结束后继续保留，下一次接受召唤可刷新。Wathe 的验尸职业仍使用其死亡时快照。人工伪尸体沿用自身规则。组件 id 为 `noellesroles:medium_body_color`，已注册 CCA 和 Fabric 清单，并随完整尸体 NBT 回溯；回溯结束补发一次恢复结果。
+
+联机验证重点包括侧头/快速转头/潜行/跑动交接、灵魂替死与掉线回归、中途观察者加入、显示词条来源、两个开关各自关闭，以及回溯到接受申请前后时原尸体颜色和附加行的恢复。

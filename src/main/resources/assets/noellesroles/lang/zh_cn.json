@@ -30,6 +30,7 @@
   "announcement.role.noellesroles.medium": "灵媒",
   "announcement.goals.noellesroles.medium": "让死者的灵魂附身于你，带领众人揭露真相...",
   "hud.noellesroles.medium.unselected": "暂未选择",
+  "hud.noellesroles.medium.observer_possessed_by": "被%s附身",
   "hud.noellesroles.medium.inventory": "选择你想召唤的灵魂:%s",
   "hud.noellesroles.medium.selected": "当前选择玩家:%s",
   "hud.noellesroles.medium.cooldown": "能力在 %s 秒后可用",

@@ -32,6 +32,7 @@ public final class NoellesClientTickBootstrap {
     }
 
     private static void tick(MinecraftClient client) {
+        org.agmas.noellesroles.client.roles.medium.MediumPoseClientHandler.tick(client);
         DemonHunterMuzzleEffects.tick();
         PerceiverClientPerceptionReporter.tick(client);
         RemembererClientEffects.tick(client);

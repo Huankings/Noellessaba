@@ -187,6 +187,8 @@ public final class MediumManager {
         ServerPlayerEntity medium = player(world, session.medium);
         if (medium == null || !isOperator(medium)) return;
         soul.closeHandledScreen();
+        // 必须在 TRANSITION 的平民有效身份生效前读取真实分配职业，并冻结原尸体显示色。
+        session.soulBodyColor = MediumBodyColorHandler.captureBeforeSummon(soul);
         // 记录死者自己的存档，先解除会产生死亡联动的绑定，再授予特殊存活。
         session.originalSoul = MediumBody.capture(soul);
         // 死者自有的镇静和安抚只保留在原身快照里，不在过渡期观察镜像上继续运行。
@@ -202,6 +204,7 @@ public final class MediumManager {
         mirrorMood(world, session, medium, soul, true);
         MediumReplay.record(world, MediumReplay.Event.ACCEPTED, soul, session.medium);
         broadcast(world, session, session.phase);
+        broadcastPose(world, session, session.medium, session.soul, session.lastBodyPose);
         syncPair(world, round, session);
     }
 
@@ -209,6 +212,9 @@ public final class MediumManager {
                                  ServerPlayerEntity medium, ServerPlayerEntity soul) {
         medium.closeHandledScreen();
         soul.closeHandledScreen();
+        // 在任何相机和模式变化之前捕获，保留头部与身体各自的朝向及潜行等姿态。
+        MediumBodyPose pose = MediumBodyPose.capture(medium);
+        session.lastBodyPose = pose;
         // 旧控制者先交出效果，镜像侧不保留镇静或安抚副本。
         NbtCompound body = MediumBody.take(medium);
         session.phase = MediumPhase.POSSESSED;
@@ -217,7 +223,7 @@ public final class MediumManager {
         PlayerLifeStateApi.clearAliveOverride(soul);
         soul.setCameraEntity(soul);
         soul.changeGameMode(GameMode.ADVENTURE);
-        MediumBody.moveTo(soul, medium);
+        pose.moveTo(soul);
         MediumBody.apply(soul, body);
         // 观察方不推进中毒。毒和体力只在真实控制者一边运行。
         MediumRules.clearMirrorPoison(medium);
@@ -225,6 +231,7 @@ public final class MediumManager {
         mirrorMood(world, session, soul, medium, true);
         MediumReplay.record(world, MediumReplay.Event.POSSESSED, soul, session.medium);
         broadcast(world, session, session.phase);
+        broadcastPose(world, session, session.medium, session.soul, pose);
         syncPair(world, round, session);
     }
 
@@ -232,6 +239,11 @@ public final class MediumManager {
         if (!watcher.isSpectator() || !PlayerLifeStateApi.hasAliveOverride(watcher)) {
             PlayerLifeStateApi.changeGameModeAsGameplayAlive(watcher, GameMode.SPECTATOR);
         }
+        // 原版 setCameraEntity 的传送使用观察者自身 yaw/pitch，因此必须先镜像当前方向。
+        MediumBodyPose pose = MediumBodyPose.capture(controller);
+        pose.applyLook(watcher);
+        MediumSession session = session(controller.getServerWorld(), controller.getUuid());
+        if (session != null) session.lastBodyPose = pose;
         if (watcher.getCameraEntity() != controller) watcher.setCameraEntity(controller);
     }
 
@@ -253,18 +265,23 @@ public final class MediumManager {
         if (round.sessions.remove(session.medium) != session) return;
         clearCommunication(session);
         boolean possessed = session.phase == MediumPhase.POSSESSED;
+        // Wathe 在 afterMarkedDead 前已切换旁观，致死时使用 beforeAttempt 保存的完整身体姿态。
+        MediumBodyPose returnPose = reason == End.SOUL_DEATH || soul == null
+                ? session.lastBodyPose : MediumBodyPose.capture(soul);
         if (possessed && soul != null && medium != null) {
             soul.closeHandledScreen();
             medium.closeHandledScreen();
             // 解除时归还附身期间的最新状态，包含在附身期间获得或消耗的效果时间。
             NbtCompound body = MediumBody.take(soul);
-            MediumBody.moveTo(medium, soul);
             MediumBody.apply(medium, body);
         }
         if (possessed && medium != null) {
+            if (returnPose != null) returnPose.moveTo(medium);
             medium.setCameraEntity(medium);
             PlayerLifeStateApi.clearAliveOverride(medium);
             if (reason != End.MEDIUM_DEATH) medium.changeGameMode(GameMode.ADVENTURE);
+            // 模式切换可能重置潜行/冲刺，恢复 Adventure 后再应用一次身体姿态。
+            if (returnPose != null) returnPose.apply(medium);
         }
         if (session.phase.attached()) {
             MediumRules.restoreOriginalModifiers(world, session);
@@ -280,6 +297,9 @@ public final class MediumManager {
                 }
             }
             broadcast(world, session, MediumPhase.IDLE);
+            if (possessed && medium != null && returnPose != null) {
+                broadcastPose(world, session, session.soul, session.medium, returnPose);
+            }
         }
         int ticks = switch (reason) {
             case IGNORED, PENDING_OFFLINE, INVALID -> MediumConstants.IGNORED_TICKS;
@@ -426,7 +446,12 @@ public final class MediumManager {
         if (round.rejoinCooldown.remove(id)) cooldown(world, round, id, MediumConstants.MEDIUM_REJOIN_TICKS);
         if (round.deadVoice.contains(id)) updateDeadVoice(world, id);
         for (MediumSession session : round.sessions.values()) {
-            if (session.phase.attached()) send(player, new MediumAppearanceS2C(session.medium, session.soul, session.phase));
+            if (session.phase.attached()) {
+                send(player, new MediumAppearanceS2C(session.id, session.medium, session.soul, session.phase));
+                UUID controller = session.phase == MediumPhase.TRANSITION ? session.medium : session.soul;
+                ServerPlayerEntity body = player(world, controller);
+                if (body != null) send(player, new MediumPoseS2C(session.id, controller, controller, MediumBodyPose.capture(body)));
+            }
         }
         if (isMedium(player)) sendRoster(round, player);
         syncPrivate(world, round, player);
@@ -457,7 +482,14 @@ public final class MediumManager {
     }
 
     static void broadcast(ServerWorld world, MediumSession session, MediumPhase phase) {
-        var packet = new MediumAppearanceS2C(session.medium, session.soul, phase);
+        var packet = new MediumAppearanceS2C(session.id, session.medium, session.soul, phase);
+        for (ServerPlayerEntity viewer : world.getPlayers()) send(viewer, packet);
+    }
+
+    /** 阶段包先发送，姿态包随后关联同一会话；日常锁视角只在本地镜像方向。 */
+    static void broadcastPose(ServerWorld world, MediumSession session, UUID source, UUID target, MediumBodyPose pose) {
+        if (pose == null) return;
+        var packet = new MediumPoseS2C(session.id, source, target, pose);
         for (ServerPlayerEntity viewer : world.getPlayers()) send(viewer, packet);
     }
 

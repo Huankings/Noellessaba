@@ -28,18 +28,31 @@ import java.util.*;
 /** 客户端只缓存服务端公布的阶段、个人名单和必要的外观映射。 */
 public final class MediumClient {
     private static final Map<UUID, MediumAppearanceS2C> APPEARANCES = new HashMap<>();
+    // 包含刚结束的会话，允许 IDLE 后紧随的回归包，并拒绝上一轮配对的迟到姿态。
+    private static final Map<UUID, UUID> LAST_SESSIONS = new HashMap<>();
+    private static World cachedWorld;
     private static MediumStateS2C state;
     private static List<MediumRosterS2C.Entry> roster = List.of();
     private static long untilMillis;
     private MediumClient() {}
 
     public static void registerPackets() {
-        ClientPlayNetworking.registerGlobalReceiver(MediumRosterS2C.ID, (packet, context) -> context.client().execute(() -> roster = packet.players()));
+        ClientPlayNetworking.registerGlobalReceiver(MediumRosterS2C.ID, (packet, context) -> context.client().execute(() -> {
+            ensureWorld(context.client());
+            roster = packet.players();
+        }));
         ClientPlayNetworking.registerGlobalReceiver(MediumAppearanceS2C.ID, (packet, context) -> context.client().execute(() -> {
+            ensureWorld(context.client());
+            LAST_SESSIONS.put(packet.medium(), packet.session());
+            LAST_SESSIONS.put(packet.soul(), packet.session());
+            MediumPoseClientHandler.forget(packet.medium(), packet.soul());
             if (packet.phase().attached()) APPEARANCES.put(packet.soul(), packet);
             else APPEARANCES.remove(packet.soul());
         }));
+        ClientPlayNetworking.registerGlobalReceiver(MediumPoseS2C.ID,
+                (packet, context) -> context.client().execute(() -> MediumPoseClientHandler.receive(context.client(), packet)));
         ClientPlayNetworking.registerGlobalReceiver(MediumStateS2C.ID, (packet, context) -> context.client().execute(() -> {
+            ensureWorld(context.client());
             boolean takeover = packet.phase() == MediumPhase.POSSESSED && (state == null || state.phase() != MediumPhase.POSSESSED);
             state = packet;
             untilMillis = Util.getMeasuringTimeMs() + packet.ticks() * 1000L / MediumConstants.TICKS_PER_SECOND;
@@ -129,6 +142,24 @@ public final class MediumClient {
     }
 
     static MediumStateS2C state() { return state; }
+    /** 所有观察者显示规则共用服务端配对，只在当前活动对局的接管阶段返回。 */
+    static MediumAppearanceS2C possession(UUID target) {
+        var world = MinecraftClient.getInstance().world;
+        if (world == null || GameWorldComponent.KEY.get(world).getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) return null;
+        var appearance = APPEARANCES.get(target);
+        return appearance != null && appearance.phase() == MediumPhase.POSSESSED ? appearance : null;
+    }
+
+    static Collection<MediumAppearanceS2C> appearances() { return APPEARANCES.values(); }
+    static boolean matchesSession(UUID player, UUID session) { return session.equals(LAST_SESSIONS.get(player)); }
+
+    /** 世界切换时清理上一世界的配对、HUD 和延迟姿态，再接收新世界的数据。 */
+    static void ensureWorld(MinecraftClient client) {
+        if (cachedWorld == client.world) return;
+        reset();
+        cachedWorld = client.world;
+    }
+
     public static List<MediumRosterS2C.Entry> roster() { return roster; }
     public static UUID selected() { return state == null ? null : state.selection(); }
     public static Text selectedName() {
@@ -138,6 +169,9 @@ public final class MediumClient {
 
     public static void reset() {
         APPEARANCES.clear();
+        LAST_SESSIONS.clear();
+        MediumPoseClientHandler.reset();
+        cachedWorld = null;
         state = null;
         roster = List.of();
         untilMillis = 0;

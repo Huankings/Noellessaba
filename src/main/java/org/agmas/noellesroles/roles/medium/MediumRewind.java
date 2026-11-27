@@ -72,6 +72,9 @@ public final class MediumRewind implements TimekeeperSnapshotParticipant, Timeke
             entry.putString("phase", session.phase.name());
             entry.putLong("remaining", Math.max(0, session.deadline - world.getTime()));
             entry.put("original_soul", session.originalSoul.copy());
+            // 身体姿态与同一会话归属一起倒放，旧快照缺失此字段时由恢复后的操作者补齐。
+            if (session.lastBodyPose != null) entry.put("body_pose", session.lastBodyPose.toNbt());
+            if (session.soulBodyColor != null) entry.putInt("soul_body_color", session.soulBodyColor);
             NbtList modifiers = new NbtList();
             for (Identifier modifier : session.suspendedModifiers) modifiers.add(NbtString.of(modifier.toString()));
             entry.put("modifiers", modifiers);
@@ -123,6 +126,8 @@ public final class MediumRewind implements TimekeeperSnapshotParticipant, Timeke
             MediumSession session = new MediumSession(entry.getUuid("id"), medium, soul,
                     MediumPhase.valueOf(entry.getString("phase")), world.getTime() + entry.getLong("remaining"));
             session.originalSoul = entry.getCompound("original_soul").copy();
+            if (entry.contains("body_pose")) session.lastBodyPose = MediumBodyPose.fromNbt(entry.getCompound("body_pose"));
+            if (entry.contains("soul_body_color")) session.soulBodyColor = entry.getInt("soul_body_color");
             for (var modifier : entry.getList("modifiers", NbtList.STRING_TYPE)) {
                 Identifier id = Identifier.tryParse(modifier.asString());
                 if (id != null) session.suspendedModifiers.add(id);
@@ -170,11 +175,21 @@ public final class MediumRewind implements TimekeeperSnapshotParticipant, Timeke
             MediumManager.updateCommunication(session);
             TrainVoicePlugin.resetPlayer(session.soul);
             PlayerLifeStateApi.setForensicallyDead(soul, true);
+            // 玩家通用快照先恢复位置，这里补回属于同一历史会话的头部、身体和动作姿态。
+            var controller = session.phase == MediumPhase.TRANSITION ? medium : soul;
+            boolean protectedPair = protectedIds != null && protectedIds.contains(session.medium);
+            if (!protectedPair && session.lastBodyPose != null) session.lastBodyPose.apply(controller);
+            if (protectedPair && session.soulBodyColor != null) {
+                // 受保护配对沿用当前身体方向及召唤前保存色，覆盖全局尸体快照的历史恢复。
+                MediumBodyColorHandler.restoreColor(world, session.soul, session.soulBodyColor, false);
+            }
             if (session.phase == MediumPhase.TRANSITION) MediumManager.lock(soul, medium);
             else MediumManager.lock(medium, soul);
             MediumManager.broadcast(world, session, session.phase);
+            MediumManager.broadcastPose(world, session, controller.getUuid(), controller.getUuid(), session.lastBodyPose);
         }
         if (dirty) modifiers.sync();
+        MediumBodyColorHandler.syncAfterRewind(world);
         for (var player : world.getPlayers()) MediumManager.syncPrivate(world, round, player);
     }
 

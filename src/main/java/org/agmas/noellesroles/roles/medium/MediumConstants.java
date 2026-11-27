@@ -44,6 +44,28 @@ public final class MediumConstants {
     public static final int INVENTORY_LABEL_GAP = 20;
     /** 使用职业肤色覆盖和输入过滤的优先级。 */
     public static final int CLIENT_RULE_PRIORITY = 500;
+    /** 是否向非存活观察者统一显示灵媒的职业名、职业色和身体词条资料。 */
+    public static final boolean OVERRIDE_OBSERVER_ROLE_DISPLAY = true;
+    /** 是否保存接受召唤前的真实职业色，作为该灵魂原尸体的独立透视显示色。 */
+    public static final boolean PRESERVE_SOUL_BODY_ROLE_COLOR = true;
+    /** 观察者身份与尸体颜色在公开显示接口内部的覆盖优先级。 */
+    public static final int OBSERVER_DISPLAY_PRIORITY = CLIENT_RULE_PRIORITY;
+    /** 被附身提示在准心动态附加行中的排列优先级。 */
+    public static final int OBSERVER_STATUS_PRIORITY = CLIENT_RULE_PRIORITY;
+    /** 被附身提示相对于 Wathe 准心名字文字的缩放。 */
+    public static final float OBSERVER_STATUS_SCALE = 1.0F;
+    /** 尸体尚未保存召唤前职业色时使用的标记。 */
+    public static final int UNSET_BODY_ROLE_COLOR = -1;
+    /** 交接包先于目标实体进入追踪时，最多等待一个游戏秒。 */
+    public static final int POSE_PACKET_WAIT_TICKS = TICKS_PER_SECOND;
+    /** 姿态同步标记位，表示身体处于潜行状态。 */
+    public static final int POSE_SNEAKING_FLAG = 1;
+    /** 姿态同步标记位，表示身体处于冲刺状态。 */
+    public static final int POSE_SPRINTING_FLAG = 2;
+    /** 姿态同步标记位，表示身体处于游泳状态。 */
+    public static final int POSE_SWIMMING_FLAG = 4;
+    /** 姿态同步标记位，表示身体当前着地。 */
+    public static final int POSE_ON_GROUND_FLAG = 8;
     /** 快照、回放和选择名单对单个玩家名称的长度上限。 */
     public static final int MAX_NAME_LENGTH = 64;
     /** 每个数据包能承载的参赛玩家上限。 */
