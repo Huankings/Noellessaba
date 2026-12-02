@@ -14,7 +14,8 @@ public final class NecromancerConstants {
 
     public static final int ROLE_COLOR = 0x9457ff;
     public static final int REVIVE_COOLDOWN_TICKS = GameConstants.getInTicks(2, 30);
-    public static final int REVIVE_COOLDOWN_SECONDS = 150;
+    /** 指南书秒数从服务端实际使用的冷却 tick 换算，修改冷却时只需调整上面的常量。 */
+    public static final int REVIVE_COOLDOWN_SECONDS = REVIVE_COOLDOWN_TICKS / GameConstants.getInTicks(0, 1);
     public static final int REVIVED_BALANCE = 200;
     public static final boolean HAS_KILLER_SHOP = true;
 
@@ -23,7 +24,7 @@ public final class NecromancerConstants {
         return REVIVE_COOLDOWN_SECONDS;
     }
 
-    /** 同上，绿皮书中文/英文说明按分钟展示会更自然。 */
+    /** 保留旧版指南书 %13$s 的整数分钟参数，供沿用旧占位符的资源包使用。 */
     public static int guidebookReviveCooldownMinutes() {
         return REVIVE_COOLDOWN_SECONDS / 60;
     }

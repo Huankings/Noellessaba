@@ -84,7 +84,7 @@
   "replay.global.noellesroles.demon_moment_start": "%s进入了猎魔时刻",
   "guidebook.role.noellesroles:demon_hunter": "猎魔人",
   "guidebook.role.title.noellesroles:demon_hunter": "寻觅疯魔",
-  "guidebook.role.description.noellesroles:demon_hunter": "猎魔人是能够感知疯魔的义警(不同阵营的疯魔为不同的阵营颜色)。他开局携带猎枪，猎枪可以直接终结非无辜阵营的疯魔并且减少猎枪的cd\n\n他可从心情任务和被动收入获得金币。商店可购买猎魔爪印和猎魔时刻\n\n猎魔爪印能标记玩家(半径2格内对准玩家蓄力使用，否则对自己使用)，限制敌对疯魔击杀后的行动(被非无辜疯魔击杀则给疯魔定身5s，标记非无辜玩家开疯魔则击杀玩家会导致自身定身3s)，同时可以强化友方疯魔的移动速度(移速变为原来的2倍)。\n\n购买猎魔时刻可获得双枪与护盾。双枪独立cd，猎魔时刻期间不掉体力，获得夜视效果，且不掉san值\n\n对于猎魔人来说，猎杀疯魔是他最擅长的存在",
+  "guidebook.role.description.noellesroles:demon_hunter": "猎魔人是能够感知疯魔的义警(不同阵营的疯魔为不同的阵营颜色)。他开局携带猎枪，猎枪可以直接终结非无辜阵营的疯魔并且减少猎枪的cd\n\n他可从心情任务和被动收入获得金币。商店可购买猎魔爪印和猎魔时刻\n\n猎魔爪印能标记玩家(半径2格内对准玩家蓄力使用，否则对自己使用)，限制敌对疯魔击杀后的行动(被非无辜疯魔击杀则给疯魔定身5s，标记非无辜玩家开疯魔则击杀玩家会导致自身定身3s)，同时可以强化友方疯魔的移动速度(移速变为原来的 2.5 倍)。\n\n购买猎魔时刻可获得双枪与护盾。双枪独立cd，猎魔时刻期间不掉体力，获得夜视效果，且不掉san值\n\n对于猎魔人来说，猎杀疯魔是他最擅长的存在",
   "announcement.role.noellesroles.medium": "灵媒",
   "announcement.goals.noellesroles.medium": "让死者的灵魂附身于你，带领众人揭露真相...",
   "hud.noellesroles.medium.unselected": "暂未选择",
@@ -120,9 +120,9 @@
   "replay.global.noellesroles.medium_possessed": "%s 成功接管附身了 %s 的身体",
   "replay.global.noellesroles.medium_passive": "%s 重新掌控了自己的身体",
   "replay.global.noellesroles.medium_active": "%s 解除了被附身状态并重新掌控自己的身体",
+  "guidebook.role.noellesroles:medium": "灵媒",
   "guidebook.role.title.noellesroles:medium": "灵魂召唤",
   "guidebook.role.description.noellesroles:medium": "在背包中选择一名本局参赛者，按能力键召唤其灵魂。死者同意后将短暂旁观你，随后接管你的身体。接管期间可按能力键收回控制。\n\n附身期间若受到伤害，则死者灵魂解离后你回归(不生成尸体)，你们从同意的那一刻起，心情值，任务条都是被绑定好的，死者可以操控你的身体帮助你完成任务\n\n在关键时刻，死者能发挥重要的作用，但要注意，不是所有的灵魂都是善意的存在...",
-  "guidebook.role.noellesroles:medium": "灵媒",
   "announcement.role.noellesroles.killer_queen": "杀手皇后",
   "announcement.goals.noellesroles.killer_queen": "好戏，现在开幕！",
   "announcement.win.noellesroles.killer_queen": "杀手皇后获胜",
@@ -167,8 +167,8 @@
   "guidebook.role.title.noellesroles:killer_queen": "好戏开幕",
   "guidebook.role.description.noellesroles:killer_queen": "阵营：杀手中立\n\n吼吼，好戏上演咯！\n杀手皇后比起屠杀，更喜欢和平的赢下比赛\n\n可透视杀手，非独立中立的中立阵营和模仿者\n\n商店可购买酸液放置托盘，拿取的好人和独立中立(简称有效目标)会被带上标记。饮用的玩家基本都会被晕眩并给有效目标和自己金币\n\n购买杀手皇后疯魔可敲击玩家，杀手和杀手中立无法开启疯魔与杀人，敲到的玩家会被定身并且给未标记有效目标上标记(达到次数可获得一层护盾)，疯魔结束后这些疯魔标记会消失\n\n当所有有效目标都上标记的时候，杀手皇后可带领杀手和杀手中立以及被招募的玩家一起胜利。\n\n能力键对准范围玩家释放，对准杀手释放则洗牌其杀手职业，对准被招募玩家或者模仿者释放则可以招募他杀掉目标变成杀手(招募机会需要杀手死亡或者招募玩家死亡获得)\n\n所以还等什么？带领着你的杀手们一起和平的赢下比赛吧！",
 
-
   "key.noellesroles.ability": "能力",
+  "tip.noellesroles.ability.can_use": "按下 %s 使用能力",
   "tip.selected": "已选中",
   "tip.noellesroles.cooldown": "能力在 %s 秒后可用",
   "ui.noellesroles.pagination.previous": "上一页",
@@ -185,7 +185,6 @@
   "guidebook.role.title.noellesroles:amnesiac": "隐藏真面目",
   "guidebook.role.description.noellesroles:amnesiac": "一位中立的乘客，拥有扮演他人身份的能力。\n\n虽然失忆患者在回合开始时是一位真正的中立乘客，但如果他遇到了尸体，他可以选择 \"扮演\" 这具尸体的身份, 并且一直扮演下去(即使是伪造的尸体)。\n失忆患者每个回合只能使用一次能力，因为持续扮演一个角色会让他忘记自己原本的身份。",
 
-
   "announcement.goals.noellesroles.initiate": "除掉同门，晋升杀手",
   "announcement.role.noellesroles.initiate": "初学者",
   "announcement.title.noellesroles.initiate": "复仇心理",
@@ -194,7 +193,6 @@
   "guidebook.role.noellesroles:initiate": "初学者",
   "guidebook.role.title.noellesroles:initiate": "复仇心理",
   "guidebook.role.description.noellesroles:initiate": "初学者与一位宿敌共同来到于此，他们唯一的愿望就是解决掉对方。\n\n初学者总是会出现两位，两位初学者必须互相竞争并赚取 200 金币来购买一把匕首击杀掉对方。\n在完成这项艰巨的杀人任务后，击杀成功的初学者将会随机成为新的杀手角色。\n\n如果初学者杀错了人，目标不会死亡，杀错人的初学者会因考核失败而死亡，其他存活初学者会随机变成杀手。\n\n如果初学者被好人阵营或义警阵营杀死，其他存活初学者会随机变成杀手；如果被杀手杀死，则会随机变成好人或义警；如果被中立杀死，则会随机变成其他中立职业；如果死于掉出列车、精神崩溃、考核失败等没有凶手来源的死因，其他存活初学者会随机变成杀手。",
-
 
   "announcement.goals.noellesroles.thief": "窃取武器，成为最后的幸存者",
   "announcement.role.noellesroles.thief": "小偷",
@@ -237,7 +235,6 @@
   "guidebook.role.title.noellesroles:thief": "小偷",
   "guidebook.role.description.noellesroles:thief": "一个中立杀手，目标是成为最后的幸存者。偷窃以求生存。空手时，按§e交互键§r（默认右键）对玩家进行交互，从其物品栏中窃取一件随机物品。每次成功偷窃会触发§e70 秒冷却§r。如果没有物品可偷，每次尝试仍会触发§e14 秒冷却§r。\n\n小偷可召唤悦灵远程偷取物品，背包选择指定目标和数量，悦灵会亲自为你偷取该目标玩家的物品(若中途死亡或断线则会选择新的目标)，悦灵可被武器杀死。但悦灵可穿过所有门。\n\n窃取§e左轮手枪§r、§e匕首§r、§e猎刀§r、§e飞斧§r或§e强盗手枪§r等关键武器后，只要场上仍有可用武器且小偷还活着，普通乘客/杀手结算就会被拖住。\n\n本能会高亮显示玩家和物品，可能标记出重要物品。选择好你的目标，把握恰当的时机，将他人的物品收入囊中，并用你的智慧，成为唯一的赢家",
 
-
   "announcement.goals.noellesroles.licensed_villain": "杀死所有人即可获胜！",
   "announcement.role.noellesroles.licensed_villain": "执照恶棍",
   "announcement.win.noellesroles.licensed_villain": "执照恶棍胜利",
@@ -248,7 +245,6 @@
   "guidebook.role.noellesroles:licensed_villain": "执照恶棍",
   "guidebook.role.title.noellesroles:licensed_villain": "持证上岗",
   "guidebook.role.description.noellesroles:licensed_villain": "你要问我什么是正义？哈哈，正义可从来不是好人的专属。\n\n正义只属于愿意执行的人，而今天，我将带着这份正义，将你们杀光殆尽。",
-
 
   "announcement.goals.noellesroles.arsonist": "泼上汽油，等待时机，点火焚烧",
   "announcement.role.noellesroles.arsonist": "纵火犯",
@@ -270,7 +266,6 @@
   "guidebook.role.noellesroles:arsonist": "纵火犯",
   "guidebook.role.title.noellesroles:arsonist": "汽油爱好者",
   "guidebook.role.description.noellesroles:arsonist": "纵火犯成功将一罐汽油与一个打火机偷偷带了进来。要问他的任务是什么？哈哈，根本不存在，他只是为了寻欢作乐，用其他乘客的生命找乐子。\n\n纵火犯可以将汽油泼向其他乘客。\n当至少有 30% 的乘客被泼上汽油后，他便可点燃这些乘客，无论这些乘客所属什么阵营，都会立即用熊熊烈火杀死他们。",
-
 
   "announcement.goals.noellesroles.convener": "召集活人，让他们蒙上死者的面孔！",
   "announcement.role.noellesroles.convener": "召集者",
@@ -295,7 +290,6 @@
   "guidebook.role.title.noellesroles:convener": "摆渡灵魂",
   "guidebook.role.description.noellesroles:convener": "召集人游走于灵魂的境地，他的能力是将死去的尸体进行活人的召集，当他召集了足够多的次数的时候，召集人将获得游戏的胜利\n\n同时，召集者获得永久变形死人的能力，而被召集的人则会变成死去的尸体一段时间。在这段时间内，召集者的能力会阻止杀手的本能透视和分别队友的能力，这足以造成非常大的混乱\n\n有人说他这是执行他正义的化身，也有人说他这是搅乱当前的局势...",
 
-
   "announcement.goals.noellesroles.dreamer": "寻觅梦境，投喂试剂，我与杀手烙印记",
   "announcement.role.noellesroles.dreamer": "梦者",
   "tip.noellesroles.dreamer.imprint": "%s 与你烙下了印记",
@@ -313,7 +307,6 @@
   "guidebook.role.noellesroles:dreamer": "梦者",
   "guidebook.role.title.noellesroles:dreamer": "虚幻编织者",
   "guidebook.role.description.noellesroles:dreamer": "梦者是一位为杀手组织服务的角色，他游走于现实与虚幻之间。\n\n初始携带梦之印记，可以对目标使用，使其额外承受一次攻击。\n\n当被印记标记的目标受到伤害时，会立即传送回梦者身边，并为梦者添加一次服用幻觉试剂的非杀手玩家数量的计数。\n\n需要服用幻觉试剂的非杀手玩家数量为总玩家数的四分之一，当有足够的非杀手玩家服用幻觉试剂后，梦者的身份转变为杀手。\n\n对梦者而言，现实只是一场可以被改写的梦。",
-
 
   "announcement.goals.noellesroles.hacker": "辅助杀手破解平民的身份",
   "announcement.role.noellesroles.hacker": "黑客",
@@ -336,7 +329,6 @@
   "guidebook.role.title.noellesroles:hacker": "幕后协助者",
   "guidebook.role.description.noellesroles:hacker": "黑客是杀手团队中的技术精英，他会在暗地里帮助杀手达成获胜目标。\n\n黑客为所有杀手都配备了手机，这可以方便他们远程交流。\n\n破解身份的技术也是一个黑客该具备的技能，他可以在对着一名玩家看足够久的时间后完成对其身份的破解，并发送到全体杀手同伙的手机上，然后获得报酬。\n\n当然，黑客也可以利用自己的技术帮助杀手关闭灯光、刷新武器冷却或技能冷却，甚至是清除他们身上的的药水效果！\n\n铭记黑客需要伪装，万万不可过早向平民暴露自己的身份...",
 
-
   "announcement.goals.noellesroles.jester": "与杀手合作，让好人对你的伤害成为你狂暴乱杀的动力！",
   "announcement.role.noellesroles.jester": "狂信者",
   "psycho_mode.noellesroles.jester": "疯魔时刻",
@@ -344,7 +336,6 @@
   "guidebook.role.noellesroles:jester": "狂信者",
   "guidebook.role.title.noellesroles:jester": "流亡的魔术师",
   "guidebook.role.description.noellesroles:jester": "狂信者来自一个遥远的王国，尽心尽力服侍了国王一辈子，他将表演此生最后一个载入史册的戏法。\n\n当狂信者被平民的左轮击中时，他将进入狂暴模式，碾碎所有挡路的乘客，所经之处一片狼藉。\n\n幸运的是，狂信者无法自行进入狂暴模式，所以在考虑要枪杀哪位乘客时，要三思而后行。",
-
 
   "announcement.goals.noellesroles.shadow_jester": "是杀死另一半成为辅佐杀手的狂信，还是与你的另一半共同取得胜利？",
   "announcement.role.noellesroles.shadow_jester": "影子小丑",
@@ -376,7 +367,6 @@
   "guidebook.role.title.noellesroles:shadow_jester": "命运玩弄",
   "guidebook.role.description.noellesroles:shadow_jester": "影子小丑成对的来到了这里。他们为了各自的念想而实施计划\n\n他们需要在开局后完成指定的任务数来获得一把匕首，匕首只能杀死另一半。当另一半死亡，自己则变成狂信者辅佐杀手。但他们也可以缔结誓言，被命运维系\n\n在缔结誓言后，同意人获得左轮手枪，申请人获得开锁器，并都解锁本能透视\n\n缔结誓言开始后，他们需要杀死所有人来获得单独的胜利，在杀手阵营或者好人阵营的一方死完后，进入谢幕时刻\n\n谢幕时刻，双方获得左轮，开锁器和撬棍，同时左轮手枪冷却降低，他们将一同与其他玩家战斗，直到获得游戏的胜利\n\n所以，究竟是辅佐杀手的意愿更加诱人，还是一同摘取胜利的果实更有成就感？",
 
-
   "announcement.goals.noellesroles.morphling": "使用变形能力和试剂愚弄所有人",
   "announcement.role.noellesroles.morphling": "变形怪",
   "hud.noellesroles.morphling.ready": "变形已就绪",
@@ -406,13 +396,11 @@
   "guidebook.role.title.noellesroles:morphling": "危险的怪物",
   "guidebook.role.description.noellesroles:morphling": "这种远古的怪物掌握了伪装的能力，它们可以伪装成任何乘客。\n\n即使伪装成的乘客死亡，伪装也不会解除，直到时间结束才显露出原本的丑陋模样。\n\n变形怪通常喜欢针对沉默寡言的乘客，因为它们还没法模仿声音。\n\n变形怪同时拥有变形试剂和变形能力的加成，只要变形杀人或者被变形试剂变形的人杀人或被杀，都会获得价格不菲的金币。\n\n被变形的玩家被枪将不会触发小脑，这通常会让好人以为自己找到凶手\n\n它最喜欢的搭档是造尸怪，因为它们可以对好人上演一场完美的欺诈。",
 
-
   "announcement.goals.noellesroles.awesome_binglus": "我们尊贵的13道具大人！",
   "announcement.role.noellesroles.awesome_binglus": "记者",
   "guidebook.role.noellesroles:awesome_binglus": "记者",
   "guidebook.role.title.noellesroles:awesome_binglus": "帅气的宾鲁斯",
   "guidebook.role.description.noellesroles:awesome_binglus": "*用意念吹爆煎饼*\n\n\n\n是的，这只是一个携带着一堆便条的普通乘客，哈哈。\n\n好吧并非如此，其实这个乘客拿自己的4个便签换来了一个撬棍，也许在某些时刻可以发挥重大作用？",
-
 
   "announcement.role.noellesroles.cook": "厨师",
   "announcement.goals.noellesroles.cook": "制作食材，以锅保命",
@@ -442,7 +430,6 @@
   "guidebook.role.title.noellesroles:cook": "颠勺大师",
   "guidebook.role.description.noellesroles:cook": "作为厨师而受到大家欢迎，毕竟谁不想在旅途中吃上一口热乎的呢？\n\n平底锅不仅能用来烹饪，危急时刻还能当做武器击晕敌人。甚至，它能够用来挡子弹！\n\n每当有人食用食物时，厨师能够短暂地看到他们的位置。同时，厨师可以将食物喂给他们，只要帮助他们完成任务，厨师就可以获得不菲的金币奖励\n\n厨师还可以购买飞锅，飞锅可远程投掷，被命中的人会造成和平底锅一样的眩晕\n\n同时，厨师可以购买专门的疯魔模式获得无限制飞锅投掷来保护大家\n\n将食物和保护带给好人的厨师，注定会成为杀手优先清除的目标...",
 
-
   "announcement.role.noellesroles.drugmaker": "制毒师",
   "announcement.goals.noellesroles.drugmaker": "用毒药征服所有人！",
   "tip.noellesroles.drugmaker.poison_failed": "它似乎无法中毒...",
@@ -462,8 +449,6 @@
   "guidebook.role.title.noellesroles:drugmaker": "绝命毒师",
   "guidebook.role.description.noellesroles:drugmaker": "有着精致的毒药工具，可以使其他人中毒身亡，对你而言，单纯毒死他人就让你感到无尽的快乐。",
 
-
-
   "announcement.role.noellesroles.kidnapper": "绑匪",
   "announcement.goals.noellesroles.kidnapper": "将乘客绑架到隐蔽的角落。",
   "tip.noellesroles.kidnapper.daze_failed": "它似乎无法被迷晕...",
@@ -480,7 +465,6 @@
   "guidebook.role.title.noellesroles:kidnapper": "老练绑手",
   "guidebook.role.description.noellesroles:kidnapper": "作为老练的绑匪，商店可购买迷药，用迷药可以来迷晕人质并成为跟随自己，杀死被劫持的人质可以额外获得金币",
 
-
   "announcement.role.noellesroles.robot": "机器人",
   "announcement.goals.noellesroles.robot": "机械之躯，毫无感性。",
   "tip.noellesroles.robot.night_vision": "按下 %s 键发动夜视",
@@ -488,7 +472,6 @@
   "guidebook.role.noellesroles:robot": "机器人",
   "guidebook.role.title.noellesroles:robot": "毫无感情的机器",
   "guidebook.role.description.noellesroles:robot": "只是一个由零件构成的机器，毫无感情可言，而因为能量消耗来自于外界的电力补充因此永远拥有无限体力。\n\n可以发动一次夜视效果从而应对突发的停电状况",
-
 
   "announcement.role.noellesroles.starstruck": "星界使者",
   "announcement.goals.noellesroles.starstruck": "万象天地，星界能力，刹那眼界透真谛",
@@ -499,7 +482,6 @@
   "guidebook.role.title.noellesroles:starstruck": "加冕的天文学家",
   "guidebook.role.description.noellesroles:starstruck": "一名爱好和平的乘客，拥有奇迹般的能力，想要帮助他人，却经常不被理解显得格格不入。\n\n每间隔 %2$s 秒，星界使者可以激活他的能力，获得 %3$s 秒的透视本能与更快的移动速度。但这样会暴露自己的身份，将自己暴露在危险之中。",
   "guidebook.role.description.noellesroles:starstruck.cooldown_decreased": "\n\n每完成一项任务，星界力的冷却时长将会减免 %s 秒。",
-
 
   "announcement.role.noellesroles.muzzler": "静语者",
   "guidebook.role.noellesroles:muzzler": "静语者",
@@ -535,18 +517,22 @@
 
   "announcement.role.noellesroles.avaricious": "扒手",
   "announcement.goals.noellesroles.avaricious": "靠近受害者以获取财富",
+  "guidebook.role.noellesroles:avaricious": "扒手",
+  "guidebook.role.title.noellesroles:avaricious": "贪婪的杀人犯",
+  "guidebook.role.description.noellesroles:avaricious": "扒手是杀手的一员，使用普通杀手商店。\n扒手靠近其他乘客获取金币，每分钟结算一次。\n\n半径 %11$s 格内，每名符合条件的乘客会让扒手获得 %12$s 金币，金币直接发给扒手。",
   "hud.noellesroles.avaricious.payout_timer": "偷取倒计时 %s 秒",
   "hud.noellesroles.avaricious.expected_payout": "预计可偷取 %s§f\uE781§r",
   "replay.global.noellesroles.avaricious_stole_coins": "%s 偷取了共 %s §f\uE781§r",
 
-
   "announcement.role.noellesroles.necromancer": "死灵法师",
   "announcement.goals.noellesroles.necromancer": "复活死者，让他们为你效力",
+  "guidebook.role.noellesroles:necromancer": "死灵法师",
+  "guidebook.role.title.noellesroles:necromancer": "暗黑巫师",
+  "guidebook.role.description.noellesroles:necromancer": "死灵法师毕生修炼暗黑魔法，钻研出了让死者复生并为自己效力的能力。\n\n有可用复活次数时，可与尸体交互，将这名乘客复活为杀手。能力冷却 %15$s 秒。复活者会获得一个随机的已启用杀手职业，排除死灵法师。",
   "hud.noellesroles.necromancer.possible_revive": "与其互动可将此玩家复活为杀手",
   "hud.noellesroles.necromancer.no_possible_revive": "在使用能力之前，你的一名同伴必须先死亡",
   "hud.noellesroles.necromancer.cooldown": "你必须等待 %s 秒后才能尝试",
   "message.noellesroles.necromancer.announcement_fallback": "复活职业公告缺失，已使用原版杀手公告兜底",
-
 
   "announcement.goals.noellesroles.conductor": "你能打开魔女岛上所有的门",
   "announcement.role.noellesroles.conductor": "典狱长",
@@ -558,7 +544,6 @@
   "guidebook.role.title.noellesroles:conductor": "钥匙管理员",
   "guidebook.role.description.noellesroles:conductor": "典狱长是这个%1$s的管理者，他有权进入所有乘客的房间。\n\n典狱长持有万能钥匙，可以打开魔女岛上所有的门。这把钥匙会在典狱长死亡时掉落，杀手们也可捡起钥匙伪装自己，所以请务必要不惜一切的保管好钥匙。\n\n当乘客人数少于 10 人时，典狱长的钥匙会显示为撬锁器，不要被迷惑，你的眼睛可能会欺骗你，紧握你的左轮手枪准备随时开火。",
 
-
   "announcement.goals.noellesroles.the_insane_damned_paranoid_killer": "我听得到死者的声音！",
   "announcement.role.noellesroles.the_insane_damned_paranoid_killer": "亡语杀手",
   "hud.noellesroles.the_insane_damned_paranoid_killer.corpse_active": "尸体伪装中（按%s关闭）",
@@ -566,7 +551,6 @@
   "guidebook.role.noellesroles:the_insane_damned_paranoid_killer": "亡语杀手",
   "guidebook.role.title.noellesroles:the_insane_damned_paranoid_killer": "滚出我的大脑!!!",
   "guidebook.role.description.noellesroles:the_insane_damned_paranoid_killer": "呃啊，请帮帮我，我脑海中一直有一个声音让我跳下火车。",
-
 
   "announcement.goals.noellesroles.engineer": "用技术解决问题！",
   "announcement.role.noellesroles.engineer": "工程师",
@@ -588,7 +572,6 @@
   "guidebook.role.title.noellesroles:engineer": "技术大师",
   "guidebook.role.description.noellesroles:engineer": "工程师是一个精湛技术的大师，他对魔女岛的构造了如指掌并熟记于心\n\n他可以购买工具箱用于修复被撬棍撬开或者是开锁器卡住的门。\n\n同时，他也可以购买陷阱捕捉装置来捕捉一定范围内的人并且生成报告，这对图谋不轨的人有着致命的打击。\n\n而面对停电的意外时，他可以马上恢复电力，让杀手不敢轻举妄动。\n\n有工程师的存在，安全就多了一份保障",
 
-
   "announcement.goals.noellesroles.bomber": "用炸弹制造一场混乱！",
   "announcement.role.noellesroles.bomber": "炸弹客",
   "tip.bomber.bomb_warning": "你身上有一个定时炸弹，你需要在%s秒内传递给别人，否则你将被炸死",
@@ -608,7 +591,6 @@
   "guidebook.role.title.noellesroles:bomber": "爆炸美学",
   "guidebook.role.description.noellesroles:bomber": "炸弹客是一个特殊的杀手，他并不喜欢那些刀枪的武器，而是自己精心制作的定时炸弹。\n\n他的商店没有刀，枪，疯魔，毒药和蝎子，但是拥有着特殊物品定时炸弹，同时手雷价格更便宜\n\n他可以将定时炸弹神不知鬼不觉的塞进别人身上，直到滴滴声想起的时候别人才意识到这个可怕的存在\n\n对炸弹客而言，看着他们恐慌的样子是他最喜欢的场面",
 
-
   "announcement.goals.noellesroles.bounty_hunter": "击杀目标，获得额外的赏金！",
   "announcement.role.noellesroles.bounty_hunter": "赏金猎人",
   "hud.noellesroles.bounty_hunter.target": "悬赏目标：%s",
@@ -627,7 +609,6 @@
   "guidebook.role.title.noellesroles:bounty_hunter": "悬赏目标",
   "guidebook.role.description.noellesroles:bounty_hunter": "看到了吗，那是你的目标\n\n干掉目标，拿走属于你的奖赏\n\n必要时候，你也可以购买赏金模式开启无情的杀戮\n\n比起传统的杀人手段，我想你会更喜欢这种对峙的感觉",
 
-
   "announcement.goals.noellesroles.robber": "用你特制的武器杀死所有平民！",
   "announcement.role.noellesroles.robber": "强盗",
   "item.noellesroles.throwing_axe": "飞斧",
@@ -638,7 +619,6 @@
   "guidebook.role.title.noellesroles:robber": "夺命杀手",
   "guidebook.role.description.noellesroles:robber": "强盗是一个十恶不赦的坏蛋，杀戮是他孜孜不倦的动力\n\n他的商店没有疯魔和毒药蝎子，但是有着更便宜的手枪和特质武器飞斧和强盗手枪\n\n强盗手枪和正常的左轮判定一样，但是拥有着更低的掉率和命中护盾不会损枪的特性\n\n飞斧则是强力的投掷武器，当蓄力时间越久，飞出的速度越快，投掷的距离越远，飞斧可以沿着路径贯穿玩家，一击必杀\n\n用的顺手的话，这两个武器都是致命的伤害",
 
-
   "announcement.goals.noellesroles.assassin": "悄无声息的完成谋杀！",
   "announcement.role.noellesroles.assassin": "刺客",
   "item.noellesroles.bayonet": "刺刀",
@@ -648,7 +628,6 @@
   "guidebook.role.noellesroles:assassin": "刺客",
   "guidebook.role.title.noellesroles:assassin": "无声暗杀",
   "guidebook.role.description.noellesroles:assassin": "刺客是一个极其隐蔽的杀手，他的每次行凶都是悄无声息\n\n商店可以购买特殊武器刺刀，无声左轮和无声手雷，以及刷新刺刀的cd\n\n刺刀出刀无需蓄力即可刀人，无声左轮发送没有声音，而无声手雷爆炸也没任何的声音\n\n同时，刺客杀死的尸体绝大多数人无法观察到，这使得他隐秘杀人在神不知鬼不觉种完成行凶。\n\n当刺客拿起他的武器，等待他们的，将是毫无征兆的灾难",
-
 
   "announcement.goals.noellesroles.spring_trap": "我总会卷土重来！",
   "announcement.role.noellesroles.spring_trap": "弹簧陷阱",
@@ -672,7 +651,6 @@
   "guidebook.role.noellesroles:spring_trap": "弹簧陷阱",
   "guidebook.role.title.noellesroles:spring_trap": "总会到来",
   "guidebook.role.description.noellesroles:spring_trap": "弹簧陷阱是危险的存在，它的存在无异于给众人蒙上恐惧的气息\n\n弹簧陷阱拥有特殊的商店和武器，有血斧，增速飞斧和爆炸飞斧\n\n血斧的蓄力时间仅为0.5s，增速飞斧投掷后会生成光环，自己和杀手阵营和杀手中立可吃到增速加成。好人和独立中立则会被减速。爆炸飞斧则是在落地一瞬产生爆炸\n\n商店可以购买弹簧陷阱，购买后获得彩虹斧，同时行动和部分互动不会产生声音（比如打开wathe的门，移动跑步）。可在商店购买时间增时，同时受到伤害不再死亡，而是被定在原地5s。\n\n当听到弹簧陷阱的声音，那请你跑的有多远跑多远吧",
-
 
   "announcement.goals.noellesroles.jason": "无情的杀人魔！",
   "announcement.role.noellesroles.jason": "杰森",
@@ -724,7 +702,6 @@
   "guidebook.role.title.noellesroles:jason": "杀戮机器",
   "guidebook.role.description.noellesroles:jason": "无情的杀戮机器，只想着最高效率的杀人方式\n\n商店购买投掷武器，被砸中的玩家会在第一次第二次陷入倒地濒死状态，可被其他玩家靠近蹲下救治起来，若濒死时间内没有救治或者再次受到伤害则会让该濒死玩家真正死亡。而第三次被击倒则直接死亡。杰森每击倒一个人额外获得金币，被击倒玩家死亡后也收割杀人奖赏\n\n商店可购置投掷油桶，投出后可用一次性打火机点燃，烧死范围内的玩家\n\n杰森的疯魔模式将会持有一把无消耗的飞镐无差别攻击\n\n同时，杰森可以使用技能进入“无恶不在”状态（和疯魔冲突），场上会起迷雾，进入后杰森和存活玩家双方无法看到对方，也无法听到语音和打字，武器也无法造成伤害，但是杰森可以观察到禁止不动或者跑步走路的玩家粒子效果，只有蹲着走才不会被察觉\n\n结束无恶不在状态后半径4格范围内的玩家会被惊吓，并且短时间掉san加剧\n\n所以，当感受到那股气息的到来后，请先自保吧",
 
-
   "announcement.goals.noellesroles.lich": "以巫术之力，夺走他们的生命！",
   "announcement.role.noellesroles.lich": "巫妖",
   "psycho_mode.noellesroles.lich": "巫妖疯魔",
@@ -759,7 +736,6 @@
   "guidebook.role.title.noellesroles:lich": "魔力驾驭",
   "guidebook.role.description.noellesroles:lich": "巫妖拥有强大的巫术能力，并用这些能力来杀死那些人\n\n巫妖可以使用法杖发射骷髅，骷髅命中玩家则会造成伤害\n\n同时，巫妖可以购买魔法屏障，释放后魔法屏障对其他敌对阵营造成物品和技能强制冷却\n\n此外，巫妖可以使用技能锁住或者修复附近的门，从而拖垮好人的节奏\n\n作为巫妖，她的愿景就是除掉反对自己的阵营，带领杀手一起走向胜利",
 
-
   "announcement.role.noellesroles.vecna": "维克那",
   "announcement.goals.noellesroles.vecna": "用颠倒来让他们无法正常行动！",
   "message.noellesroles.vecna.marked": "你对%s释放了颠倒标记",
@@ -781,7 +757,6 @@
   "guidebook.role.title.noellesroles:vecna": "颠倒世界",
   "guidebook.role.description.noellesroles:vecna": "维克那拥有强大的超能力，可以颠倒常识的存在\n\n技能键可以给予颠倒标记，被颠倒标记的玩家效果期间伤害杀手或者杀手中立则会反噬自己，而好人伤害好人则不会惩罚，并且这些都会给维克那金币奖励。同时，维克那杀死颠倒标记的人不会消耗匕首冷却\n\n维克那还可以开启颠倒疯魔，颠倒疯魔期间，其他存活玩家的鼠标操作，前后左右，跳跃蹲下都会被颠倒，想必这会带来很大的麻烦\n\n因此，记住这个逆转颠倒的存在，并及时清理它避免祸害",
 
-
   "announcement.goals.noellesroles.cleaner": "扫除一切障碍！",
   "announcement.role.noellesroles.cleaner": "清道夫",
   "tip.noellesroles.cleaner.use": "按下 %s 键清理掉落物",
@@ -792,7 +767,6 @@
   "guidebook.role.noellesroles:cleaner": "清道夫",
   "guidebook.role.title.noellesroles:cleaner": "贪婪的吞噬者",
   "guidebook.role.description.noellesroles:cleaner": "一个永没有止步欲望的吞噬者，杀死他人并吞噬其随身物品是其一生的快乐。\n\n但作为一个精致的吞噬者，清道夫会贴心的用硫酸桶清理掉受害者的尸体，让受害者体面的从魔女岛上永远的消失。",
-
 
   "announcement.goals.noellesroles.hunter": "奔跑并举刀，追杀你的猎物！",
   "announcement.role.noellesroles.hunter": "追猎者",
@@ -805,13 +779,11 @@
   "guidebook.role.title.noellesroles:hunter": "无情的猎杀者",
   "guidebook.role.description.noellesroles:hunter": "对于追猎者来说，猎刀是他最拿手的武器，它比任何的刀都要轻快，疾跑的时候紧握手中，会让自己的速度翻倍。\n\n但是猎刀不是耐用的，每次疾跑的翻倍，都需要消耗刀的耐力进行积攒，冷却时间是举刀疾跑的时间*2，最多可以举刀10s",
 
-
   "announcement.goals.noellesroles.bartender": "透过墙壁看见喝酒和中毒的玩家！",
   "announcement.role.noellesroles.bartender": "酒保",
   "guidebook.role.noellesroles:bartender": "酒保",
   "guidebook.role.title.noellesroles:bartender": "意想不到的守护者",
   "guidebook.role.description.noellesroles:bartender": "这位酒保长期钻研调酒技艺，眼光犀利，能够看出被下过毒药的食物或饮品托盘。\n\n酒保每完成一项任务可以获得 50 金币，金币可用来购买去毒试剂，将其倒入食物或饮品托盘中，可让下一位食用的乘客免疫一次攻击。\n\n记住，杀手们也可以食用带有去毒试剂的食物或饮品，所以一定要给信任的人食用。",
-
 
   "announcement.goals.noellesroles.bellringer": "查看时间，并减少时间。",
   "announcement.role.noellesroles.bellringer": "敲钟人",
@@ -821,7 +793,6 @@
   "guidebook.role.noellesroles:bellringer": "敲钟人",
   "guidebook.role.title.noellesroles:bellringer": "时间的守护者",
   "guidebook.role.description.noellesroles:bellringer": "紧握着时间的希望，死讯的信息转化成了时间的增加而被敲钟人观测到。\n\n敲钟人唯一要做的，是将这个时间更快的拨向结束，尽可能缩短时间的长度，压缩杀手的时间。",
-
 
   "announcement.goals.noellesroles.detective": "查明玩家身份！",
   "announcement.role.noellesroles.detective": "侦探",
@@ -835,7 +806,6 @@
   "guidebook.role.noellesroles:detective": "侦探",
   "guidebook.role.title.noellesroles:detective": "严密的推理者",
   "guidebook.role.description.noellesroles:detective": "侦探只是一个在魔女岛上前往一个凶杀案调查的乘客，却因为这次的魔女岛谋杀，被卷入了其中。\n\n侦探可以对准他人进行一次彻底的调查，发现该人的身份好坏以便给出最佳的处理方案给义警。",
-
 
   "announcement.goals.noellesroles.winder": "以风之力，来一场优雅的洗礼",
   "announcement.role.noellesroles.winder": "风灵师",
@@ -857,7 +827,6 @@
   "guidebook.role.noellesroles:winder": "风灵师",
   "guidebook.role.title.noellesroles:winder": "风的使者",
   "guidebook.role.description.noellesroles:winder": "风灵师来自遥远的国度，他曾与自然有过不为人知的交往，获得了超自然的能力\n\n他可以呼唤风的精灵，给予任何人缓慢漂浮的能力，漂浮他人持续10s（可提前解除），冷却时间为漂浮持续时间的6倍。同时，也可以购买风弹和风之印记\n\n风之印记是一个带有风的祝福的标记，用它对准其他玩家右键可以直接烙印。当玩家处于室外的时候，风灵师可以透视到该玩家；与此同时，如果玩家附近有人举刀（包括自己）的时候，会消耗印记来进行一次急剧的抬升而避开危险。印记的存在时间为180s，所以请务必注意好时间\n\n对于风灵师来说，风是充满灵性而美好的象征，用好它，可以让局势转危为安",
-
 
   "announcement.goals.noellesroles.magician": "录制，播放，上演玩偶欺诈！",
   "announcement.role.noellesroles.magician": "魔术师",
@@ -881,7 +850,6 @@
   "guidebook.role.noellesroles:magician": "魔术师",
   "guidebook.role.title.noellesroles:magician": "完美欺诈",
   "guidebook.role.description.noellesroles:magician": "魔术师表演了一辈子的魔术，深讨大家欢喜，但魔术师知道自己不过是这些人可以娱乐的消遣。于是，他开始用他特殊的能力，来为在座的各位，表演一场绝妙的欺诈\n\n魔术师可以录制其自己30s的行为踪迹，而后进行播放。并且可以选择其他的玩家的皮肤作为皮套的材料\n\n而别小看皮套的厉害，它可以复刻其魔术师的行为，它的每一次出刀，开枪，手雷，都无不复刻着魔术师的行为。若被皮套抓到，等待你的，也只有死亡的到来\n\n而杀死皮套，则会让魔术师收获一笔不小的资金。但被皮套杀死的话，则资金也会毫无保留的流向魔术师\n\n但幸运的是，皮套只会死板的重复魔术师的每一个动作，因此，当你发现是皮套在演绎，请远离即可",
-
 
   "announcement.goals.noellesroles.spiritualist": "用你灵魂脱离肉身的能力，穿行于人群，附身于他人！",
   "announcement.role.noellesroles.spiritualist": "灵术师",
@@ -909,9 +877,9 @@
   "guidebook.role.title.noellesroles:spiritualist": "灵魂行者",
   "guidebook.role.description.noellesroles:spiritualist": "灵术师掌握着灵魂的奥秘，可以将灵魂为他所用\n\n灵术师拥有两种能力，一个是灵魂出窍，另一个则是灵魂附身\n\n当准心不对准玩家的时候，可以使用灵魂出窍，此刻灵术师的肉体留在原地，而灵魂飘升出去，灵魂出窍的情况下，灵术师看到的所有人都是和自己一样的皮肤披风。灵魂的游动范围是有限的，而当肉身受到伤害的时候，灵魂也会被迫回归本体\n\n而当准心对准玩家的时候，则会进行附身，此时被附身的玩家会被灵术师接管所有的操作。而说话也变成了灵术师的声音。再附身状态下如果被附身的玩家受到伤害，则会杀死灵术师来保护被附身玩家\n\n同时如果解除附身以后，玩家也会预留其庇护而避免受到伤害\n\n记住，灵魂的使用务必谨慎，若被不怀好意的人发现，可能会导致灾祸的到来...",
 
-
   "announcement.goals.noellesroles.controller": "附身其他玩家的身体并控制他们。",
   "announcement.role.noellesroles.controller": "附体师",
+  "announcement.win.controller": "杀手阵营获胜！",
   "ui.controller.morphing": "附体中：剩余%s秒",
   "ui.controller.disguised_as": "附体中：%s",
   "ui.controller.cooldown": "冷却中：%s秒",
@@ -928,8 +896,6 @@
   "guidebook.role.title.noellesroles:controller": "灵魂附体",
   "guidebook.role.description.noellesroles:controller": "附体师是一个精湛的控制大师，运用附体之术，操控人们的身体，控制他们去杀死别人。\n\n被控制的人将毫不知情，直到附体解除的那一刹，他才知道自己被附体以后的自己究竟干了什么事情。\n\n附体师运用自己的技术，创造一个凭空的义体，让被附体者的灵魂传送到义体上从而失去对自己身体的控制权。\n\n同时自己则进入原主的身体并且操控他，同时自己和义体进行了生命绑定，一旦自己死亡，义体也会跟着自毁，被附体的灵魂也随之消散。\n\n不过如果你在有一层盾的情况下进行附体的话，被枪击以后，附体师会戴着被附体者的身体存活下来，直到被附体者的身体自然消散而换回你自己的本体为止。",
 
-
-
   "announcement.goals.noellesroles.perceiver": "你能感知那些看向你的眼光！",
   "announcement.role.noellesroles.perceiver": "感知者",
   "hud.perceiver.player_selection": "请选择可以透视你的玩家",
@@ -941,7 +907,6 @@
   "guidebook.role.noellesroles:perceiver": "感知者",
   "guidebook.role.title.noellesroles:perceiver": "深渊凝视",
   "guidebook.role.description.noellesroles:perceiver": "感知者拥有者天赋异禀的感知能力，他能察觉到透视而来的人并透视到他们(需要一定的时间凝视)\n\n同时背包技能可以让其他玩家获得透视感知者的能力，而冷却默认90s，失败60s，可以通过做任务减少\n\n但是感知者无法区分看向他眼睛的善恶，因此，感知者需要务必注意好自己的存活...",
-
 
   "announcement.goals.noellesroles.operator": "搭建联系的桥梁！",
   "announcement.role.noellesroles.operator": "接线员",
@@ -964,7 +929,6 @@
   "guidebook.role.title.noellesroles:operator": "通讯搭建",
   "guidebook.role.description.noellesroles:operator": "接线员是搭建通讯桥梁的人，他的的成就功不可没\n\n接线员可以背包选择玩家，当选择两个不同玩家的头像的时候，则会在两个玩家直接搭建联系桥梁，届时，在接线期间这两个玩家无论相隔多远，打字和说话都会传达给对方\n\n如果两次点击都是同一个玩家的头像的时候，则触发广播功能，届时，广播期间，这个玩家所说的所有话和发出的所有消息都会被其他存活玩家接收到\n\n通讯是最重要的交流手段，而接线员出现让其发挥了重要的作用。当通讯接起来的那一刻，就是信息传递出去的时刻",
 
-
   "announcement.goals.noellesroles.phantom": "化为虚幻的存在，但小心他们碰到你。",
   "announcement.role.noellesroles.phantom": "幻灵",
   "tip.phantom": "按下 %s 键来隐形！",
@@ -973,7 +937,6 @@
   "guidebook.role.noellesroles:phantom": "幻灵",
   "guidebook.role.title.noellesroles:phantom": "无踪无影",
   "guidebook.role.description.noellesroles:phantom": "幻灵拥有隐身的能力，每 90 秒可使用一次能力。\n\n虽然它们的躯体会被隐藏，但是手持的所有物品都会照旧显现。\n\n幻灵们通常喜欢躲在房间角落，在隐身时悄悄的击杀来往的落单乘客。",
-
 
   "announcement.goals.noellesroles.noisemaker": "你可以广播所有人的位置,而自己被遇害后发光。",
   "announcement.role.noellesroles.noisemaker": "大嗓门",
@@ -988,7 +951,6 @@
   "guidebook.role.noellesroles:noisemaker": "大嗓门",
   "guidebook.role.title.noellesroles:noisemaker": "通报他人",
   "guidebook.role.description.noellesroles:noisemaker": "大嗓门是一个拥有发光他人能力的人，同时商店可以购买一些道具来制造噪音，吸引他人的注意\n\n大嗓门死后，尸体会发光60s，请务必及时赶到所在位置",
-
 
   "announcement.role.noellesroles.physician": "医师",
   "announcement.goals.noellesroles.physician": "透过墙壁看见中毒或幻觉的玩家，然后治疗他们",
@@ -1007,7 +969,6 @@
   "guidebook.role.title.noellesroles:physician": "白衣天使",
   "guidebook.role.description.noellesroles:physician": "值得信赖的人，发誓要救死扶伤！\n\n医师天生具备敏锐的嗅觉，能够看到被下毒或陷入幻觉的人，并且拥有更长的冲刺时间，这足以在危急时刻赶到患者身边。当然，分析出尸体的死因也是医师必备的一项技能。\n\n初始携带一个医疗箱，可以使用医疗箱为一名玩家解除异常状态，这一行为也将获得对应的报酬。\n\n在商店中可以购买药丸，服用后可使自己额外承受一次可被护盾抵挡的攻击。",
 
-
   "announcement.goals.noellesroles.voodoo": "选择倒霉的玩家作为你死后的陪葬品。",
   "announcement.role.noellesroles.voodoo": "巫毒师",
   "hud.voodoo.player_deaths_only": "巫毒师的死亡必须由另一名玩家触发！",
@@ -1018,7 +979,6 @@
   "guidebook.role.noellesroles:voodoo": "巫毒师",
   "guidebook.role.title.noellesroles:voodoo": "幕后操纵者",
   "guidebook.role.description.noellesroles:voodoo": "虽然巫毒教经常被人嘲笑是废物宗教，但是这位教徒却拥有真正的巫毒能力。\n\n巫毒师可指定一位乘客与自己绑定，如果巫毒师死亡，绑定的乘客将与自己一同走向灭亡。\n\n巫毒师每 30 秒可改变一次绑定的乘客。",
-
 
   "announcement.goals.noellesroles.swapper": "指定两名玩家交换位置。",
   "announcement.role.noellesroles.swapper": "交换者",
@@ -1033,7 +993,6 @@
   "guidebook.role.title.noellesroles:swapper": "虫洞研究者",
   "guidebook.role.description.noellesroles:swapper": "交换者是一名深思熟虑的杀手，他可能携带着非法改装的传送门枪走私到了%1$s上，他能使用能力将任意乘客与其他乘客交换位置。\n\n虽然交换者更像是一个奇怪且混乱的角色，但是当他与狂信或是其他杀手们结伴在一起时，他们就会成为一对狡猾的完美搭档，因为你无法逃离他们的魔爪。",
 
-
   "announcement.goals.noellesroles.coroner": "你可以从尸体上获取信息和金币，并且你可以变成任意的玩家。",
   "announcement.role.noellesroles.coroner": "演尸官",
   "hud.coroner.sanity_requirements": "验尸需保持一半的理智值",
@@ -1047,7 +1006,6 @@
   "guidebook.role.title.noellesroles:coroner": "灵魂解读师",
   "guidebook.role.description.noellesroles:coroner": "验尸官查验实体就如家常便饭一般，解读尸体就同阅读卷轴一样流畅。他只需要轻撇一眼尸体，就能推断出乘客的死因、死亡时间以及生前的身份。\n\n作为从验尸官进化而来的角色，演尸官拥有了自己的商店，并且可以演绎任何玩家，当然，自己也可以随时解除或者续时。",
 
-
   "announcement.goals.noellesroles.corpsemaker": "伪造尸体，混淆视听",
   "announcement.role.noellesroles.corpsemaker": "造尸怪",
   "death_reason.noellesroles.fake": "伪造的",
@@ -1059,19 +1017,23 @@
   "guidebook.role.title.noellesroles:corpsemaker": "造尸愚人",
   "guidebook.role.description.noellesroles:corpsemaker": "伪造尸体一直是它的拿手好戏，通过精妙的包装，采取对方的DNA，生成别无二致的尸体混淆视听。\n\n它最喜欢的搭档有两个，一个是变形怪，它们可以一起给好人上演一场完美的欺诈；一个是死灵法师，因为死灵法师可以通过伪造尸体的DNA把活人也复活杀手从而成为自己的一员。",
 
-
   "announcement.role.noellesroles.brainwasher": "洗脑师",
   "announcement.goals.noellesroles.brainwasher": "将好人洗脑成为你的同伙...",
+  "guidebook.role.noellesroles:brainwasher": "洗脑师",
+  "guidebook.role.title.noellesroles:brainwasher": "蛊惑心智",
+  "guidebook.role.description.noellesroles:brainwasher": "对于洗脑师来说，洗脑玩家成为杀手的一员一直都是他孜孜不倦的目标。\n\n毕竟，比起杀掉好人，他更倾向于让他们也加入自己的一员",
   "hud.brainwasher.select_player": "请选择你想要洗脑的玩家",
   "hud.brainwasher.cooldown": "冷却中: %s 秒",
   "tip.brainwasher.brainwashed": "你被洗脑成杀手了...",
 
   "announcement.role.noellesroles.goddess": "圣母",
   "announcement.goals.noellesroles.goddess": "将堕入魔道的人拯救出来...",
+  "guidebook.role.noellesroles:goddess": "圣母",
+  "guidebook.role.title.noellesroles:goddess": "仁慈拯救者",
+  "guidebook.role.description.noellesroles:goddess": "圣母有一颗怜悯之心，她知道任何杀手的形成都是有原因所在，她利用自己的救赎之能，对杀手进行拯救\n\n当玩家被圣母拯救的时候，杀手会变成好人，并得到一把左轮手枪以便保全自己的安全",
   "hud.goddess.select_player": "请选择你要拯救的玩家",
   "hud.goddess.cooldown": "冷却中: %s 秒",
   "tip.goddess.saved": "你被救赎了...",
-
 
   "announcement.role.noellesroles.coward": "胆小鬼",
   "announcement.goals.noellesroles.coward": "愿你的恐惧能感知到不怀好意的人...",
@@ -1093,7 +1055,6 @@
   "guidebook.role.noellesroles:coward": "胆小鬼",
   "guidebook.role.title.noellesroles:coward": "恐惧感知",
   "guidebook.role.description.noellesroles:coward": "胆小鬼惧怕着不详的感觉，总是想躲得远远的。但是貌似命运还是让他不得不面对这一次的决定\n\n胆小鬼拥有着杀意感知的能力，能感知到不是平民阵营的玩家在附近的时候，自己的紧张和局促的心跳声，当非平民玩家越多，他的恐惧会越明显\n\n身边平民和非平民的数量也会影响他的san值，非平民越多，掉san越快，反之则越慢\n\n即使在他身边的是义警阵营，也时常会被误会成危险的存在，这也注定让他会担惊受怕\n\n当胆小鬼手持左轮手枪的时候，也会因为恐惧而握不住枪，但是枪械的冷却只有原来的一半\n\n但是不用发愁的是，他可以购买镇静试剂来抑制自己的感知恐惧。\n\n镇静试剂对玩家可以抑制自己的san值掉落，同时玩家的左轮手枪还会刷新成原来的一半的cd(可以和胆小鬼再次叠加)。同时胆小鬼也将不再会感知到恐惧，拿枪的手也不会再抖动。\n\n但是要注意，镇静试剂的效果是把双刃剑，如果你饮用过度，可能会让你毫无征兆的死去，因此，请确保镇静效果完全消失才可以再次饮用。",
-
 
   "announcement.role.noellesroles.stalker": "潜行者",
   "announcement.goals.noellesroles.stalker": "凝聚神力，储蓄杀意。",
@@ -1122,7 +1083,6 @@
   "guidebook.role.title.noellesroles:stalker": "无情处决",
   "guidebook.role.description.noellesroles:stalker": "潜行者是一个蓄势待发的杀手，他拥有着特殊的能力：从人群中吸取能量。\n\n而能量吸取完成后，他将获得新的进化，他只需要少量的能量和人头即可进入令人闻风丧胆的处决阶段。\n\n当潜行者处于第1阶段时候，他拥有着神的庇护给他抵挡住一次伤害，而进化到2阶段以后，则舍弃这层保护以获得更完全的进化。\n\n当他进入2阶段的时候，他只需要轻微出手而无需蓄力，即可将人置于死地\n\n当他进入3阶段的时候，他将成为狂热的处决者，此时他只需要蓄力手上的刀，即可快速突进，同时终结在突进路上的所有人。\n\n他进化的唯一的代价是舍弃了疾跑的能力，但这点损失对他而言不足为虑。\n\n当潜行者的3阶段时间结束以后，他将重新退回2阶段，等待下一次的出击",
 
-
   "announcement.goals.noellesroles.executioner": "当你的目标死于非杀手之手后，你将随机获得其他杀手身份。",
   "announcement.role.noellesroles.executioner": "仇杀客",
   "hud.executioner.target": "仇杀目标 %s",
@@ -1132,7 +1092,6 @@
   "guidebook.role.noellesroles:executioner": "仇杀客",
   "guidebook.role.title.noellesroles:executioner": "终极刺客",
   "guidebook.role.description.noellesroles:executioner": "仇杀客已经来到于此，等待着目标的死亡。\n\n虽然他没有任何武器，但是可以购买不同的道具用来混淆视听，以此来陷害他人。\n\n当目标乘客被杀手之外的人杀害后，仇杀客将会变身成为新的杀手。\n\n有趣的是，他原本没有杀手们的透视本能，在目标被杀手之外的人杀害之前，他并不知道谁是杀手。",
-
 
   "announcement.goals.noellesroles.trapper": "调查其他玩家的身份。",
   "announcement.role.noellesroles.trapper": "调查官",
@@ -1144,7 +1103,6 @@
   "guidebook.role.noellesroles:trapper": "调查官",
   "guidebook.role.title.noellesroles:trapper": "神秘的工程师",
   "guidebook.role.description.noellesroles:trapper": "陷阱师带着一些机械小把戏登上了这里。\n\n使用金币，陷阱师可以购买一个身份地雷，它将发现并记录下最先经过其附近的三名乘客的身份。\n\n身份地雷不会记录名字，只记录身份。陷阱师仍然需要弄清楚是谁触发了身份地雷以及触发的顺序。\n\n检测到角色时，角色地雷会发出一声轻微的“哔”声\n\n如果放置在已经有三名以上玩家附近的区域，身份地雷将被立即摧毁——但涉及的陷阱师会发现超过三名乘客的身份。",
-
 
   "announcement.role.noellesroles.angel": "天使",
   "announcement.goals.noellesroles.angel": "守护好每一个人的心灵！",
@@ -1172,7 +1130,6 @@
   "guidebook.role.title.noellesroles:angel": "心灵守护者",
   "guidebook.role.description.noellesroles:angel": "天使是一个温暖善良的人，发誓着守护所有人的心灵\n\n天使的心情值下降速度只有其他好人的一半，这也让天使有了更好的停留时间而不必再过于纠结那些繁琐的任务\n\n天使有两种能力，一个是安抚技能，不对准玩家释放安抚技能可以让身边的人san值不再掉落持续一段时间\n\n另外一个则是守护技能，准心对准其他玩家可以进行守护，被守护的玩家在天使眼里是可以透视的，如果该玩家在此期间受到伤害，则天使会用自己的生命来抵挡住这次伤害\n\n天使用自己温暖的心灵，坚定着守护好每一个人的安危",
 
-
   "announcement.goals.noellesroles.recaller": "保存，传送，游走各个地方！",
   "announcement.role.noellesroles.recaller": "回溯者",
   "tip.recaller.place": "按下 %s 键来保存你的位置！",
@@ -1184,7 +1141,6 @@
   "guidebook.role.noellesroles:recaller": "回溯者",
   "guidebook.role.title.noellesroles:recaller": "改邪归正的逃亡者",
   "guidebook.role.description.noellesroles:recaller": "回溯者曾经是个银行劫匪，但他现在已经金盆洗手，想要低调行事一段时间。不过，他依然很擅长从危险中脱身。\n\n回溯者可使用能力在任何地方保存位置，然后再次使用能力随时传送回保存的位置\n传送需要花费 100 金币，回溯者每完成一项任务可获得 50 金币。\n\n回溯者可以购买末影珍珠和紫颂果，在必要的时刻逃出生天\n\n回溯者是魔女岛上少数几个能够应对大多数危险情况的乘客，只要他不失误的话...。",
-
 
   "announcement.goals.noellesroles.prophet": "感知并揭露他们的身份！",
   "announcement.role.noellesroles.prophet": "先知",
@@ -1208,7 +1164,6 @@
   "guidebook.role.title.noellesroles:prophet": "预言揭秘",
   "guidebook.role.description.noellesroles:prophet": "先知是一位古老的预言家，掌握着伟大的感知能力。他能发动一次“感知揭秘”，揭露一个人的身份，同时，那个人将会被先知庇护，不再会被巫毒魔法伤害\n\n水晶球是先知的精准标记，对准玩家使用可以准确的再下一次感知揭秘身份的时候，将精准的通告所有人所标记的玩家的身份。\n\n对于先知来说，身份是可以被告知的，无论是谁，包括自己。因此，让大家直面自己身份，才能让问题迎刃而解",
 
-
   "announcement.goals.noellesroles.rememberer": "触摸他人回忆，追溯过往经历",
   "announcement.role.noellesroles.rememberer": "追忆者",
   "hud.noellesroles.rememberer.use": "对准玩家按 %s 以摸取玩家回忆",
@@ -1228,7 +1183,6 @@
   "guidebook.role.noellesroles:rememberer": "追忆者",
   "guidebook.role.title.noellesroles:rememberer": "回忆追溯",
   "guidebook.role.description.noellesroles:rememberer": "追忆者背负着使命而来，她为了被迫害而死的姐姐而走上复仇之路。而此刻，凶手就在他们之间\n\n追忆者拥有特殊能力记忆追溯，对准其中一个玩家右键互动可以获取这个玩家3分钟前的行踪轨迹\n\n同时，追忆者携带者狙击枪，在商店可以购买狙击枪子弹进行装填。\n\n狙击枪是一把极具杀伤力的武器，可穿透所有方块，对目标造成无法被护盾抵挡的伤害。但是手持狙击枪需要部署时间，并且移速和操作都将被限制住，只有能力极强的人才能驾驭其这把枪\n\n“我为了使命而来，这一次，这膛尖锐的子弹将精准穿过你的心脏”",
-
 
   "announcement.goals.noellesroles.waiter": "携带双倍托盘之物，帮助玩家完成任务！",
   "announcement.role.noellesroles.waiter": "服务员",
@@ -1263,7 +1217,6 @@
   "guidebook.role.title.noellesroles:waiter": "服务他人",
   "guidebook.role.description.noellesroles:waiter": "服务员擅长招待旅客，给他们带来优质的服务，服务员的体力比一般人更多\n\n服务员可以拿取双倍托盘里的物品，并且商店也可以购买对应的物品\n\n服务员可以手持这些物品对准其他人可以进行递予操作，当他人刚好有对应需求时候，则成功消耗物品并且帮别人完成任务，自己则额外获得金币。同时，自己也可以使用这些物品来完成任务\n\n即使知道危险近在咫尺，但服务员仍然会选择继续服务好他人。",
 
-
   "announcement.goals.noellesroles.guesser": "猜测平民的角色以将其瞬间击杀。",
 
   "announcement.goals.noellesroles.mimic": "欺骗杀手的眼睛，帮助好人获得胜利",
@@ -1272,13 +1225,11 @@
   "guidebook.role.title.noellesroles:mimic": "双面间谍",
   "guidebook.role.description.noellesroles:mimic": "模仿者是一名间谍，他假扮成杀手。与他的一个朋友一起行动(这个朋友可能是也可能不是说不定应该是正在逃亡的杀人犯...)\n\n杀手会误以为卧底是他们的同伙，但是卧底只有一把仿真匕首和中立商店。\n\n如果你能与卧底合作，你就能在%1$s上占据上风，压制杀手们的行动。",
 
-
   "announcement.goals.noellesroles.better_vigilante": "呃——————",
   "announcement.role.noellesroles.better_vigilante": "更好的义警",
   "guidebook.role.noellesroles:better_vigilante": "更好的义警",
   "guidebook.role.title.noellesroles:better_vigilante": "一个错误",
   "guidebook.role.description.noellesroles:better_vigilante": "如果义警这么厉害，为什么还没出义警二呢？\n\n上岛时携带了一枚炸弹而不是左轮手枪。\n\n我必须说 \"能力越大责任越大\" 或者诸如此类的传统说法，但我喜欢说实话，这位乘客将在回合开始的那一刻立即摧毁周围所有人。\n\n去替我杀掉几个白痴吧\n来自Circuitweaver <3",
-
 
   "announcement.modifier.noellesroles.tiny": "小孩子",
   "announcement.modifier.noellesroles.chameleon": "变色龙",
@@ -1294,7 +1245,6 @@
   "hud.allergic.effect.armor": "我感觉自己势不可挡!",
   "hud.allergic.effect.poison": "... 我感觉不太对劲。",
 
-
   "announcement.goals.noellesroles.vulture": "吃掉足够的尸体后变成杀手！",
   "announcement.role.noellesroles.vulture": "秃鹫",
   "hud.vulture.eat": "按下 %s 键来啃食尸体！",
@@ -1306,7 +1256,6 @@
   "guidebook.role.title.noellesroles:vulture": "猛禽",
   "guidebook.role.description.noellesroles:vulture": "虽然秃鹫暂时不会攻击乘客，但是它们渴望血肉和骨头，一旦它们得到满足，它们会变成新的杀手。\n\n一旦秃鹫吃掉了 \"足量\" 的尸体数量后 (与尸体进行交互即可啃食尸体), 它们会随机变成一个新的杀手(现在，造尸怪的尸体也是符合秃鹫的胃口而可以食用的)。\n\n秃鹫可能会被杀手们视为同伙，但是自身无法看到谁是杀手。\n\n当秃鹫啃食尸体时，行动将会变的缓慢，同时发出一种声音信号，仔细聆听便可找出谁是秃鹫。",
 
-
   "item.noellesroles.delusion_vial": "幻觉试剂",
   "item.noellesroles.delusion_vial.tooltip": "右键点击食物/饮品托盘以使用\n使误食的玩家获得假中毒\n误以为自己中毒，但不会造成任何实际后果。",
   "item.noellesroles.defense_vial": "防御试剂",
@@ -1316,7 +1265,6 @@
 
   "subtitles.noellesroles.role_mine_beep": "角色装置报警声",
   "subtitles.noellesroles.item.syringe_stab": "针剂注射声",
-
 
   "death_reason.wathe.gun_shot": "被子弹击中",
   "death_reason.wathe.knife_stab": "被刀刺死",
@@ -1454,7 +1402,6 @@
   "replay.death.noellesroles.dual_active_timeout.died": "%s 因双活时刻结束而阵亡",
   "replay.global.noellesroles.dual_active_started": "%s 的双活时刻已开启",
 
-
   "announcement.role.noellesroles.timekeeper": "时停者",
   "announcement.goals.noellesroles.timekeeper": "让时间扭转一切！",
   "currency.noellesroles.time": "光阴",
@@ -1506,14 +1453,12 @@
   "guidebook.role.title.noellesroles:timekeeper": "扭转乾坤",
   "guidebook.role.description.noellesroles:timekeeper": "时停者拥有者扭转乾坤的能力，时间对时停者来说是可掌握的\n\n时停者拥有特殊能力光阴，通过做任务获得，通过怀表使用键来切换能力\n\n第一层为物品加速，会将所有好人的物品冷却全部刷新到0，第二层则为技能加速，会将所有好人的技能冷却全部加速到0，冷却60s\n\n第三层为时空回溯，回溯到30s前的现状。冷却120s\n\n可在商店购买特殊回溯保护避免回溯一同影响\n\n时停者和敲钟人可以互相联动，敲钟人敲钟减少时停者的怀表冷却，而时停者可以和敲钟人一同不受回溯的影响\n\n普通怀表在时间回溯后会损坏，需要花金币修复，或者做出精致怀表而避免损坏\n\n时停者，做好你的准备，用你掌握时间的奥秘，守护好那些人",
 
-
   "replay.player.unknown": "未知来源",
   "announcement.role.noellesroles.commoner": "平民！",
   "announcement.goals.noellesroles.commoner": "保持安全，坚持到旅程结束。",
   "guidebook.role.noellesroles:commoner": "平民",
   "guidebook.role.title.noellesroles:commoner": "配角",
   "guidebook.role.description.noellesroles:commoner": "被卷入魔女岛谋杀案中的无辜者，只是意外坐上了这趟魔女岛，手无寸铁，只为了存活下去而努力。",
-
 
   "announcement.role.noellesroles.outlaw": "亡命徒",
   "announcement.goals.noellesroles.outlaw": "在麻烦找上你之前解决所有隐患...祝你好运",
@@ -1535,7 +1480,6 @@
   "guidebook.role.title.noellesroles:outlaw": "死亡倒计时",
   "guidebook.role.description.noellesroles:outlaw": "死亡的丧钟已经敲响，带上你唯一的装备。与这个世界对抗到底，直到杀光所有人，最终获得游戏的胜利",
 
-
   "announcement.role.noellesroles.myers": "迈尔斯",
   "announcement.goals.noellesroles.myers": "跟踪他们，凝视他们，杀戮他们！",
   "currency.noellesroles.malice_value": "恶意值",
@@ -1553,7 +1497,6 @@
   "guidebook.role.noellesroles:myers": "迈尔斯",
   "guidebook.role.title.noellesroles:myers": "窥视与杀戮",
   "guidebook.role.description.noellesroles:myers": "一颗蕴含着纯粹邪恶的种子，在岁月中逐渐展露他的恐怖\n\n迈尔斯商店无法购买绝大多数东西，只有基本的匕首和左轮\n\n迈尔斯拥有窥视他人的能力，当使用能力键窥视他人的时候，迈尔斯将慢慢获得恶意值(迈尔斯蹲下时候吸取的恶意值会更高)，当积攒到一定程度后，便可“恶灵附身”，同时迈尔斯也可以通过做任务或者杀人获得少量恶意值\n\n恶灵附身需要消耗恶意值，一般为开局人数*30，恶灵附身后，迈尔斯获得一把屠刀，蓄力后即可快速冲刺，且撞到玩家后造成一击毙命的伤害(伤害会有两次)，碰到门则会撞开门。\n\n恶灵附身下的迈尔斯是基本免疫所有伤害，因此，当恶灵附身后，最好不要和迈尔斯碰面，否则会死的非常惨烈\n\n当代表纯粹邪恶的种子降临，那么又会带来什么风波？",
-
 
   "commands.noellesroles.add_mana.success": "已为%s增加%s点魔法值，当前余额%s点",
 
@@ -1587,6 +1530,3 @@
   "guidebook.role.title.noellesroles:party_animal": "派对开幕",
   "guidebook.role.description.noellesroles:party_animal": "派对狂可在背包内选择变声类型(升调或降调)，选择后，对范围内玩家可进行标记。\n\n标记后可在时间内释放标记改变该玩家声音。不对准玩家则对准自己释放，变声的玩家最高到达3级，并且不同等级拥有不同增益\n\n当处于±1级的时候，击杀该玩家额外获得25金币并减少武器1/3的cd；若±2则额外获得50并且减少2/3的cd；若±3则额外获得75金币并且直接清空武器cd\n\n在这份扭曲的声音从他们的口中流露出来的时候，这场派对已悄然开幕..."
 }
-
-
-
