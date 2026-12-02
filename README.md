@@ -621,6 +621,10 @@ NoellesRoles 侧接入入口：
 
 匕首目标/命中按所有者拆到 `MagicianKnifeHandler` 与 `ThiefAllayKnifeHandler`，冷却继续拆为 `DualPersonalityKnifeCooldownHandler`、`JasonKnifeCooldownHandler`、`VecnaKnifeCooldownHandler` 和 `OutlawKnifeCooldownHandler`。手雷爆炸按所有者拆到 `FakeGrenadeExplosionHandler`、`AssassinGrenadeHandler`、`MagicianGrenadeHandler` 与 `ThiefAllayGrenadeHandler`。它们都由 `NoellesRolesCombatBootstrap` 只调用 `init()`，禁止重新集中成一个大处理类。
 
+静语者通过 `MuzzlerKnifeSoundHandler` 接入 Wathe 的 `KnifeAttackApi.registerSoundRule(...)`。使用 Wathe 普通匕首时跳过蓄力声及刺中玩家的音效，沿用原有动作、伤亡、防护、回放和冷却。此接入依赖包含 `PREPARE` / `STAB` 声音规则的 Wathe jar。先构建 Wathe，将新生成的非 sources jar 复制到本项目 `libs`，再构建本项目。
+
+静语玩家的普通文字只转发给允许接收的非存活观察者。转发复用 Wathe 的 `DebugIdentityCommunication.tryBroadcast(...)`，确保开启聊天身份调试时也遵循同样的接收范围。
+
 假手雷和无声手雷现在继承 Wathe `GrenadeItem` 的公共直投/蓄力、生成实体、统计、回放、冷却和消耗流程，只覆写飞行实体携带的真实物品栈。Wathe 客户端与服务端会通过 `GrenadeApi` 统一识别扩展手雷，因此 NoellesRoles 不再维护第二套左键模式状态机。
 
 ### 武器目标判定

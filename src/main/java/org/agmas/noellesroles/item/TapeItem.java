@@ -55,9 +55,12 @@ public class TapeItem extends Item {
         }
 
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(user.getWorld());
+        // 观察身份优先。只有对局内有管理员权限的普通非存活玩家能走调试分支。
+        boolean canApplyTape = GameFunctions.isPlayerSpectatingOrCreative(user)
+                ? user.hasPermissionLevel(MuzzlerConstants.TAPE_DEBUG_PERMISSION_LEVEL)
+                : GameFunctions.isPlayerAliveAndSurvival(user) && gameWorld.isRole(user, NoellesRoleRegistry.MUZZLER);
         if (!gameWorld.isRunning()
-                || !gameWorld.isRole(user, NoellesRoleRegistry.MUZZLER)
-                || !GameFunctions.isPlayerAliveAndSurvival(user)
+                || !canApplyTape
                 || !GameFunctions.isPlayerAliveAndSurvival(victim)
                 || TimekeeperPlayerComponent.KEY.get(user).isInTimeRift()
                 || TimekeeperPlayerComponent.KEY.get(victim).isInTimeRift()

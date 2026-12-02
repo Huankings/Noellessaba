@@ -20,6 +20,7 @@ public final class NoellesRolesReplayBootstrap {
     }
 
     public static void register() {
+        org.agmas.noellesroles.roles.muzzler.MuzzlerReplay.register();
         WizardReplay.register();
         org.agmas.noellesroles.roles.medium.MediumReplay.register();
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.DELUSION_SYRINGE), NoellesRolesReplayFormatters::formatSyringeInjectionUse);

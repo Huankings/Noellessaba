@@ -119,6 +119,10 @@ public final class NoellesRolesEventBootstrap {
                             && JasonAbilityPlayerComponent.KEY.get(player).getScaredTicks() > 0) {
                         moodDrainMultiplier *= org.agmas.noellesroles.roles.jason.JasonConstants.ABILITY_SCARE_MOOD_DRAIN_MULTIPLIER;
                     }
+                    // 静语把自然掉 SAN 翻倍，原有职业倍率及 Wathe 的自然衰减保护继续参与计算。
+                    if (org.agmas.noellesroles.roles.muzzler.MuzzlerAbility.isSilenced(player)) {
+                        moodDrainMultiplier *= org.agmas.noellesroles.roles.muzzler.MuzzlerConstants.SILENCE_MOOD_DRAIN_MULTIPLIER;
+                    }
                     PlayerMoodComponent.KEY.get(player).setMoodDrainMultiplier(moodDrainMultiplier);
                 }
 

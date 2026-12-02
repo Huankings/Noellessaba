@@ -58,6 +58,8 @@ import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.config.NoellesRolesConfig;
 import org.agmas.noellesroles.mixin.roles.spiritualist.PlayerEntityPoseInvoker;
 import org.agmas.noellesroles.roles.assassin.BayonetKnockbackHandler;
+import org.agmas.noellesroles.roles.assassin.AssassinGunHandler;
+import dev.doctor4t.wathe.api.combat.KnifeAttackApi;
 import org.agmas.noellesroles.roles.cook.CookConstants;
 import org.agmas.noellesroles.roles.coward.CowardConstants;
 import org.agmas.noellesroles.roles.coward.SedativePlayerComponent;
@@ -925,9 +927,11 @@ public final class SpiritualistManager {
             }
 
             if (!backfire) {
+                // 宿主代为射击也按实际射手及本次命中结算无声左轮惩罚。
+                if (silencedRevolver) AssassinGunHandler.applySilencedRevolverHitPenalty(host, target, heldStack);
                 GameFunctions.killPlayer(target, true, host, GameConstants.DeathReasons.GUN);
                 if (silencedRevolver && !GameFunctions.isPlayerAliveAndSurvival(target) && !host.isCreative()) {
-                    dropSilencedRevolverAfterInnocentKill(host, target);
+                    AssassinGunHandler.dropSilencedRevolverAfterInnocentKill(host, target);
                 } else if (robberPistol && !GameFunctions.isPlayerAliveAndSurvival(target) && !host.isCreative()) {
                     handleRobberPistolPostKillOutcome(host, target);
                 }
@@ -1002,7 +1006,11 @@ public final class SpiritualistManager {
         }
 
         GameFunctions.killPlayer(target, true, host, GameConstants.DeathReasons.KNIFE);
-        target.playSound(WatheSounds.ITEM_KNIFE_STAB, 1.0f, 1.0f);
+        // 附身由服务端补发普通匕首命中，仍查询与本体一致的声音规则。
+        if (KnifeAttackApi.shouldPlaySound(new KnifeAttackApi.SoundContext(
+                host, releasedStack, KnifeAttackApi.SoundPhase.STAB, target))) {
+            target.playSound(WatheSounds.ITEM_KNIFE_STAB, 1.0f, 1.0f);
+        }
 
         if (!host.isCreative() && GameWorldComponent.KEY.get(host.getWorld()).getGameMode() != WatheGameModes.LOOSE_ENDS) {
             host.getItemCooldownManager().set(WatheItems.KNIFE, GameConstants.ITEM_COOLDOWNS.get(WatheItems.KNIFE));
@@ -1368,26 +1376,6 @@ public final class SpiritualistManager {
         if (controller instanceof ServerPlayerEntity serverController && !serverController.getUuid().equals(host.getUuid())) {
             ServerPlayNetworking.send(serverController, payload);
         }
-    }
-
-    private static void dropSilencedRevolverAfterInnocentKill(
-            @NotNull ServerPlayerEntity host,
-            @NotNull PlayerEntity target
-    ) {
-        GameWorldComponent gameWorld = GameWorldComponent.KEY.get(target.getWorld());
-        if (!gameWorld.isInnocent(target)) {
-            return;
-        }
-
-        host.getInventory().remove(stack -> stack.isOf(ModItems.SILENCED_REVOLVER), 1, host.getInventory());
-        host.playerScreenHandler.sendContentUpdates();
-
-        ItemEntity droppedGun = host.dropItem(ModItems.SILENCED_REVOLVER.getDefaultStack(), false, false);
-        if (droppedGun != null) {
-            droppedGun.setPickupDelay(10);
-            droppedGun.setThrower(host);
-        }
-        ServerPlayNetworking.send(host, new GunDropPayload());
     }
 
     private static void handleRobberPistolPostKillOutcome(

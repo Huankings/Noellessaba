@@ -22,6 +22,7 @@ import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
+import org.agmas.noellesroles.roles.muzzler.MuzzlerConsumeHandler;
 import org.agmas.noellesroles.roles.waiter.WaiterDeliveryEffects;
 import org.agmas.noellesroles.roles.waiter.WaiterServiceItems;
 import org.jetbrains.annotations.Nullable;
@@ -106,6 +107,9 @@ public final class CookFeedingHandler {
         if (target.equals(cook) || !GameFunctions.isPlayerAliveAndSurvival(target)) {
             return true;
         }
+        // 直接投喂不调用 ItemStack.finishUsing，先检查目标再发奖励、扣食物或完成任务。
+        if (MuzzlerConsumeHandler.blockDelivery(cook, target, stack, WaiterServiceItems.ServiceType.FOOD,
+                NoellesRoleRegistry.COOK.color())) return true;
 
         /*
          * 所有后续效果、actionbar 和回放都读取“成功投喂的这一份”快照。

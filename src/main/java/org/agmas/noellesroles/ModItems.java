@@ -85,7 +85,7 @@ public class ModItems {
         // 刺刀是刺客的主力近战武器，击杀后进入 35 秒冷却。
         GameConstants.ITEM_COOLDOWNS.put(BAYONET, GameConstants.getInTicks(0, 35));
         // 无声左轮沿用用户指定的 15 秒冷却。
-        GameConstants.ITEM_COOLDOWNS.put(SILENCED_REVOLVER, GameConstants.getInTicks(0, 15));
+        GameConstants.ITEM_COOLDOWNS.put(SILENCED_REVOLVER, SilencedRevolverItem.COOLDOWN_TICKS);
         // 无声手雷是一次性大件，投出后 5 分钟内无法再次购买。
         GameConstants.ITEM_COOLDOWNS.put(SILENT_GRENADE, GameConstants.getInTicks(5, 0));
         // 定时炸弹存在“开局冷却”和“传递冷却”两种时长。

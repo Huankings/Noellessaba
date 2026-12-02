@@ -2,6 +2,7 @@ package org.agmas.noellesroles.roles.waiter;
 
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
+import org.agmas.noellesroles.roles.muzzler.MuzzlerConsumeHandler;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.tray.TrayEffectHandler;
@@ -196,6 +197,10 @@ public final class WaiterInteractionHandler {
             sendFailure(waiter, target, serviceType.failureTranslationKey());
             return true;
         }
+
+        // 目标确实持有对应任务后才报告静语；此时尚未完成任务、发奖励或扣消耗品。
+        if (MuzzlerConsumeHandler.blockDelivery(
+                waiter, target, stack, serviceType, NoellesRoleRegistry.WAITER.color())) return true;
 
         // 烟熏炉任务还要求目标背包里有能被熔炼或烟熏为食物的生食；成功前先消耗 1 个。
         if (serviceType == WaiterServiceItems.ServiceType.SMOKER && !consumeRawFood(target)) {

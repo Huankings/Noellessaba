@@ -26,6 +26,7 @@ import org.agmas.noellesroles.client.roles.medium.MediumStatusHud;
 import org.agmas.noellesroles.client.roles.vecna.VecnaStatusHud;
 import org.agmas.noellesroles.client.roles.magician.MagicianPlaybackNameHud;
 import org.agmas.noellesroles.client.roles.magician.MagicianStatusHud;
+import org.agmas.noellesroles.client.roles.muzzler.MuzzlerStatusHud;
 import org.agmas.noellesroles.client.roles.morphling.MorphlingStatusHud;
 import org.agmas.noellesroles.client.roles.phantom.PhantomStatusHud;
 import org.agmas.noellesroles.client.roles.prophet.ProphetStatusHud;
@@ -60,6 +61,7 @@ public final class NoellesHudHandlers {
     }
 
     public static void register() {
+        MuzzlerStatusHud.register();
         MediumStatusHud.register();
         CommonerRevivalHud.register();
         LoversPartnerHud.register();

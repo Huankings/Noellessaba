@@ -34,6 +34,7 @@ import org.agmas.noellesroles.roles.jason.JasonConstants;
 import org.agmas.noellesroles.roles.kidnapper.KidnapperComponent;
 import org.agmas.noellesroles.modifiers.dual_personality.DualPersonalityCommunicationHelper;
 import org.agmas.noellesroles.roles.muzzler.SilencePlayerComponent;
+import org.agmas.noellesroles.roles.muzzler.MuzzlerCommunicationHandler;
 import org.agmas.noellesroles.roles.operator.OperatorCommunicationManager;
 import org.agmas.noellesroles.roles.operator.OperatorPlayerComponent;
 import org.agmas.noellesroles.roles.morphling.MorphlingReagentService;
@@ -425,6 +426,7 @@ public class NoellesrolesVoiceChatPlugin implements VoicechatPlugin {
     }
 
     private boolean shouldBlockVoiceBetween(ServerPlayerEntity sender, ServerPlayerEntity receiver) {
+        if (MuzzlerCommunicationHandler.shouldBlockVoiceBetween(sender, receiver)) return true;
         boolean senderAttached = org.agmas.noellesroles.roles.medium.MediumManager.blocksCommunication(sender.getUuid());
         boolean receiverAttached = org.agmas.noellesroles.roles.medium.MediumManager.blocksCommunication(receiver.getUuid());
         // 附身双方与存活玩家双向隔音，但仍允许旁观/创造玩家听见他们的语音。

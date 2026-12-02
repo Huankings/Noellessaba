@@ -10,12 +10,12 @@ import org.agmas.noellesroles.ModItems;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.function.Function;
 
 /**
  * 静语者商店修改器。
  *
- * <p>只把默认杀手商店里的左轮格子替换成胶带。
- * 其它商品和特殊购买行为继续由 Wathe 默认杀手商店提供，避免复制整张商店后与本体脱节。</p>
+ * <p>在 Wathe 左轮位置放入无声左轮和胶带，并移除两件下毒商品。</p>
  */
 public final class MuzzlerShopHandler {
     private MuzzlerShopHandler() {
@@ -26,17 +26,43 @@ public final class MuzzlerShopHandler {
             return;
         }
 
-        replaceItem(entries, WatheItems.REVOLVER, new ShopEntry(
-                ModItems.TAPE.getDefaultStack(),
-                MuzzlerConstants.TAPE_PRICE,
-                ShopEntry.Type.WEAPON
-        ));
+        removeItem(entries, WatheItems.POISON_VIAL);
+        removeItem(entries, WatheItems.SCORPION);
+
+        int revolverSlot = replaceItem(entries, WatheItems.REVOLVER, MuzzlerShopHandler::createSilencedRevolverEntry);
+    //    insertItemAfter(entries, revolverSlot, createTapeEntry());//暂时注释掉胶带的购买
     }
 
-    private static void replaceItem(@NotNull List<ShopEntry> entries, @NotNull Item item, @NotNull ShopEntry replacement) {
+    private static ShopEntry createSilencedRevolverEntry(ShopEntry revolver) {
+        // 用待替换商品的价格计费，Wathe 左轮调价时无声左轮也随之调整。
+        return new ShopEntry(
+                ModItems.SILENCED_REVOLVER.getDefaultStack(),
+                revolver.price() + MuzzlerConstants.SILENCED_REVOLVER_SURCHARGE,
+                ShopEntry.Type.WEAPON
+        );
+    }
+
+    private static ShopEntry createTapeEntry() {
+        return new ShopEntry(ModItems.TAPE.getDefaultStack(), MuzzlerConstants.TAPE_PRICE, ShopEntry.Type.WEAPON);
+    }
+
+    private static void removeItem(@NotNull List<ShopEntry> entries, @NotNull Item item) {
+        entries.removeIf(entry -> entry.stack().isOf(item));
+    }
+
+    private static int replaceItem(@NotNull List<ShopEntry> entries, @NotNull Item item,
+                                   @NotNull Function<ShopEntry, ShopEntry> replacement) {
         int index = indexOfItem(entries, item);
         if (index >= 0) {
-            entries.set(index, replacement);
+            entries.set(index, replacement.apply(entries.get(index)));
+        }
+        return index;
+    }
+
+    private static void insertItemAfter(@NotNull List<ShopEntry> entries, int index, @NotNull ShopEntry entry) {
+        // 仅在找到原左轮槽位时插入胶带，保持两件商品相邻。
+        if (index >= 0) {
+            entries.add(index + 1, entry);
         }
     }
 

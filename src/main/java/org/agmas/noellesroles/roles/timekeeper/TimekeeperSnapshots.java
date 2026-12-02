@@ -89,6 +89,7 @@ import org.agmas.noellesroles.roles.morphling.MorphlingPlayerComponent;
 import org.agmas.noellesroles.roles.morphling.MorphMarkPlayerComponent;
 import org.agmas.noellesroles.roles.morphling.MorphBodyDisguiseWorldComponent;
 import org.agmas.noellesroles.roles.muzzler.SilencePlayerComponent;
+import org.agmas.noellesroles.roles.muzzler.MuzzlerAbilityComponent;
 import org.agmas.noellesroles.roles.necromancer.NecromancerWorldComponent;
 import org.agmas.noellesroles.roles.operator.OperatorPlayerComponent;
 import org.agmas.noellesroles.roles.perceiver.PerceiverPlayerComponent;
@@ -242,6 +243,8 @@ public final class TimekeeperSnapshots {
             component("noellesroles:spiritualist_host", SpiritualistHostComponent.KEY),
             component("noellesroles:starstruck", StarstruckPlayerComponent.KEY),
             component("noellesroles:silence", SilencePlayerComponent.KEY),
+            // 标记、静语和剩余冷却随玩家历史恢复，本人 HUD 只在最终帧统一刷新。
+            component("noellesroles:muzzler_ability", MuzzlerAbilityComponent.KEY),
             component("noellesroles:hunter", HunterPlayerComponent.KEY),
             component("noellesroles:kidnapper", KidnapperComponent.KEY),
             component("noellesroles:robot", RobotPlayerComponent.KEY),

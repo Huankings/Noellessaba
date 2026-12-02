@@ -25,6 +25,7 @@ public final class MuzzlerDeathHandler {
                          * 此时清理不会影响 killPlayer 入口提前保存的回放 extraDeathData。
                          */
                         SilencePlayerComponent.KEY.get(context.serverVictim()).reset();
+                        MuzzlerAbility.clearPlayer(context.serverVictim());
                     }
                 }
         );

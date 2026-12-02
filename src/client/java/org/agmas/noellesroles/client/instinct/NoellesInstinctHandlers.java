@@ -31,6 +31,7 @@ import org.agmas.noellesroles.client.instinct.roles.jester.JesterInstinctHandler
 import org.agmas.noellesroles.client.instinct.roles.licensed_villain.LicensedVillainInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.mimic.MimicInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.magician.MagicianInstinctHandler;
+import org.agmas.noellesroles.client.instinct.roles.muzzler.MuzzlerInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.morphling.MorphlingInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.coroner.CoronerInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.physician.PhysicianInstinctHandler;
@@ -62,6 +63,7 @@ public final class NoellesInstinctHandlers {
     }
 
     public static void register() {
+        MuzzlerInstinctHandler.register();
         WizardInstinctHandler.register();
         TimekeeperRiftInstinctHandler.register();
         InsaneDamnedKillerInstinctHandler.register();

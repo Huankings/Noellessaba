@@ -65,6 +65,7 @@ import org.agmas.noellesroles.roles.jason.JasonAbilityManager;
 import org.agmas.noellesroles.roles.jason.JasonWoundManager;
 import org.agmas.noellesroles.roles.lich.LichAbility;
 import org.agmas.noellesroles.roles.magician.MagicianTargetAbility;
+import org.agmas.noellesroles.roles.muzzler.MuzzlerAbility;
 import org.agmas.noellesroles.roles.morphling.MorphlingMorphAbility;
 import org.agmas.noellesroles.roles.operator.OperatorAbility;
 import org.agmas.noellesroles.roles.perceiver.PerceiverAbility;
@@ -303,6 +304,8 @@ public final class NoellesRolesPacketReceivers {
                 RecallerAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.ANGEL)) {
                 AngelAbility.handle(player, payload.targetId());
+            } else if (gameWorld.isRole(player, NoellesRoleRegistry.MUZZLER)) {
+                MuzzlerAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.PROPHET)) {
                 ProphetAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.BELLRINGER)) {

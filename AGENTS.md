@@ -212,6 +212,8 @@ NoellesRoles 的职业 / 词条运行时资源在源码中按所有者拆分，�
 - 玩家移动速度：`PlayerMovementApi`
 - 枪击、目标覆写、左轮反火、枪械冷却：`GunShotApi`、`GunShotContext`、`GunTargetContext`、`RevolverPenaltyContext`
 - 匕首目标与服务端命中：`KnifeAttackApi`、`KnifeTargetContext`、`KnifeStabContext`
+- 匕首蓄力和命中音效使用 Wathe 的 `KnifeAttackApi.registerSoundRule(...)`。静语者的接入放在 `roles/muzzler/MuzzlerKnifeSoundHandler`，由 `NoellesRolesCombatBootstrap` 注册。`PREPARE` 两端查询，`STAB` 服务端查询。静音只省去播放，扩展的代理刺击默认反馈也需查询该 API。
+- 静语文字走 `MuzzlerCommunicationHandler` 定向转给非存活观察者。使用 Wathe 的 `DebugIdentityCommunication.tryBroadcast(...)` 保留调试显示名，需向有资格的收件人发原签名消息时沿用原版过滤。
 - 匕首冷却：`KnifeCooldownApi`、`KnifeCooldownContext`
 - 扩展手雷模式与爆炸：`GrenadeApi`、`GrenadeExplosionContext`、`GrenadeExplosionResult`
 - 普通掉落物拾取：`ItemPickupApi`、`ItemPickupContext`、`ItemPickupResult`
