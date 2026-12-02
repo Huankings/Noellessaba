@@ -17,6 +17,13 @@
       "chars": [
         "\uE784"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "noellesroles:font/mana.png",
+      "ascent": 7,
+      "height": 8,
+      "chars": ["\uE785"]
     }
   ]
 }

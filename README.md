@@ -45,7 +45,7 @@
 - 体力与移动速度修正总引导：`src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMovementBootstrap.java`
 - Wathe 玩家组件选择性同步：`poison/NoellesPoisonSyncHandler` 只负责聚合与刷新，制毒师、医师、酒保分别在自己的 `roles/<role>/<RoleName>PoisonSyncHandler` 注册目标毒药观察规则，不恢复全员广播
 - 毒药观察权限在通用服务端入口注册，职业分配结束后补发已有目标；不触发分配事件的 soft 转职、死亡和回溯由 Wathe 每秒检查权限变化，权限未变化不发包。该缓存只属于网络连接，不加入时停快照。详见 Wathe `README_PLAYER_COMPONENT_SYNC_API.md`。
-- 动态心情类型总引导：`src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodTypeBootstrap.java`（当前为空，预留职业/词条分类接入）
+- 动态心情类型总引导：`src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodTypeBootstrap.java`，负责注册魔法少女复活后的假心情规则。
 - 结算阵营迁移总引导：`src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesRoundEndBootstrap.java`（当前为空，预留职业/词条分类接入）
 - 商店总引导：`src/main/java/org/agmas/noellesroles/shop/NoellesRolesShopBootstrap.java`
 - 玩家碰撞总引导：`src/main/java/org/agmas/noellesroles/collision/NoellesPlayerCollisionHandlers.java`
@@ -225,6 +225,7 @@ src/main/owned-resources/roles/rememberer/assets/noellesroles/
 ### 义警阵营
 
 - 更好的义警（`better_vigilante`）
+- [魔法少女](#魔法少女绝境逢生与-wathe-接口)（`wizard`）
 
 ### 附加词条
 
@@ -285,6 +286,7 @@ src/main/owned-resources/roles/rememberer/assets/noellesroles/
 ### 义警阵营
 
 - 更好的义警：`BetterVigilanteRoleAssignedHandler` 只发一颗手雷，能否进入池由 `Harpymodloader.setRoleMaximum(BETTER_VIGILANTE, vigilanteSlots >= 4 ? 1 : 0)` 动态控制，默认还会被 `shitpostRoles` 关闭。
+- 魔法少女的施法与绝境逢生由 `WizardSpells`、`WizardWorldComponent` 和 `WizardMoment` 处理，数值集中在 `WizardConstants`。
 
 ### 附加词条
 
@@ -437,7 +439,7 @@ src/main/java/org/agmas/noellesroles/modifiers/<modifier>/<ModifierName>RoundEnd
 由 `NoellesRolesRoundEndBootstrap` 聚合。迁移同时改变普通阵营个人胜负、音效和回放结果，但不会改变实时职业、
 杀手能力、商店、同伙关系、Harpy 分配池或 Murder 结束条件；需要完整阵营转换时应分别接入对应玩法 API。
 规则判断应覆盖死者，不要以“当前仍存活”为迁移前提。独立胜利继续由 `VictoryApi/CustomVictory` 处理。
-本次两个 bootstrap 有意为空：善良、内鬼只是未来应用示例，没有注册 Modifier、资源或实际规则。
+`WizardMoodTypeHandler` 根据同步的复活阶段为魔法少女启用假心情。`NoellesRolesRoundEndBootstrap` 目前预留给结算阵营迁移规则。
 
 ## 时停者回溯快照接入
 
@@ -1113,3 +1115,26 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 原尸体颜色在灵魂接受申请前使用 `getAssignedRole` 取值，保存在每具已有真实尸体的 `MediumBodyColorComponent` 中。比如玩家以幻灵身份死亡，死后改为秃鹫再接受申请，原尸体透视色保存秃鹫色。颜色在本次附身结束后继续保留，下一次接受召唤可刷新。Wathe 的验尸职业仍使用其死亡时快照。人工伪尸体沿用自身规则。组件 id 为 `noellesroles:medium_body_color`，已注册 CCA 和 Fabric 清单，并随完整尸体 NBT 回溯；回溯结束补发一次恢复结果。
 
 联机验证重点包括侧头/快速转头/潜行/跑动交接、灵魂替死与掉线回归、中途观察者加入、显示词条来源、两个开关各自关闭，以及回溯到接受申请前后时原尸体颜色和附加行的恢复。
+
+
+## 魔法少女、绝境逢生与 Wathe 接口
+
+魔法少女（`noellesroles:wizard`）占义警位，分配职业时获得魔杖。左键循环切换攻击、治疗、悬浮、缴械和驱魔，右键施法。悬浮和驱魔需要蓄力。五个快捷按钮只在符合施法资格的存活魔法少女打开 Wathe 对局背包时显示。管理员在对局中可用创造模式手持魔杖调试。
+
+魔法值（`noellesroles:mana`）开局为 0。当前版本的被动收入为每 15 秒 10 点，完成一个任务获得 25 点。管理员可用 `/noellesroles addmano <玩家> <魔力值数字>` 给在线玩家追加非负整数余额。魔杖模式随物品保存，每种模式有独立的玩家冷却，时停者清除物品冷却时会一并清除这五项。
+
+魔法攻击的误伤惩罚沿用 Wathe 左轮规则。魔法驱魔可结束球形范围内非无辜玩家的疯魔，并使其失明。由驱魔施加的失明允许疾跑。
+
+### 假死与复活
+
+- 对局中，仅剩魔法少女这一名无辜方存活玩家、且至少还有 3 名非无辜方存活玩家时，满足资格的魔法少女可在确认死亡后进入假死。坠落列车、杀手皇后招募期间的死亡和代理死亡均排除。假死保留魔杖和已有左轮，将镜头锁在可查看的真实尸体上，并封锁收尸、吞食和职业能力交互。
+- 假死 2 秒后开启全场音乐，再等 10 秒在本局记录的开局位置复活。复活时移除尸体，回满生命、体力和心情，并发放一根 Wathe 撬棍（`wathe:crowbar`）。背包已满时，撬棍掉在复活点附近。正式死亡时按职业规则掉落 Wathe 左轮。
+- 复活时清空五种魔杖模式的剩余冷却。复活后前 10 秒免疫伤害，坠落列车仍可致死。绝境期间移速乘以 3，切换为假心情并跳过体力消耗，本能用红色描边标出其他存活玩家。之后施法按各模式的绝境冷却计时，施法费用和魔杖显示费用均为 0，原有魔法值余额保留。魔法治疗也对自己生效，悬浮落空免失败冷却。
+
+### 绝境逢生音乐
+
+`wizard.ogg` 在对局中全场循环播放，拥有整合内最高的客户端时刻音乐优先级。亡命时刻、影子小丑第四阶段、执照恶棍、杀手皇后、迈尔斯和杰森的相关时刻曲，以及 Wathe 已登记的疯魔背景音乐，均在绝境曲播放期间让位。各职业的服务端效果按各自规则继续运行，杰森的惊吓音效仍可播放。
+
+魔法少女真正死亡或离开时刻后，绝境曲停止，仍符合条件的其他曲目可恢复。已复活的魔法少女如果活到正常结算，当前绝境曲随 Wathe 的主音量一起淡出，黑场时停止。淡出期间维持音乐优先权，结算收尾时释放，避免其他时刻曲在转场中插播。
+
+维护时可参照 [AGENTS.md 的魔法少女接入说明](AGENTS.md#魔法少女绝境逢生与-wathe-接口)。

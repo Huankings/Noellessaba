@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.appearance.roles.convener;
 
+import org.agmas.noellesroles.roles.wizard.WizardBodyComponent;
+
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
 import dev.doctor4t.wathe.api.client.gui.PlayerBodyHudApi;
@@ -28,6 +30,10 @@ public final class ConvenerBodyHudHandler {
                         return List.of();
                     }
 
+                    if (WizardBodyComponent.isSealed(context.body())) {
+                        return List.of(Text.translatable("hud.noellesroles.wizard.body.convener")
+                                .withColor(NoellesRoleRegistry.CONVENER.color()));
+                    }
                     AbilityPlayerComponent ability = AbilityPlayerComponent.KEY.get(player);
                     Text text = ability.cooldown > 0
                             ? Text.translatable("hud.noellesroles.convener.cooldown", Math.max(0, (ability.cooldown + 19) / 20))

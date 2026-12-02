@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+
 import dev.doctor4t.wathe.api.Faction;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -234,6 +236,7 @@ public final class TimekeeperAbility {
 
     private static void clearItemCooldowns(@NotNull ServerPlayerEntity player) {
         ItemCooldownManager cooldownManager = player.getItemCooldownManager();
+        WizardPlayerComponent.KEY.get(player).clearCooldowns();
         List<Item> coolingItems = new ArrayList<>(((ItemCooldownManagerAccessor) (Object) cooldownManager).noellesroles$getEntries().keySet());
         for (Item item : coolingItems) {
             cooldownManager.remove(item);

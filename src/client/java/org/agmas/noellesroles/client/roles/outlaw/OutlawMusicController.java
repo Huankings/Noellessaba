@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.outlaw;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.MovingSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
@@ -17,6 +19,11 @@ public final class OutlawMusicController {
     }
 
     public static void tick(MinecraftClient client) {
+        if (WizardMusicController.supersedes(client)) {
+            reset(client);
+            return;
+        }
+
         if (client == null || client.world == null) {
             reset(client);
             return;

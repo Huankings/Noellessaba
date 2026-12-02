@@ -92,8 +92,11 @@ public final class NoellesRoleIds {
     public static final Identifier COMMONER_ID = NoellesRolesCore.id("commoner");
     /** 亡命徒职业稳定 id。 */
     public static final Identifier OUTLAW_ID = NoellesRolesCore.id("outlaw");
-    /** 杀手皇后职业稳定 id。 */
+    /** 魔法少女职业稳定 id。 */
+    public static final Identifier WIZARD_ID = NoellesRolesCore.id("wizard");
+    /** 猎魔人职业稳定 id。 */
     public static final Identifier DEMON_HUNTER_ID = NoellesRolesCore.id("demon_hunter");
+    /** 杀手皇后职业稳定 id。 */
     public static final Identifier KILLER_QUEEN_ID = NoellesRolesCore.id("killer_queen");
     /** 派对狂职业稳定 id。 */
     public static final Identifier PARTY_ANIMAL_ID = NoellesRolesCore.id("party_animal");

@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardWandTooltip;
+
 import dev.doctor4t.wathe.api.client.tooltip.ItemTooltipApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
@@ -81,6 +83,7 @@ public final class NoellesClientItemBootstrap {
                 ).setStyle(Style.EMPTY.withColor(ItemTooltipApi.REGULAR_TOOLTIP_COLOR)))
         );
         registerTimekeeperWatchTooltip();
+        WizardWandTooltip.register();
     }
 
     private static void registerTimekeeperWatchTooltip() {

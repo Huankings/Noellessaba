@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import dev.doctor4t.wathe.api.client.psycho.PsychoModeClientApi;
 import org.agmas.noellesroles.NoellesRolesSounds;
@@ -11,6 +13,7 @@ public final class NoellesClientPsychoBootstrap {
     }
 
     public static void register() {
+        WizardMusicController.register();
         PsychoModeClientApi.registerBackgroundAmbience(NoellesRolesSounds.AMBIENT_SPRING_TRAP, 20);
         PsychoModeClientApi.registerBackgroundAmbience(NoellesRolesSounds.AMBIENT_JASON, 20);
         PsychoModeClientApi.registerBackgroundAmbience(

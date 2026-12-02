@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardVisuals;
+
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMuzzleEffects;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
@@ -32,6 +36,8 @@ public final class NoellesClientTickBootstrap {
     }
 
     private static void tick(MinecraftClient client) {
+        WizardMusicController.tick(client);
+        WizardVisuals.tick(client);
         org.agmas.noellesroles.client.roles.medium.MediumPoseClientHandler.tick(client);
         DemonHunterMuzzleEffects.tick();
         PerceiverClientPerceptionReporter.tick(client);

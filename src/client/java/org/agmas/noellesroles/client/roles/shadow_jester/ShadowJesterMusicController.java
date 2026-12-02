@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.shadow_jester;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.MovingSoundInstance;
 import net.minecraft.client.sound.SoundInstance;
@@ -24,6 +26,11 @@ public final class ShadowJesterMusicController {
     }
 
     public static void tick(MinecraftClient client) {
+        if (WizardMusicController.supersedes(client)) {
+            reset(client);
+            return;
+        }
+
         if (client == null || client.world == null || client.player == null) {
             reset(client);
             return;

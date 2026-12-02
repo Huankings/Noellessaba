@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.registry;
 
+import org.agmas.noellesroles.roles.wizard.WizardConstants;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
@@ -123,6 +125,8 @@ public final class NoellesRoleRegistry {
     public static final Role BETTER_VIGILANTE = WatheRoles.registerVigilanteRole(new Role(NoellesRoleIds.BETTER_VIGILANTE_ID, new Color(0, 255, 255).getRGB(), true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     // 猎魔人：使用义警心情和体力参数的反疯魔义警。
     public static final Role DEMON_HUNTER = WatheRoles.registerVigilanteRole(new Role(NoellesRoleIds.DEMON_HUNTER_ID, DemonHunterConstants.ROLE_COLOR, true, false, WatheRoles.VIGILANTE.getMoodType(), WatheRoles.VIGILANTE.getMaxSprintTime(), false));
+    // 魔法少女
+    public static final Role WIZARD = WatheRoles.registerVigilanteRole(new Role(NoellesRoleIds.WIZARD_ID, WizardConstants.ROLE_COLOR, true, false, WatheRoles.VIGILANTE.getMoodType(), WatheRoles.VIGILANTE.getMaxSprintTime(), WatheRoles.VIGILANTE.canSeeTime()));
 
 /**
  * 杀手：杀死阻碍自己获胜的人

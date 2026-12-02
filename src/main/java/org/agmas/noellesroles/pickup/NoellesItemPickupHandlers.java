@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.pickup;
 
+import org.agmas.noellesroles.roles.wizard.WizardItemPickupHandler;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterItemPickupHandler;
 import org.agmas.noellesroles.modifiers.dual_personality.DualPersonalityItemPickupHandler;
 import org.agmas.noellesroles.roles.executioner.ExecutionerItemPickupHandler;
@@ -22,6 +24,7 @@ public final class NoellesItemPickupHandlers {
     }
 
     public static void init() {
+        WizardItemPickupHandler.init();
         if (initialized) {
             return;
         }

@@ -46,7 +46,7 @@ public final class JasonAbilityBlindnessComponent implements AutoSyncedComponent
     /** 每 tick 续杯一份 60 tick 的短失明。 */
     public void refreshOwnedEffect() {
         StatusEffectInstance current = this.player.getStatusEffect(StatusEffects.BLINDNESS);
-        if (current != null && !isMatchingShortEffect(current)) {
+        if (current != null && !isOwnedAndActive()) {
             // 外部更强/更长失明优先保留，不能被杰森效果覆盖。
             clearOwnedStateOnly();
             return;
@@ -124,6 +124,7 @@ public final class JasonAbilityBlindnessComponent implements AutoSyncedComponent
     private boolean isMatchingShortEffect(StatusEffectInstance effect) {
         return effect != null
                 && effect.getAmplifier() == 0
+                && effect.isAmbient() && !effect.shouldShowParticles() && !effect.shouldShowIcon()
                 && effect.getDuration() <= JasonConstants.ABILITY_BLINDNESS_MAX_OWNED_DURATION_TICKS;
     }
 

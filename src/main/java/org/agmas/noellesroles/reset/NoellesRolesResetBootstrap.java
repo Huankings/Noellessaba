@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.reset;
 
+import org.agmas.noellesroles.roles.wizard.WizardResetHandler;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterLifecycle;
 import org.agmas.noellesroles.modifiers.RoundModifierResetHandler;
 import org.agmas.noellesroles.framing.FramingResetHandler;
@@ -70,6 +72,7 @@ public final class NoellesRolesResetBootstrap {
     }
 
     public static void init() {
+        WizardResetHandler.init();
         if (initialized) {
             return;
         }

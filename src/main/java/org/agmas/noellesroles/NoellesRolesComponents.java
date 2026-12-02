@@ -1,5 +1,11 @@
 package org.agmas.noellesroles;
 
+import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
+
+import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+
+import org.agmas.noellesroles.roles.wizard.WizardBodyComponent;
+
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -104,6 +110,8 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerBodyEntity.class, CorpsemakerBodyComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(CorpsemakerBodyComponent::new);
         // 灵媒原尸体的召唤前显示色随尸体 NBT 保存，并由 Wathe 观察者颜色 API 读取。
         registry.beginRegistration(PlayerBodyEntity.class, MediumBodyColorComponent.KEY).end(MediumBodyColorComponent::new);
+        registry.beginRegistration(PlayerBodyEntity.class, WizardBodyComponent.KEY).end(body -> new WizardBodyComponent());
+        registry.beginRegistration(PlayerEntity.class, WizardPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(WizardPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, AbilityPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(AbilityPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, ThiefPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ThiefPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, DousedPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(DousedPlayerComponent::new);
@@ -182,6 +190,7 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         worldComponentFactoryRegistry.register(MorphBodyDisguiseWorldComponent.KEY, MorphBodyDisguiseWorldComponent::new);
         worldComponentFactoryRegistry.register(SpringTrapAuraWorldComponent.KEY, SpringTrapAuraWorldComponent::new);
         worldComponentFactoryRegistry.register(TimekeeperWorldComponent.KEY, TimekeeperWorldComponent::new);
+        worldComponentFactoryRegistry.register(WizardWorldComponent.KEY, WizardWorldComponent::new);
         worldComponentFactoryRegistry.register(JasonFireWorldComponent.KEY, JasonFireWorldComponent::new);
         /*
          * 影子小丑的配对、双方阶段、任务计数、缔结申请和谢幕音乐都属于整局共享状态。

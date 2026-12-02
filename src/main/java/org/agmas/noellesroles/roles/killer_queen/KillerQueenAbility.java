@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.killer_queen;
 
+import org.agmas.noellesroles.roles.wizard.WizardMoment;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterItemPickupHandler;
 import dev.doctor4t.wathe.api.Faction;
 import dev.doctor4t.wathe.api.Role;
@@ -70,9 +72,10 @@ public final class KillerQueenAbility {
         if (!mimic) shop.addToBalance(-KillerQueenConstants.RECRUIT_COST_COINS);
         AbilityPlayerComponent.KEY.get(queen).setCooldown(KillerQueenConstants.RECRUIT_COOLDOWN_TICKS);
         DemonHunterItemPickupHandler.dropRecruitedHuntingGuns(target);
+        state.recruit(target.getUuid(), queen.getUuid(), assassinationTarget.getUuid());
+        WizardMoment.recruited(target);
         KillerQueenManager.dropAllRevolvers(target);
         target.giveItemStack(WatheItems.KNIFE.getDefaultStack());
-        state.recruit(target.getUuid(), queen.getUuid(), assassinationTarget.getUuid());
         queen.sendMessage(Text.translatable("message.noellesroles.killer_queen.recruit_self", target.getDisplayName())
                 .withColor(KillerQueenConstants.ROLE_COLOR), true);
         target.sendMessage(Text.translatable("message.noellesroles.killer_queen.recruit_target",

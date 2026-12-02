@@ -154,6 +154,16 @@ public final class KillerQueenDeathHandler {
          * 死灵法师额外加一，否则同一次原始杀手死亡会平白产生第二份复活机会。
          */
         queenWorld.clearRecruitmentAndRefundOpportunity(victim.getUuid());
+        if (gameWorld.getAssignedRole(victim.getUuid()) == NoellesRoleRegistry.KILLER_QUEEN) {
+            // 皇后真死确认后只解除她对魔法少女的招募。其它招募继续走原有生命周期。
+            for (UUID recruit : queenWorld.getRecruitedPlayers()) {
+                var recruitment = queenWorld.getRecruitment(recruit);
+                if (recruitment != null && recruitment.queen().equals(victim.getUuid())
+                        && gameWorld.getAssignedRole(recruit) == NoellesRoleRegistry.WIZARD) {
+                    queenWorld.clearRecruitment(recruit);
+                }
+            }
+        }
         if (gameWorld.getRole(victim) != null && gameWorld.getRole(victim).getFaction() == Faction.KILLER) {
             queenWorld.addRecruitmentOpportunity();
         }

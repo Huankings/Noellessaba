@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.appearance.roles.vulture;
 
+import org.agmas.noellesroles.roles.wizard.WizardBodyComponent;
+
 import dev.doctor4t.wathe.api.client.gui.PlayerBodyHudApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -38,6 +40,10 @@ public final class VultureBodyHudHandler {
                 context -> {
                     if (!isAliveVulture(context)) {
                         return List.of();
+                    }
+                    if (WizardBodyComponent.isSealed(context.body())) {
+                        return List.of(Text.translatable("hud.noellesroles.wizard.body.vulture")
+                                .withColor(NoellesRoleRegistry.VULTURE.color()));
                     }
                     if (BodyConsumedComponent.KEY.get(context.body()).consumed) {
                         return List.of(Text.translatable("hud.vulture.already_consumed")

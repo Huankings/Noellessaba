@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.input;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardInputRules;
+
 import org.agmas.noellesroles.client.modifiers.dual_personality.DualPersonalityInputRules;
 import org.agmas.noellesroles.client.modifiers.violator.ViolatorInputRules;
 import org.agmas.noellesroles.client.roles.controller.ControllerInputRules;
@@ -30,6 +32,7 @@ public final class NoellesClientInputBootstrap {
         registered = true;
 
         ControllerInputRules.register();
+        WizardInputRules.register();
         DemonHunterGunInput.register();
         DemonHunterRootInputRules.register();
         StunnedInputRules.register();

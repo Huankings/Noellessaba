@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardVisuals;
+
+import org.agmas.noellesroles.packet.role.wizard.WizardEffectPayload;
+
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMuzzleEffects;
 import org.agmas.noellesroles.client.roles.jason.JasonAbilityClientSoundController;
@@ -14,6 +18,8 @@ public final class NoellesClientNetworkingBootstrap {
     }
 
     public static void register() {
+        ClientPlayNetworking.registerGlobalReceiver(WizardEffectPayload.ID, (payload, context) ->
+                context.client().execute(() -> WizardVisuals.receive(context.client(), payload)));
         org.agmas.noellesroles.client.roles.medium.MediumClient.registerPackets();
         SpiritualistClientController.init();
         ClientPlayNetworking.registerGlobalReceiver(DemonHunterMuzzleS2C.ID, (payload, context) ->

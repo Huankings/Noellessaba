@@ -23,6 +23,7 @@ import org.agmas.noellesroles.roles.timekeeper.TimekeeperPlayerComponent;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperWorldComponent;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
 import org.agmas.noellesroles.roles.party_animal.HeliumBuzzPlayerComponent;
+import org.agmas.noellesroles.roles.wizard.WizardConstants;
 
 /**
  * NoellesRoles 调试/配置指令入口。
@@ -73,6 +74,10 @@ public final class NoellesRolesCommand {
                         .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
                                 .then(CommandManager.argument("player", EntityArgumentType.player())
                                         .executes(NoellesRolesCommand::addMalice))))
+                .then(CommandManager.literal("addmano")
+                        .then(CommandManager.argument("player", EntityArgumentType.player())
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
+                                        .executes(NoellesRolesCommand::addMana))))
                 .then(CommandManager.literal("timekeeper")
                         .then(CommandManager.literal("finish_rift")
                                 .then(CommandManager.argument("player", EntityArgumentType.player())
@@ -170,6 +175,20 @@ public final class NoellesRolesCommand {
                 ),
                 true
         );
+        return 1;
+    }
+
+    /** 给指定在线玩家的 Wathe 魔法值账户追加测试余额，并同步给客户端。 */
+    private static int addMana(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {
+        ServerPlayerEntity player = EntityArgumentType.getPlayer(context, "player");
+        int amount = IntegerArgumentType.getInteger(context, "amount");
+        PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
+        int balance = shop.getCurrencyAmount(WizardConstants.MANA);
+        // 管理员可以反复执行，余额达到 int 上限时按实际增加量反馈，防止溢出清零。
+        int added = Math.min(amount, Integer.MAX_VALUE - balance);
+        if (added > 0) shop.addCurrencyAmount(WizardConstants.MANA, added);
+        context.getSource().sendFeedback(() -> Text.translatable("commands.noellesroles.add_mana.success",
+                player.getDisplayName(), added, balance + added), true);
         return 1;
     }
 

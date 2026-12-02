@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roleassign;
 
+import org.agmas.noellesroles.roles.wizard.WizardMoment;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterLifecycle;
 import org.agmas.harpymodloader.events.ModdedRoleAssigned;
 import org.agmas.noellesroles.AbilityPlayerComponent;
@@ -141,6 +143,7 @@ public final class NoellesRolesRoleAssignedBootstrap {
             LicensedVillainRoleAssignedHandler.onRoleAssigned(player, role);
             ShadowJesterRoleAssignedHandler.onRoleAssigned(player, role);
             TimekeeperRoleAssignedHandler.onRoleAssigned(player, role);
+            WizardMoment.onRoleAssigned(player, role);
             SpringTrapRoleAssignedHandler.onRoleAssigned(player, role);
             InsaneDamnedKillerRoleAssignedHandler.onRoleAssigned(player, role);
             JasonRoleAssignedHandler.onRoleAssigned(player, role);

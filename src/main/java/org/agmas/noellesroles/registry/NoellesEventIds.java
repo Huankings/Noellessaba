@@ -124,6 +124,20 @@ public final class NoellesEventIds {
     public static final Identifier CONTROLLER_POSSESS_STARTED_EVENT = NoellesRolesCore.id("controller_possess_started");
     public static final Identifier CONTROLLER_POSSESS_STOPPED_EARLY_EVENT = NoellesRolesCore.id("controller_possess_stopped_early");
     public static final Identifier CONTROLLER_POSSESS_ENDED_EVENT = NoellesRolesCore.id("controller_possess_ended");
+    public static final Identifier WIZARD_ATTACK_HIT = NoellesRolesCore.id("wizard_attack_hit");
+    public static final Identifier WIZARD_HEAL = NoellesRolesCore.id("wizard_heal");
+    public static final Identifier WIZARD_FLOAT_START = NoellesRolesCore.id("wizard_float_start");
+    public static final Identifier WIZARD_FLOAT_END = NoellesRolesCore.id("wizard_float_end");
+    public static final Identifier WIZARD_DISARM_HIT = NoellesRolesCore.id("wizard_disarm_hit");
+    public static final Identifier WIZARD_DISARM_DROP = NoellesRolesCore.id("wizard_disarm_drop");
+    public static final Identifier WIZARD_EXORCISE_START = NoellesRolesCore.id("wizard_exorcise_start");
+    public static final Identifier WIZARD_EXORCISE_ENTER = NoellesRolesCore.id("wizard_exorcise_enter");
+    public static final Identifier WIZARD_EXORCISE_LEAVE = NoellesRolesCore.id("wizard_exorcise_leave");
+    public static final Identifier WIZARD_EXORCISE_END = NoellesRolesCore.id("wizard_exorcise_end");
+    public static final Identifier WIZARD_FAKE_DEATH = NoellesRolesCore.id("wizard_fake_death");
+    public static final Identifier WIZARD_REVIVED = NoellesRolesCore.id("wizard_revived");
+    public static final Identifier WIZARD_MOMENT_END = NoellesRolesCore.id("wizard_moment_end");
+
     public static final Identifier ANGEL_SOOTHE_CAST_EVENT = NoellesRolesCore.id("angel_soothe_cast");
     public static final Identifier ANGEL_SOOTHED_EVENT = NoellesRolesCore.id("angel_soothed");
     public static final Identifier ANGEL_GUARD_SELECTED_EVENT = NoellesRolesCore.id("angel_guard_selected");

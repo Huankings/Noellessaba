@@ -71,7 +71,7 @@
 - `src/main/java/org/agmas/noellesroles/pickup/NoellesItemPickupHandlers.java`：Wathe `ItemPickupApi` 的掉落物拾取聚合注册器，只调用各职业/词条自己的拾取 handler。
 - `src/main/java/org/agmas/noellesroles/death/NoellesRolesDeathBootstrap.java`：`AllowPlayerDeath` 保护链和 Wathe `DeathApi` 分阶段击杀流程接入总引导。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMovementBootstrap.java`：体力与移动速度修正总引导。
-- `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodTypeBootstrap.java`：有效心情类型转换聚合入口，当前为空，具体规则按职业/词条拆 handler。
+- `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodTypeBootstrap.java`：有效心情类型转换聚合入口，魔法少女与后续职业规则按职业/词条拆 handler。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesMoodReductionBootstrap.java`：心情扣减规则聚合入口，只调用各职业或词条的 handler。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesRoundEndBootstrap.java`：结算阵营迁移聚合入口，当前为空，具体规则按职业/词条拆 handler。
 - `src/main/java/org/agmas/noellesroles/bootstrap/NoellesRolesEconomyBootstrap.java`：金币 HUD、任务收入、被动收入和经济词条接入。
@@ -268,7 +268,7 @@ Wathe 已经公开了玩家体力和移动速度。NoellesRoles 侧如果要改�
 
 - 玩家当前心情类型读取 `PlayerMoodTypeApi.resolveMoodType(player)`，不要用 `role.getMoodType()` 判断运行时状态，也不要改共享 Role。
 - resolver 在两端执行，只能读取已同步职业、Harpy 词条或 CCA 状态；不得依赖服务端 Map，不得在 resolver 内发任务、写组件、发包或调用会再次解析类型的 `getMood/isLowerThanMid`。FAKE 会归一心情为 1，再转 REAL 从满值开始；现有任务保留。HUD 用 `MoodHudContext.effectiveMoodType()`。
-- 具体心情转换放 `roles/<role>/*MoodTypeHandler` 或 `modifiers/<modifier>/*MoodTypeHandler`，由 `NoellesRolesMoodTypeBootstrap` 聚合。当前空入口不得擅自加入示例善良/内鬼词条。
+- 具体心情转换放 `roles/<role>/*MoodTypeHandler` 或 `modifiers/<modifier>/*MoodTypeHandler`，由 `NoellesRolesMoodTypeBootstrap` 聚合。魔法少女在绝境逢生期间通过同步职业组件改为假心情。
 - 结算栏目迁移放 `roles/<role>/*RoundEndHandler` 或 `modifiers/<modifier>/*RoundEndHandler`，由 `NoellesRolesRoundEndBootstrap` 聚合。`RoundEndFactionApi` 在服务端快照阶段执行，保留真实职业名/颜色/死亡状态，不新增结算渲染 mixin。
 - 迁移同时改变普通阵营 didWin、音效与回放 is_winner；不改变局内职业阵营、杀手功能、商店、分配池或结束条件。CustomVictory/额外赢家优先。词条规则不能要求玩家仍存活，确保死亡成员仍迁移。
 - 新增真实转换状态时检查 Harpy 词条同步、回合清理、死亡时序和时停者快照；如果只读取已有同步词条，无需再建一份玩家 CCA 或静态 UUID 缓存。
@@ -300,16 +300,17 @@ NoellesRoles 里的疯魔相关改动必须按职业拆分，不要把所有规�
 
 ### 特殊时刻与亡命时刻让位
 
-后续新增或修改“特殊时刻 / 最终阶段 / 全场事件”时，只要它包含全场音乐、阶段专属物品、枪械冷却、移动属性、护盾、视野或其它持续强化，就必须评估是否会与亡命徒的亡命时刻同时存在。当前默认优先级是：**亡命时刻最高，影子小丑第四阶段其次，执照恶棍时刻再次**；除非用户明确要求改变，否则新的特殊时刻必须在亡命时刻开始后让位。
+后续新增或修改特殊时刻、最终阶段或全场事件时，只要涉及全场音乐、阶段物品、冷却、移动属性、护盾或其它持续强化，就要检查与亡命时刻和绝境逢生并发的表现。普通时刻的服务端让位顺序为 **亡命时刻 > 影子小丑第四阶段 > 执照恶棍时刻**。新增时刻按既有亡命时刻的服务端规则让位，具体需求可以另行规定。
 
-- 让位不能只在客户端停止音乐。服务端必须同步暂停该时刻新增的物品、冷却、属性和其它实际机制，否则会出现“音乐停了但能力仍生效”的状态分裂。
+- 向亡命时刻进行服务端让位时，负责该玩法的 handler 同步暂停该时刻新增的物品、冷却、属性和其他实际机制。
+- 绝境逢生拥有最高的客户端时刻音乐优先级，各职业的服务端效果继续按自身状态运行。音乐接入、结束和结算淡出见[绝境逢生的音乐协调](#绝境逢生的音乐协调)。
 - 暂停时只撤销“该特殊时刻新增”的部分，不要破坏进入时刻之前已有的职业阶段和基础机制。例如影子小丑为亡命徒让位时，只暂停第四阶段谢幕音乐、第四阶段临时补给和 4 秒左轮，不影响第三阶段誓言、本能、外观和独立胜利规则。
 - 世界状态必须区分“从未进入”“正在生效”“已进入但被更高优先级时刻暂停”。不能把暂停直接写成结束，否则亡命徒死亡后无法恢复原时刻，也可能重复记录进入回放。
 - 暂停后的恢复仍属于同一次特殊时刻，默认不重复记录“进入时刻”回放；只有首次进入记录开始事件，职业真正死亡或时刻真正终止时才记录结束事件。若用户要求不同回放语义，再按需求调整。
 - 亡命时刻开始后应立即执行暂停，不能只依赖下一次普通 tick；存在多名调试亡命徒时，必须等最后一名活跃亡命徒结束后才能恢复低优先级时刻。
 - 当前跨职业协调入口是 `roles/outlaw/OutlawMomentPriorityHandler.java`。新增需要向亡命徒让位的时刻时，在对应职业包内实现自己的 `pause/resume/reconcile`，再由该协调器只负责编排优先级；不要把各职业的具体回收逻辑塞进亡命徒管理器。
 - 特殊时刻临时发放的物品必须带来源专属数据组件标记。暂停或结束时只回收带该标记的副本，并同时检查在线玩家背包和地面掉落实体；不要按物品类型宽泛删除，以免误删商店购买品、前置阶段已有物品或其它职业给予的同类物品。暂停期间玩家重新上线时也要继续执行回收兜底。
-- 客户端全场音乐以同步的服务端世界状态为准。亡命时刻开始时，低优先级音乐应立即停止以避免重叠；普通死亡或时刻自然结束是否淡出按职业需求决定。亡命时刻结束后，由同步状态重新拉起当前最高优先级的合法音乐。
+- 客户端全场音乐以同步的服务端世界状态为准。优先曲目开始时，当前播放的低优先级曲目应立即让位。优先权释放后，由各控制器按同步状态恢复仍符合播放条件的曲目。死亡、自然结束和结算的淡出时机按各时刻规则处理。
 - 特殊时刻如果以“某阵营已经死亡”为触发条件，必须使用 `Role#getFaction()` / `Faction` 的显式阵营语义，不要用 `isInnocent()` 或 `canUseKiller()` 代替阵营。判断“已经死亡”时还要排除 `TimekeeperPlayerComponent#isInTimeRift()` 玩家，因为时间狭缝会让死者临时满足 `GameFunctions.isPlayerAliveAndSurvival(...)`。
 - 特殊时刻的开始、暂停和恢复状态属于局内时间线时，必须进入 `TimekeeperSnapshots`；回溯完成后还要执行一次优先级 `reconcile`，确保组件、临时物品、冷却与客户端音乐和最终历史帧一致。
 - 至少测试以下组合：低优先级时刻先开始后亡命徒复活、亡命徒先存在后低优先级触发条件成立、亡命徒死亡后恢复、暂停期间低优先级职业死亡、多个亡命徒依次死亡、暂停期间掉线重连、时停者回溯到时刻开始前/开始后/暂停期间。
@@ -808,3 +809,21 @@ HUD/UI/准星/本能/心情图标：普通屏幕 HUD 优先走 `HudOverlayApi`�
 - 原尸体显示色采用接受召唤前的真实分配职业色。`MediumBodyColorComponent` 保存机制专属 RGB，组件 id 为 `noellesroles:medium_body_color`，同时登记 CCA 和 fabric.mod.json。Wathe 的验尸快照独立保存死亡时职业。
 - 尸体快照已覆盖完整实体 NBT，所以显示色随实体恢复；`MediumRewind` 最终收束补发组件，包括显式未保存标记的清除状态。人工伪尸体使用原有伪造资料。
 - 修改 Wathe 显示 API 后先构建 Wathe，再替换 Harpy/Noelles 的 libs，构建 Harpy 并传递其 jar，最后构建 Noelles 与相关下游扩展。
+
+
+## 魔法少女、绝境逢生与 Wathe 接口
+
+- `noellesroles:wizard` 使用义警位。魔杖模式保存于物品数据，五项冷却保存于 `WizardPlayerComponent`，`TimekeeperAbility` 的物品冷却清除入口一并重置它们。数值集中在 `WizardConstants`，`WizardMode` 给服务端结算和动态说明提供同一份费用、冷却配置。绝境阶段使用 0 点施法费用，复活保留已有余额。测试余额走 `/noellesroles addmano <玩家> <魔力值数字>`。
+- `WizardInventoryButtons` 经 `NoellesInventoryButtonSupport.registerLimited(...)` 注册到 Wathe 对局背包。客户端按钮和服务端快捷切换都调用 `WizardSpells.canSelectInventoryMode(...)`，仅接受活跃对局里正常存活且未被招募的魔法少女。手持魔杖的创造调试走 `canUse(...)` 和 `canCast(...)`，旁观由这两个入口排除。
+- `WizardDeathHandler` 在确认死亡阶段检查胜负参与资格、显式阵营、时间狭缝和招募关系，排除坠落列车和代理死亡。假死通过 Wathe `DeathContext.requireBody()` 生成真实死亡快照，通过 `retainItemOnDeath(...)` 保留魔杖和已有左轮。`PlayerParticipationApi.canChangeCamera` 锁定旁观镜头，`TargetVisibilityApi` 允许尸体渲染和选中，同时封锁交互和攻击。等待复活时的普通胜负延迟与 `TimekeeperRiftHandler` 协同。
+- `WizardMoment.revive(...)` 负责恢复正常存活状态、移除假死尸体并在复活位置发放 Wathe `CROWBAR`，背包满时走 `offerOrDrop(...)`。成功复活时清空所有魔杖模式的剩余冷却，并与复活阶段统一同步。之后施法按各模式的绝境冷却计时。`WizardMoodTypeHandler` 和 `WizardMovementHandler` 分别接入运行时假心情、移速倍率和体力免消耗。绝境无敌的列车坠落例外在 `WizardDeathHandler` 处理。
+- `TimekeeperSnapshots` 捕获魔法少女的玩家与世界组件，尸体封锁随尸体 NBT 恢复。`WizardMoment` 的回溯监听恢复受保护玩家的运行态，重新绑定尸体镜头并同步特效与音乐。永久发放的复活撬棍随背包或地面掉落快照处理。
+- 魔法攻击用 `GunShotApi.shouldApplyInnocentRevolverPenalty(...)` 复用左轮误伤判定，在确认死亡后结算扣除心情。魔法驱魔通过 `PsychoModeApi.stop(...)` 结束范围内非无辜玩家的疯魔。杰森无恶不在及魔法驱魔通过各自的 `*BlindnessSprintHandler` 接入 `BlindnessSprintApi`，疾跑许可只匹配已同步且仍实际生效的对应失明实例。
+- Wathe 新接口变更后先构建 Wathe 并同步非 sources jar，再构建直接依赖工程。
+
+### 绝境逢生的音乐协调
+
+- `WizardMoment` 在假死等待 2 秒后进入 `MUSIC` 阶段，通过 `WizardWorldComponent` 同步当前世界的播放状态。音乐在 `MUSIC` 和 `REVIVED` 两阶段持续。回溯结束时 `reconcileMusic(...)` 按恢复后的阶段重建播放者集合，客户端以 `hasMusic()` 为统一播放依据。
+- `WizardMusicController` 在 `MASTER` 频道循环播放 `wizard.ogg`。亡命徒、影子小丑第四阶段、执照恶棍、杀手皇后、迈尔斯和杰森的曲目控制器查询 `supersedes(...)`，在绝境播放期间停止或跳过相应时刻曲。Wathe 已登记的疯魔背景音乐通过 `PsychoModeClientApi.registerBackgroundSuppression(...)` 让位。新增全场时刻曲时应检查该入口，同时让各自的服务端玩法状态独立推进。
+- 正常结算时，`WizardResetHandler` 在 `BEFORE_ROUND_END_SNAPSHOT` 先确认仍存活的已复活魔法少女持有播放权，再清理职业运行态。开启的 `roundEndMusic` 临时标记让客户端在 `STOPPING` 保留当前循环，并随 Wathe 的 `MASTER` 渐弱。黑场时由 `WizardMusicController` 停止循环，`ON_FINISH_FINALIZE` 释放播放权。`ON_BEGIN_INITIALIZE` 清理可能残留的标记。该标记属于结算过渡，位于回溯快照范围之外。直接停局走 `BEFORE_GAME_STOP`，清理当前播放状态。
+- 回归时覆盖绝境与亡命时刻或 Wathe 疯魔重叠、真死后其他曲目的恢复、活到结算后的渐弱与黑场停止、手动停局，以及回溯到假死等待前后的音乐和尸镜重建。

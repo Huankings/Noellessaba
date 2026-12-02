@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.death;
 
+import org.agmas.noellesroles.roles.wizard.WizardDeathHandler;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterDeathHandler;
 import dev.doctor4t.wathe.api.event.AllowPlayerDeath;
 import org.agmas.noellesroles.modifiers.dual_personality.DualPersonalityDeathHandler;
@@ -101,6 +103,7 @@ public final class NoellesRolesDeathBootstrap {
          */
         DeathProcessHandler.init();
         TimekeeperDeathHandler.init();
+        WizardDeathHandler.init();
         DualPersonalityDeathHandler.init();
         ControllerDeathHandler.init();
         VoodooDeathHandler.init();

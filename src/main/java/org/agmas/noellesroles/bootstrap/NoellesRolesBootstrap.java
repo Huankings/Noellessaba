@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.wizard.WizardMoment;
+
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.NoellesRolesEntities;
 import org.agmas.noellesroles.NoellesRolesParticles;
@@ -123,6 +125,7 @@ public final class NoellesRolesBootstrap {
         NoellesRolesBlackoutBootstrap.init();
         org.agmas.noellesroles.roles.medium.MediumManager.init();
         TimekeeperCommunicationManager.init();
+        WizardMoment.init();
         SpiritualistManager.init();
         SpiritualistCommunicationManager.init();
         OperatorCommunicationManager.init();

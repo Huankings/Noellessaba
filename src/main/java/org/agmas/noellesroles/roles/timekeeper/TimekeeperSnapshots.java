@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
+
+import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import dev.doctor4t.wathe.api.PlayerLifeStateApi;
 import dev.doctor4t.wathe.cca.GameRoundEndComponent;
@@ -269,7 +273,8 @@ public final class TimekeeperSnapshots {
             ,component("noellesroles:vecna", org.agmas.noellesroles.roles.vecna.VecnaPlayerComponent.KEY),
             /* 平民复活倒计时、亡命时间、护盾和逐级缓慢都必须随时间线回滚。 */
             component("noellesroles:outlaw_player", OutlawPlayerComponent.KEY)
-            ,component("noellesroles:myers", MyersPlayerComponent.KEY)
+            ,component("noellesroles:myers", MyersPlayerComponent.KEY),
+            component("noellesroles:wizard", WizardPlayerComponent.KEY)
     );
 
     private static final List<ComponentEntry> WORLD_COMPONENTS = List.of(
@@ -282,6 +287,7 @@ public final class TimekeeperSnapshots {
             component("noellesroles:avaricious_payout", AvariciousPayoutComponent.KEY),
             component("noellesroles:necromancer", NecromancerWorldComponent.KEY),
             component("noellesroles:killer_queen", KillerQueenWorldComponent.KEY),
+            component("noellesroles:wizard_world", WizardWorldComponent.KEY),
             component("noellesroles:lovers_pairs", LoversPairComponent.KEY),
             component("noellesroles:dual_personality", DualPersonalityComponent.KEY),
             /*

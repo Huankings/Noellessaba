@@ -1,4 +1,9 @@
 {
+  "ambient.wizard": {
+    "sounds": [
+      { "name": "noellesroles:ambient/wizard", "stream": true }
+    ]
+  },
   "ambient.demon_hunter": {"sounds": [{"name": "noellesroles:ambient/demon_hunter", "stream": true}]},
   "ambient.killer_queen": {"sounds": [{"name": "noellesroles:ambient/killer_queen", "stream": true}]},
   "ambient.vecna": {"sounds": [{"name": "noellesroles:ambient/vecna", "stream": true}]},

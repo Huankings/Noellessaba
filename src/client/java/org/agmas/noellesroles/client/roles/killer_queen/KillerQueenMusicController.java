@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.killer_queen;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import dev.doctor4t.wathe.api.psycho.PsychoModeApi;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.MovingSoundInstance;
@@ -22,6 +24,11 @@ public final class KillerQueenMusicController {
     }
 
     public static void tick(MinecraftClient client) {
+        if (WizardMusicController.supersedes(client)) {
+            reset(client);
+            return;
+        }
+
         if (client == null || client.world == null) {
             reset(client);
             return;

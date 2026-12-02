@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.instinct;
 
+import org.agmas.noellesroles.client.instinct.roles.wizard.WizardInstinctHandler;
+
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterInstinctHandler;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
@@ -60,6 +62,7 @@ public final class NoellesInstinctHandlers {
     }
 
     public static void register() {
+        WizardInstinctHandler.register();
         TimekeeperRiftInstinctHandler.register();
         InsaneDamnedKillerInstinctHandler.register();
         SpringTrapInstinctHandler.register();

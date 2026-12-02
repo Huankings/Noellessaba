@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+
+import org.agmas.noellesroles.roles.wizard.WizardMoment;
+
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameTimeComponent;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -71,7 +75,8 @@ public final class TimekeeperRiftHandler {
             return;
         }
 
-        if (GameFunctions.isPlayerAliveAndSurvival(victim) || TimekeeperPlayerComponent.KEY.get(victim).isInTimeRift()) {
+        if (GameFunctions.isPlayerAliveAndSurvival(victim) || TimekeeperPlayerComponent.KEY.get(victim).isInTimeRift()
+                || WizardPlayerComponent.KEY.get(victim).isPreparingRevival()) {
             return;
         }
 
@@ -256,7 +261,8 @@ public final class TimekeeperRiftHandler {
          * 被时间狭缝临时当作“特殊存活旁观”。这时必须把狭缝收束成真死亡，让胜利马上结算。
          */
         List<ServerPlayerEntity> alivePlayers = getAlivePlayersIgnoringRifts(world);
-        return !hasKnownNoellesVictoryBlocker(alivePlayers, gameWorld, vanillaWinStatus);
+        return !WizardMoment.delaysVanillaVictory(world, vanillaWinStatus)
+                && !hasKnownNoellesVictoryBlocker(alivePlayers, gameWorld, vanillaWinStatus);
     }
 
     private static GameFunctions.@NotNull WinStatus calculateVanillaWinStatusIgnoringRifts(

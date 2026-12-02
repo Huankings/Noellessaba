@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.appearance.roles.amnesiac;
 
+import org.agmas.noellesroles.roles.wizard.WizardBodyComponent;
+
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
 import dev.doctor4t.wathe.api.client.gui.PlayerBodyHudApi;
@@ -25,6 +27,10 @@ public final class AmnesiacBodyHudHandler {
                     GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.getWorld());
                     if (!gameWorld.isRole(player, NoellesRoleRegistry.AMNESIAC) || GameFunctions.isPlayerSpectatingOrCreative(player)) {
                         return List.of();
+                    }
+                    if (WizardBodyComponent.isSealed(context.body())) {
+                        return List.of(Text.translatable("hud.noellesroles.wizard.body.amnesiac")
+                                .withColor(NoellesRoleRegistry.AMNESIAC.color()));
                     }
                     return List.of(Text.translatable("hud.noellesroles.amnesiac.select_body")
                             .withColor(NoellesRoleRegistry.AMNESIAC.color()));

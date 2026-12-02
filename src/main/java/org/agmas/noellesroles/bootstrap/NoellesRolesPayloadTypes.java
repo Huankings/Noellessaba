@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.packet.role.wizard.WizardModePayload;
+
+import org.agmas.noellesroles.packet.role.wizard.WizardEffectPayload;
+
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import org.agmas.noellesroles.packet.host.AbilityC2SPacket;
 import org.agmas.noellesroles.packet.item.BayonetKnockbackC2SPacket;
@@ -49,6 +53,8 @@ public final class NoellesRolesPayloadTypes {
     }
 
     public static void register() {
+        PayloadTypeRegistry.playC2S().register(WizardModePayload.ID, WizardModePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(WizardEffectPayload.ID, WizardEffectPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(DemonHunterShotC2S.ID, DemonHunterShotC2S.CODEC);
         PayloadTypeRegistry.playS2C().register(DemonHunterMuzzleS2C.ID, DemonHunterMuzzleS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID, org.agmas.noellesroles.packet.role.medium.MediumActionC2S.CODEC);

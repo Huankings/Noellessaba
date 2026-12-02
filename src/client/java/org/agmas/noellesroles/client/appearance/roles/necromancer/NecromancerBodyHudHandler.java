@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.appearance.roles.necromancer;
 
+import org.agmas.noellesroles.roles.wizard.WizardBodyComponent;
+
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
 import dev.doctor4t.wathe.api.client.gui.PlayerBodyHudApi;
@@ -32,6 +34,10 @@ public final class NecromancerBodyHudHandler {
                         return List.of();
                     }
 
+                    if (WizardBodyComponent.isSealed(context.body())) {
+                        return List.of(Text.translatable("hud.noellesroles.wizard.body.necromancer")
+                                .withColor(NoellesRoleRegistry.NECROMANCER.color()));
+                    }
                     Text status = Text.translatable("hud.noellesroles.necromancer.possible_revive");
                     NecromancerWorldComponent necromancerWorld = NecromancerWorldComponent.KEY.get(player.getWorld());
                     if (necromancerWorld.getAvailableRevives() < 1) {

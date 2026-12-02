@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.jason;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.client.sound.MovingSoundInstance;
@@ -27,6 +29,10 @@ public final class JasonAbilityClientSoundController {
             return;
         }
 
+        if (WizardMusicController.supersedes(client)
+                && action != org.agmas.noellesroles.packet.role.jason.JasonAbilitySoundS2CPacket.Action.PLAY_JUMP_SCARE
+                && action != org.agmas.noellesroles.packet.role.jason.JasonAbilitySoundS2CPacket.Action.STOP_LOOP) return;
+
         switch (action) {
             case PLAY_START -> playOneShot(client, NoellesRolesSounds.AMBIENT_JASON_ABILITY);
             case START_LOOP -> startLoop(client);
@@ -45,6 +51,11 @@ public final class JasonAbilityClientSoundController {
     }
 
     public static void tick(MinecraftClient client) {
+        if (WizardMusicController.supersedes(client)) {
+            stopLoopImmediately();
+            return;
+        }
+
         if (client == null || client.world == null || client.player == null) {
             stopLoopImmediately();
             loopSuppressedByServerStop = false;

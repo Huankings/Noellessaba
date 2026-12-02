@@ -1,5 +1,11 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+
+import org.agmas.noellesroles.roles.wizard.WizardSpells;
+
+import org.agmas.noellesroles.packet.role.wizard.WizardModePayload;
+
 import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterShotC2S;
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterGunHandler;
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
@@ -99,6 +105,8 @@ public final class NoellesRolesPacketReceivers {
     }
 
     public static void register() {
+        ServerPlayNetworking.registerGlobalReceiver(WizardModePayload.ID,
+                guardItemAction((payload, context) -> WizardSpells.switchMode(context.player(), payload)));
         ServerPlayNetworking.registerGlobalReceiver(DemonHunterShotC2S.ID,
                 guardItemAction((payload, context) -> DemonHunterGunHandler.fire(context.player(), payload)));
         ServerPlayNetworking.registerGlobalReceiver(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID,
@@ -343,7 +351,8 @@ public final class NoellesRolesPacketReceivers {
     private static <T extends CustomPayload> ServerPlayNetworking.PlayPayloadHandler<T> guardItemAction(
             ServerPlayNetworking.PlayPayloadHandler<T> handler) {
         return (payload, context) -> context.server().execute(() -> {
-            if (!DemonHunterPlayerComponent.isRooted(context.player())) handler.receive(payload, context);
+            if (!WizardPlayerComponent.KEY.get(context.player()).isWaiting()
+                    && !DemonHunterPlayerComponent.isRooted(context.player())) handler.receive(payload, context);
         });
     }
 
@@ -359,6 +368,7 @@ public final class NoellesRolesPacketReceivers {
          */
         return TimekeeperPlayerComponent.KEY.get(player).isInTimeRift()
                 || JasonWoundManager.isWoundedActionLocked(player)
+                || WizardPlayerComponent.KEY.get(player).isWaiting()
                 || DemonHunterPlayerComponent.isRooted(player);
     }
 }

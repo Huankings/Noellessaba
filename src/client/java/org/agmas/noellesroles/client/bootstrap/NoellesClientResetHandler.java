@@ -1,5 +1,11 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.wizard.WizardInputRules;
+
+import org.agmas.noellesroles.client.roles.wizard.WizardVisuals;
+
+import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
+
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMuzzleEffects;
 import net.minecraft.client.MinecraftClient;
 import org.agmas.noellesroles.client.appearance.NoellesAppearanceClientState;
@@ -37,6 +43,9 @@ public final class NoellesClientResetHandler {
     }
 
     public static void reset() {
+        WizardMusicController.reset(MinecraftClient.getInstance());
+        WizardVisuals.reset();
+        WizardInputRules.reset();
         DemonHunterMuzzleEffects.reset();
         org.agmas.noellesroles.client.roles.medium.MediumClient.reset();
         NoellesAppearanceClientState.reset();

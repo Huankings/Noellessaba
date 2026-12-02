@@ -1,5 +1,9 @@
 package org.agmas.noellesroles;
 
+import org.agmas.noellesroles.roles.wizard.WizardMode;
+
+import org.agmas.noellesroles.item.WizardWandItem;
+
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterGunItem;
 import org.agmas.noellesroles.roles.demon_hunter.DemonHuntingMarkItem;
@@ -209,6 +213,7 @@ public class ModItems {
             entries.add(SLEEPING_BAG);
             entries.add(BOOK);
             entries.add(DYING_WATCH);
+            entries.add(WAND);
 
 
         });
@@ -303,6 +308,18 @@ public class ModItems {
                     .build()
     );
     ///添加noellesroles的物品
+    /** 魔杖当前模式及本次缴械掉落的实例标记，分别保存于实际堆栈。 */
+    public static final ComponentType<Integer> WAND_MODE = Registry.register(
+            Registries.DATA_COMPONENT_TYPE, NoellesRolesCore.id("wand_mode"),
+            ComponentType.<Integer>builder().codec(Codec.INT).packetCodec(PacketCodecs.VAR_INT).build());
+    public static final ComponentType<String> WAND_DISARM_LOCK = Registry.register(
+            Registries.DATA_COMPONENT_TYPE, NoellesRolesCore.id("wand_disarm_lock"),
+            ComponentType.<String>builder().codec(Codec.STRING).packetCodec(PacketCodecs.STRING).build());
+
+    // 魔法少女开局持有的魔杖
+    public static final Item WAND = register(new WizardWandItem(new Item.Settings().maxCount(1)
+            .component(WAND_MODE, WizardMode.ATTACK.ordinal())), "wand");
+
     //假刀
     public static final Item FAKE_KNIFE = register(
             new FakeKnifeItem(new Item.Settings().maxCount(1)),
