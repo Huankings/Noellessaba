@@ -50,7 +50,7 @@
     "roles.jason.JasonAbilityDamageMixin",
     "roles.jason.JasonAbilityLivingEntitySoundMixin",
     "roles.jason.JasonAbilityFireMixin",
-    "roles.jason.JasonAbilityDoorCollisionMixin",
+    "roles.professor.ProfessorInvisibilityMixin",
     "roles.jason.JasonAbilityMovementParticleMixin",
     "roles.jason.JasonAbilityEntitySoundMixin",
     "roles.myers.MyersButcherUsePoseMixin"

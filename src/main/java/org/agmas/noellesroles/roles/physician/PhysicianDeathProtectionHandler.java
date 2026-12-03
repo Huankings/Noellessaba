@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.physician;
 
+import dev.doctor4t.wathe.api.death.DeathApi;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -38,6 +39,7 @@ public final class PhysicianDeathProtectionHandler {
 
         physician.playArmorSound();
         physician.consumePillArmor();
+        DeathApi.markShieldAbsorbed(player);
         return false;
     }
 }

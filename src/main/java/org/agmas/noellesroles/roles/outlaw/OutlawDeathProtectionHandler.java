@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.outlaw;
 
+import dev.doctor4t.wathe.api.death.DeathApi;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.record.GameRecordManager;
@@ -40,6 +41,7 @@ public final class OutlawDeathProtectionHandler {
                     replayData
             );
         }
+        DeathApi.markShieldAbsorbed(victim);
         return false;
     }
 }

@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.packet.role.professor.ProfessorRemoteFeedC2S;
 import org.agmas.noellesroles.packet.role.wizard.WizardModePayload;
 
 import org.agmas.noellesroles.packet.role.wizard.WizardEffectPayload;
@@ -77,6 +78,7 @@ public final class NoellesRolesPayloadTypes {
         PayloadTypeRegistry.playC2S().register(PerceiverSelectC2SPacket.ID, PerceiverSelectC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(PerceiverAwarenessC2SPacket.ID, PerceiverAwarenessC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(NoisemakerGlowC2SPacket.ID, NoisemakerGlowC2SPacket.CODEC);
+        PayloadTypeRegistry.playC2S().register(ProfessorRemoteFeedC2S.ID, ProfessorRemoteFeedC2S.CODEC);
         PayloadTypeRegistry.playC2S().register(ControllerPossessC2SPacket.ID, ControllerPossessC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(ControllerReleaseC2SPacket.ID, ControllerReleaseC2SPacket.CODEC);
         PayloadTypeRegistry.playC2S().register(CorpsemakerC2SPacket.ID, CorpsemakerC2SPacket.CODEC);

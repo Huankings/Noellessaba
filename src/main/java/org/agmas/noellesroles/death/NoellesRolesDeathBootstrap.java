@@ -1,5 +1,8 @@
 package org.agmas.noellesroles.death;
 
+import org.agmas.noellesroles.roles.bartender.BartenderPlayerComponent;
+import dev.doctor4t.wathe.api.death.DeathApi;
+import org.agmas.noellesroles.roles.professor.ProfessorPowerHandler;
 import org.agmas.noellesroles.roles.wizard.WizardDeathHandler;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterDeathHandler;
@@ -102,6 +105,7 @@ public final class NoellesRolesDeathBootstrap {
          * 这里不写业务逻辑，只维护启动顺序，避免以后又把 killPlayer 的局部变量注入点当成 API。
          */
         DeathProcessHandler.init();
+        ProfessorPowerHandler.registerDeath();
         TimekeeperDeathHandler.init();
         WizardDeathHandler.init();
         DualPersonalityDeathHandler.init();
@@ -193,6 +197,9 @@ public final class NoellesRolesDeathBootstrap {
                 return false;
             }
             if (!BartenderDeathProtectionHandler.allowDeath(playerEntity, killer, deathReason)) {
+                // 防御试剂消耗同一个托盘护盾，两种职业的透视都要在挡伤后立即清除。
+                DeathApi.markShieldAbsorbed(playerEntity);
+                BartenderPlayerComponent.KEY.get(playerEntity).sync();
                 return false;
             }
             if (!ProphetDeathProtectionHandler.allowDeath(playerEntity, killer, deathReason)) {

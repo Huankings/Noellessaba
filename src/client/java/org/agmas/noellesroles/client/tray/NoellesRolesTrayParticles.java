@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.tray;
 
+import org.agmas.noellesroles.client.roles.professor.ProfessorTrayParticleHandler;
 import org.agmas.noellesroles.client.roles.bartender.BartenderTrayParticleHandler;
 import org.agmas.noellesroles.client.roles.bomber.BomberTrayParticleHandler;
 import org.agmas.noellesroles.client.roles.coward.CowardTrayParticleHandler;
@@ -14,6 +15,7 @@ public final class NoellesRolesTrayParticles {
         if (initialized) return;
         initialized = true;
         BartenderTrayParticleHandler.init();
+        ProfessorTrayParticleHandler.init();
         CowardTrayParticleHandler.init();
         BomberTrayParticleHandler.init();
         KillerQueenTrayParticleHandler.init();

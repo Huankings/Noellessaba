@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.modifiers.allergic;
 
+import dev.doctor4t.wathe.api.death.DeathApi;
 import dev.doctor4t.wathe.api.event.AllowPlayerDeath;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -75,6 +76,7 @@ public final class AllergicModifierHandler {
         }
 
         allergic.consumeShield();
+        DeathApi.markShieldAbsorbed(victim);
         poison.reset();
         victim.playSoundToPlayer(WatheSounds.ITEM_PSYCHO_ARMOUR, SoundCategory.MASTER, 5.0F, 1.0F);
         return false;

@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.cook;
 
+import dev.doctor4t.wathe.api.death.DeathApi;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 
 import dev.doctor4t.wathe.game.GameConstants;
@@ -44,6 +45,7 @@ public final class CookDeathProtectionHandler {
         }
 
         consumePan(player);
+        DeathApi.markShieldAbsorbed(player);
         player.getWorld().playSound(null, player.getBlockPos(), SoundEvents.ENTITY_ITEM_BREAK, SoundCategory.PLAYERS, 1.0F, 1.0F);
         return false;
     }

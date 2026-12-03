@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.professor.ProfessorResetHandler;
+import org.agmas.noellesroles.roles.professor.ProfessorInvisibility;
+import org.agmas.noellesroles.roles.professor.ProfessorFeeding;
+import org.agmas.noellesroles.roles.professor.ProfessorDoorHandler;
 import org.agmas.noellesroles.roles.wizard.WizardMoment;
 
 import org.agmas.noellesroles.ModItems;
@@ -115,6 +119,10 @@ public final class NoellesRolesBootstrap {
         NoellesPoisonSyncHandler.init();
         NoellesPlayerCollisionHandlers.init();
         NoellesRolesMovementBootstrap.init();
+        ProfessorInvisibility.init();
+        ProfessorDoorHandler.init();
+        org.agmas.noellesroles.roles.jason.JasonAbilityDoorHandler.init();
+        ProfessorResetHandler.init();
         NoellesRolesReplayBootstrap.register();
         NoellesRolesPsychoBootstrap.init();
         // 自然掉心情由两端共用规则，因此在通用入口注册。
@@ -141,6 +149,7 @@ public final class NoellesRolesBootstrap {
         BartenderFeedingHandler.init();
         StarstruckAbility.registerTaskCompletionApi();
         PerceiverTaskCompletionHandler.init();
+        ProfessorFeeding.init();
         MuzzlerInteractionHandler.init();
         NecromancerRevivalHandler.init();
         NecromancerRoleLimitHandler.init();

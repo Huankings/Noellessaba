@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.professor.ProfessorPowerHandler;
 import org.agmas.noellesroles.roles.wizard.WizardMovementHandler;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterMovementHandler;
@@ -31,6 +32,7 @@ public final class NoellesRolesMovementBootstrap {
         DemonHunterMovementHandler.init();
         DemonHunterStaminaHandler.init();
         CookStaminaHandler.init();
+        ProfessorPowerHandler.registerStamina();
         HunterMovementHandler.init();
         ConvenerMovementHandler.init();
         StarstruckMovementHandler.init();

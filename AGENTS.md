@@ -200,7 +200,7 @@ NoellesRoles 的职业 / 词条运行时资源在源码中按所有者拆分，�
 - 准心名字 / 实体名牌 / 准心额外 HUD：`RoleNameHudApi`
 - 尸体死因/身份/阵营/凶手快照与动态附加行：`PlayerBodyInfoApi`、`PlayerBodyHudApi`
 - 玩家 / 尸体隐藏、不可选中、不可交互和不可攻击：`TargetVisibilityApi`
-- 手持物品隐藏：`HeldItemInvisibilityApi`
+- 手持物品隐藏：`HeldItemInvisibilityApi`。像教授试剂这样不绑职业且要使用 Wathe 手持提示的物品，用 `registerHiddenItem(item)`。
 - 低心情幻觉手持物：`PsychosisItemApi`；当前由 `client/mood/NoellesPsychosisHandlers` 预留空注册入口，后续职业/词条按 provider 与 priority 接入。
 - 疯魔模式：`PsychoModeApi`、`PsychoModeProfile`、`PsychoShieldContext`、`PsychoShieldResult`，客户端皮肤/音乐用 `PsychoModeClientApi`
 - 疯魔加时、增加护盾、最低冷却与临时暂停：使用 Wathe `PsychoModeApi.addRemainingTicks`、`addArmourLayers`、`ensureMinimumCooldown`、`pause/resume` 和 `PsychoModeState`；有独立购买图标的 profile 必须登记 `cooldownItem`。完整说明见 Wathe `README_PSYCHO_MODE_API.md`。
@@ -832,3 +832,10 @@ HUD/UI/准星/本能/心情图标：普通屏幕 HUD 优先走 `HudOverlayApi`�
 - `WizardMusicController` 在 `MASTER` 频道循环播放 `wizard.ogg`。亡命徒、影子小丑第四阶段、执照恶棍、杀手皇后、迈尔斯和杰森的曲目控制器查询 `supersedes(...)`，在绝境播放期间停止或跳过相应时刻曲。Wathe 已登记的疯魔背景音乐通过 `PsychoModeClientApi.registerBackgroundSuppression(...)` 让位。新增全场时刻曲时应检查该入口，同时让各自的服务端玩法状态独立推进。
 - 正常结算时，`WizardResetHandler` 在 `BEFORE_ROUND_END_SNAPSHOT` 先确认仍存活的已复活魔法少女持有播放权，再清理职业运行态。开启的 `roundEndMusic` 临时标记让客户端在 `STOPPING` 保留当前循环，并随 Wathe 的 `MASTER` 渐弱。黑场时由 `WizardMusicController` 停止循环，`ON_FINISH_FINALIZE` 释放播放权。`ON_BEGIN_INITIALIZE` 清理可能残留的标记。该标记属于结算过渡，位于回溯快照范围之外。直接停局走 `BEFORE_GAME_STOP`，清理当前播放状态。
 - 回归时覆盖绝境与亡命时刻或 Wathe 疯魔重叠、真死后其他曲目的恢复、活到结算后的渐弱与黑场停止、手动停局，以及回溯到假死等待前后的音乐和尸镜重建。
+
+## Wathe 门碰撞与体力倍率接入
+
+- Wathe 门、原版类型门、活板门和栅栏门的按玩家放行统一接 `DoorCollisionApi.registerRule(...)`，使用 `Context.type()` 控制门类型。教授只允许 `WATHE`（含金属薄板门、驾驶舱门），杰森允许所有门类。规则须在两端注册并读取已同步的玩家状态，门组状态和锁定仍走 `DoorApi`。
+- 修改正常体力消耗量走 `PlayerStaminaApi.registerConsumptionMultiplier(...)`，优先读 `StaminaConsumptionCause` 过滤疾跑、低心情行走或其他能力成本。旧免耗规则先执行，倍率之间累乘，强制扣值保留原值。教授强化的倍率和持续时间都放在 `ProfessorConstants`。
+- 在 `AllowPlayerDeath` 中消耗护盾并实际挡下一次伤害后，应使用 Wathe `DeathApi.markShieldAbsorbed(victim)`。免疫、替死与其他死亡转化不标记。教授强化通过 `DeathContext.blockedByShield()` 识别一段被挡伤害，并在现有死亡清理后追加一次相同死因的伤害。
+- 更新接口后先构建 Wathe，将新非 sources jar 替换 NoellesRoles `libs` 的同版本依赖，再编译 NoellesRoles；下游 StarryExpress 使用相同的 Wathe 和 NoellesRoles jar。

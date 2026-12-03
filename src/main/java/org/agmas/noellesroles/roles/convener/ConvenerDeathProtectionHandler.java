@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.convener;
 
+import dev.doctor4t.wathe.api.death.DeathApi;
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
@@ -88,6 +89,7 @@ public final class ConvenerDeathProtectionHandler {
             if (killer != null && killer != victim && GameFunctions.isPlayerAliveAndSurvival(killer)) {
                 tryCounterKill(victim, killer);
             }
+            DeathApi.markShieldAbsorbed(victim);
             return false;
         } finally {
             SHIELD_PROCESSING.remove(victim.getUuid());

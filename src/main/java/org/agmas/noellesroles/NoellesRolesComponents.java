@@ -1,5 +1,7 @@
 package org.agmas.noellesroles;
 
+import org.agmas.noellesroles.roles.professor.ProfessorCooldownComponent;
+import org.agmas.noellesroles.roles.professor.ProfessorEffectComponent;
 import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
@@ -105,6 +107,8 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerEntity.class, MorphlingPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(MorphlingPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, MorphMarkPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(MorphMarkPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, BartenderPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(BartenderPlayerComponent::new);
+        registry.beginRegistration(PlayerEntity.class, ProfessorEffectComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ProfessorEffectComponent::new);
+        registry.beginRegistration(PlayerEntity.class, ProfessorCooldownComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ProfessorCooldownComponent::new);
         registry.beginRegistration(PlayerEntity.class, DelusionPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(DelusionPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, VoodooPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(VoodooPlayerComponent::new);
         registry.beginRegistration(PlayerBodyEntity.class, BodyConsumedComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(BodyConsumedComponent::new);

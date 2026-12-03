@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.shop;
 
+import org.agmas.noellesroles.roles.professor.ProfessorShopHandler;
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterShopHandler;
 import org.agmas.noellesroles.registry.NoellesFramingShopEntries;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
@@ -64,6 +65,8 @@ public final class NoellesRolesShopBootstrap {
     public static void init() {
         // 好人阵营静态商店。
         registerStatic(NoellesRoleRegistry.BARTENDER, BartenderShopHandler::getShopEntries);
+        // 教授刷新条目自带 ACTION 回调，交由 Wathe 标准 provider 执行，不能走旧版按物品交付的包装。
+        ShopApi.registerRoleShop(NoellesRoleRegistry.PROFESSOR, player -> ProfessorShopHandler.getShopEntries());
         registerStatic(NoellesRoleRegistry.ENGINEER, EngineerShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.RECALLER, RecallerShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.PROPHET, ProphetShopHandler::getShopEntries);

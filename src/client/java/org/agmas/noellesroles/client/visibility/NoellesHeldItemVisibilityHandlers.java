@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.visibility;
 
+import org.agmas.noellesroles.client.roles.professor.ProfessorItemDisplays;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
@@ -29,6 +30,7 @@ public final class NoellesHeldItemVisibilityHandlers {
          * Wathe 会自动处理主手/副手、手臂姿势、本地 F5 自视角，以及低心情幻觉覆盖。
          */
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.BARTENDER, ModItems.DEFENSE_VIAL);
+        ProfessorItemDisplays.registerHeldVisibility();
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.ENGINEER, ModItems.CAPTURE_DEVICE);
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.PHYSICIAN, ModItems.PILL);
         HeldItemInvisibilityApi.registerHiddenItem(NoellesRoleRegistry.MUZZLER, ModItems.TAPE);

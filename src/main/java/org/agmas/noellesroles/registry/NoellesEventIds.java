@@ -9,6 +9,14 @@ import net.minecraft.util.Identifier;
  * 拆出来后，记录事件的业务代码和注册 formatter 的代码可以共享同一份定义。</p>
  */
 public final class NoellesEventIds {
+    public static final Identifier PROFESSOR_FEED = NoellesRolesCore.id("professor_feed");
+    public static final Identifier PROFESSOR_EXPIRED = NoellesRolesCore.id("professor_expired");
+    public static final Identifier PROFESSOR_TRUTH = NoellesRolesCore.id("professor_truth");
+    public static final Identifier PROFESSOR_REMOTE = NoellesRolesCore.id("professor_remote");
+    public static final Identifier PROFESSOR_REMOTE_MISSING = NoellesRolesCore.id("professor_remote_missing");
+    public static final Identifier PROFESSOR_REMOTE_DEAD = NoellesRolesCore.id("professor_remote_dead");
+    public static final Identifier PROFESSOR_REMOTE_SILENCED = NoellesRolesCore.id("professor_remote_silenced");
+    public static final Identifier PROFESSOR_REMOTE_UNAVAILABLE = NoellesRolesCore.id("professor_remote_unavailable");
     public static final Identifier MUZZLER_MARKED = NoellesRolesCore.id("muzzler_marked");
     public static final Identifier MUZZLER_MARK_EXPIRED = NoellesRolesCore.id("muzzler_mark_expired");
     public static final Identifier MUZZLER_RELEASED = NoellesRolesCore.id("muzzler_released");

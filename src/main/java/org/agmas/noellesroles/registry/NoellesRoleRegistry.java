@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.registry;
 
+import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.wizard.WizardConstants;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
@@ -94,6 +95,8 @@ public final class NoellesRoleRegistry {
     public static final Role PERCEIVER = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.PERCEIVER_ID, PerceiverConstants.ROLE_COLOR, true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //医师(好人)：可以看到谁中毒并且用医疗箱救治，救治后获得金币奖励，可购买药丸饮用来获得护盾抵挡伤害
     public static final Role PHYSICIAN = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.PHYSICIAN_ID, PhysicianConstants.ROLE_COLOR, true, false, Role.MoodType.REAL, PhysicianConstants.getMaxSprintTimeTicks(), false));
+    //教授(好人)：可以投喂试剂，也可以从背包远程给存活玩家投喂
+    public static final Role PROFESSOR = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.PROFESSOR_ID, ProfessorConstants.ROLE_COLOR, true, false, WatheRoles.CIVILIAN.getMoodType(), WatheRoles.CIVILIAN.getMaxSprintTime(), WatheRoles.CIVILIAN.canSeeTime()));
     //先知(好人)：可以花钱揭露身份，用水晶球对准玩家使用可以指定揭露该玩家的身份
     public static final Role PROPHET = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.PROPHET_ID, new Color(207, 42, 177).getRGB(), true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //回溯者(好人)：可以保持自己的回溯点，花钱传送回去；同时可以购买末影珍珠和紫颂果

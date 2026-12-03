@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.inventory;
 
+import org.agmas.noellesroles.client.ui.roles.professor.ProfessorInventoryButtons;
 import org.agmas.noellesroles.client.ui.roles.wizard.WizardInventoryButtons;
 
 import org.agmas.noellesroles.client.ui.modifiers.guesser.GuesserInventoryButtons;
@@ -48,6 +49,7 @@ public final class NoellesInventoryButtons {
         ControllerInventoryButtons.register();
         GuesserInventoryButtons.register();
         CorpsemakerInventoryButtons.register();
+        ProfessorInventoryButtons.register();
         ConvenerInventoryButtons.register();
         PartyAnimalInventoryButtons.register();
     }

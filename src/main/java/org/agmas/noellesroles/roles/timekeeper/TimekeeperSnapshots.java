@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.professor.ProfessorCooldownComponent;
+import org.agmas.noellesroles.roles.professor.ProfessorEffectComponent;
 import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
@@ -199,6 +201,9 @@ public final class TimekeeperSnapshots {
             component("noellesroles:delusion", DelusionPlayerComponent.KEY),
             component("noellesroles:doused", DousedPlayerComponent.KEY),
             component("noellesroles:bartender", BartenderPlayerComponent.KEY),
+            // 隐身实体表现也随帧回溯，教授透视颜色在历史播放中同步更新。
+            new ComponentEntry("noellesroles:professor_effects", ProfessorEffectComponent.KEY, true),
+            component("noellesroles:professor_cooldown", ProfessorCooldownComponent.KEY),
             component("noellesroles:morphling", MorphlingPlayerComponent.KEY),
             component("noellesroles:morph_mark_player", MorphMarkPlayerComponent.KEY),
             component("noellesroles:voodoo", VoodooPlayerComponent.KEY),

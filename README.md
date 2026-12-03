@@ -1149,3 +1149,11 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 魔法少女真正死亡或离开时刻后，绝境曲停止，仍符合条件的其他曲目可恢复。已复活的魔法少女如果活到正常结算，当前绝境曲随 Wathe 的主音量一起淡出，黑场时停止。淡出期间维持音乐优先权，结算收尾时释放，避免其他时刻曲在转场中插播。
 
 维护时可参照 [AGENTS.md 的魔法少女接入说明](AGENTS.md#魔法少女绝境逢生与-wathe-接口)。
+
+## 教授与 Wathe 门碰撞、体力接口
+
+教授在平民位使用试剂帮助玩家。五种手持试剂可对准附近玩家投喂，也可自饮。教授可在背包远程投喂六种试剂。防御试剂手持继续走托盘和饮食，远程则立即获得一层护盾。强化持续期间，移动体力消耗减半，含毒发和定时爆炸在内的致死伤害会在首段被消耗型护盾挡下时追加一次。
+
+- `ProfessorDoorHandler` 使用 Wathe `DoorCollisionApi` 放行 `WATHE` 门。`JasonAbilityDoorHandler` 在无恶不在期间也放行原版类型门、活板门和栅栏门。门组事务继续使用 `DoorApi`。
+- `ProfessorPowerHandler` 使用 `PlayerStaminaApi.registerConsumptionMultiplier(...)` 修正 `SPRINT` 与 `WALK`。其他扩展可独立注册倍率，Wathe 保留免耗顺序和移动 tick 的低频体力同步。
+- 可消耗护盾用 `DeathApi.markShieldAbsorbed(victim)` 上报已挡伤，供强化在同一次伤害上追加一段。判定点在伤害触发时，投掷或下毒的时间不会提前锁定强化状态。

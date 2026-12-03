@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.professor.ProfessorItemDisplays;
 import org.agmas.noellesroles.client.roles.wizard.WizardWandTooltip;
 
 import dev.doctor4t.wathe.api.client.tooltip.ItemTooltipApi;
@@ -84,6 +85,7 @@ public final class NoellesClientItemBootstrap {
         );
         registerTimekeeperWatchTooltip();
         WizardWandTooltip.register();
+        ProfessorItemDisplays.registerTooltips();
     }
 
     private static void registerTimekeeperWatchTooltip() {

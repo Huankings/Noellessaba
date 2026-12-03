@@ -1,5 +1,8 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.professor.ProfessorFeeding;
+import org.agmas.noellesroles.roles.professor.ProfessorReagent;
+import org.agmas.noellesroles.packet.role.professor.ProfessorRemoteFeedC2S;
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardSpells;
@@ -139,6 +142,12 @@ public final class NoellesRolesPacketReceivers {
             }
             StalkerAbility.handleDash(payload, context.player());
         }));
+        ServerPlayNetworking.registerGlobalReceiver(ProfessorRemoteFeedC2S.ID, (payload, context) ->
+                context.server().execute(() -> {
+                    if (shouldBlockTimeRiftAction(context.player())) return;
+                    ProfessorReagent reagent = ProfessorReagent.byId(payload.reagent());
+                    if (reagent != null) ProfessorFeeding.remote(context.player(), payload.target(), reagent);
+                }));
         ServerPlayNetworking.registerGlobalReceiver(NoisemakerGlowC2SPacket.ID,
                 (packet, context) -> context.server().execute(() -> {
                     if (shouldBlockTimeRiftAction(context.player())) {

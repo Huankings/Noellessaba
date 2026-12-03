@@ -205,6 +205,11 @@ public class ModItems {
             entries.add(MAGIC_BARRIER);
             entries.add(PHONE);
             entries.add(DEFENSE_VIAL);
+            entries.add(DOORPASSING_POTION);
+            entries.add(POWER_POTION);
+            entries.add(INVISIBILITY_POTION);
+            entries.add(INSTINCT_POTION);
+            entries.add(TRUTH_POTION);
             entries.add(SEDATIVE);
             entries.add(ROLE_MINE);
             entries.add(TOOLBOX);
@@ -544,6 +549,13 @@ public class ModItems {
             "phone"
     );
     //防御试剂
+    public static final Item DOORPASSING_POTION = register(new Item(new Item.Settings()), "doorpassing_potion");
+    public static final Item POWER_POTION = register(new Item(new Item.Settings()), "power_potion");
+    public static final Item INVISIBILITY_POTION = register(new Item(new Item.Settings()), "invisibility_potion");
+    public static final Item INSTINCT_POTION = register(new Item(new Item.Settings()), "instinct_potion");
+    public static final Item TRUTH_POTION = register(new Item(new Item.Settings()), "truth_potion");
+    public static final Item PROFESSOR_REMOTE_FEEDING_REFRESH = register(new Item(new Item.Settings()), "professor_remote_feeding_refresh");
+
     public static final Item DEFENSE_VIAL = register(
             new Item(new Item.Settings().maxCount(1)),
             "defense_vial"

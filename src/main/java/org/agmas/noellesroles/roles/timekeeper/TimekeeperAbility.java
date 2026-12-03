@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.professor.ProfessorCooldownComponent;
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
 
 import dev.doctor4t.wathe.api.Faction;
@@ -210,6 +211,7 @@ public final class TimekeeperAbility {
             if (GameWorldComponent.KEY.get(target.getWorld()).isRole(target, NoellesRoleRegistry.NOISEMAKER)) {
                 NoisemakerPlayerComponent.KEY.get(target).clearCooldown();
             }
+            ProfessorCooldownComponent.KEY.get(target).clear();
             sendActionbar(target, Text.translatable("message.noellesroles.timekeeper.ability_cooldown_refreshed"));
         }
         return true;

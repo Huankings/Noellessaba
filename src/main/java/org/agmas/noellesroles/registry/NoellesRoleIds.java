@@ -26,6 +26,7 @@ public final class NoellesRoleIds {
     public static final Identifier TRAPPER_ID = NoellesRolesCore.id("trapper");
     public static final Identifier CORONER_ID = NoellesRolesCore.id("coroner");
     public static final Identifier RECALLER_ID = NoellesRolesCore.id("recaller");
+    public static final Identifier PROFESSOR_ID = NoellesRolesCore.id("professor");
     public static final Identifier PROPHET_ID = NoellesRolesCore.id("prophet");
     public static final Identifier MIMIC_ID = NoellesRolesCore.id("mimic");
     public static final Identifier EXECUTIONER_ID = NoellesRolesCore.id("executioner");

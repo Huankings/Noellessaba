@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.spiritualist;
 
+import dev.doctor4t.wathe.api.death.DeathApi;
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 
@@ -97,6 +98,7 @@ public final class SpiritualistDeathProtectionHandler {
                     SpiritualistManager.returnHostToSanctuary(victim);
                     hostComponent.consumeLingeringProtection();
                     ownerComponent.consumeLingeringProtection();
+                    DeathApi.markShieldAbsorbed(victim);
                     return false;
                 }
             }

@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.crosshair;
 
+import org.agmas.noellesroles.client.roles.professor.ProfessorCrosshair;
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterCrosshair;
 import org.agmas.noellesroles.client.roles.assassin.AssassinBayonetCrosshair;
 import org.agmas.noellesroles.client.roles.bounty_hunter.BountyHunterGunCrosshair;
@@ -37,6 +38,7 @@ public final class NoellesCrosshairHandlers {
         RemembererRecallCrosshair.register();
         RemembererSniperCrosshair.register();
         MorphlingReagentCrosshair.register();
+        ProfessorCrosshair.register();
         WaiterCrosshair.register();
         CookPanCrosshair.register();
         HunterKnifeCrosshair.register();

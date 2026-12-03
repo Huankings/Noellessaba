@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.roles.medium;
 
+import org.agmas.noellesroles.roles.professor.ProfessorEffectComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.cca.PlayerStaminaComponent;
@@ -29,6 +30,7 @@ final class MediumBody {
         body.put("stamina", capture(player, PlayerStaminaComponent.KEY));
         // 镇静要保存完整组件，含剩余时间和施加者；只复制掉心情保护会漏掉枪械和过量判定。
         body.put("sedative", capture(player, SedativePlayerComponent.KEY));
+        body.put("professor_effects", capture(player, ProfessorEffectComponent.KEY));
         // 只有受安抚的倒计时随身体走，不能把天使的守护对象或粒子演出转给观察方。
         body.putInt("soothed_ticks", AngelPlayerComponent.KEY.get(player).getSoothedTicks());
         NbtCompound cooldowns = new NbtCompound();
@@ -51,6 +53,9 @@ final class MediumBody {
         restore(player, PlayerPoisonComponent.KEY, body.getCompound("poison"));
         restore(player, PlayerStaminaComponent.KEY, body.getCompound("stamina"));
         restore(player, SedativePlayerComponent.KEY, body.getCompound("sedative"));
+        // 已喝下的试剂随身体交接，教授本人的远程技能冷却留在本人。
+        restore(player, ProfessorEffectComponent.KEY, body.getCompound("professor_effects"));
+        ProfessorEffectComponent.KEY.get(player).reconcileInvisibility();
         AngelPlayerComponent.KEY.get(player).restoreSoothe(body.getInt("soothed_ticks"));
         var manager = player.getItemCooldownManager();
         var accessor = (ItemCooldownManagerAccessor) (Object) manager;
@@ -76,6 +81,7 @@ final class MediumBody {
     /** 原身体已被快照保存，留在镜像侧的状态不能继续推进或产生效果。 */
     static void clearBodyEffects(ServerPlayerEntity player) {
         SedativePlayerComponent.KEY.get(player).reset();
+        ProfessorEffectComponent.KEY.get(player).clear();
         AngelPlayerComponent.KEY.get(player).restoreSoothe(0);
     }
 

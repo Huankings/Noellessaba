@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.instinct;
 
+import org.agmas.noellesroles.client.instinct.roles.professor.ProfessorInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.wizard.WizardInstinctHandler;
 
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterInstinctHandler;
@@ -75,6 +76,7 @@ public final class NoellesInstinctHandlers {
         VecnaInstinctHandler.register();
         OutlawInstinctHandler.register();
         BartenderInstinctHandler.register();
+        ProfessorInstinctHandler.register();
         AngelInstinctHandler.register();
         ExecutionerInstinctHandler.register();
         BountyHunterInstinctHandler.register();
