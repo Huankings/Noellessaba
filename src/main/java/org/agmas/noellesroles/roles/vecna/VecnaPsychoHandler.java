@@ -9,11 +9,10 @@ import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.game.GameConstants;
-import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import org.agmas.noellesroles.NoellesRolesSounds;
-import org.agmas.noellesroles.registry.NoellesDeathReasons;
+import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import java.util.List;
@@ -38,18 +37,19 @@ public final class VecnaPsychoHandler {
                 // 显式指定 Wathe 通用结束事件，确保回放使用“%s的%s结束”格式。
                 .endEventId(Wathe.id("psycho_mode_end"))
                 .durationTicks(VecnaConstants.PSYCHO_DURATION_TICKS)
-                .cooldownItem(org.agmas.noellesroles.ModItems.PSYCHO_VECNA)
-                .armour(1)
-                .grantedItems(List.of(WatheItems.BAT.getDefaultStack()))
-                // 疯魔期间使用 Wathe 默认球棒，球棒击杀必须沿用标准 bat 死因；reverse 只用于标记反噬。
-                .meleeKill(true, GameConstants.DeathReasons.BAT)
+                .cooldownItem(ModItems.PSYCHO_VECNA)
+                .armour(VecnaConstants.PSYCHO_ARMOUR_LAYERS)
+                .grantedItems(List.of(ModItems.MARK_BAT.getDefaultStack()))
+                // Profile 负责授予、锁定和回收。标记与致死两种命中模式统一由 Wathe BatAttackApi 处理。
+                .meleeKill(false, GameConstants.DeathReasons.BAT)
                 .backgroundSound(NoellesRolesSounds.AMBIENT_VECNA, true)
                 .visualSettings(PsychoVisualSettings.skin(
                         NoellesRolesCore.id("textures/entity/vecna.png"),
                         NoellesRolesCore.id("textures/entity/vecna_thin.png"), true))
                 .build();
         PsychoModeApi.registerProfile(profile);
-        PsychoModeApi.registerShieldRule(NoellesRolesCore.id("vecna_psycho_fatal_hit"), 1000, VecnaPsychoHandler::resolveShield);
+        PsychoModeApi.registerShieldRule(NoellesRolesCore.id("vecna_psycho_fatal_hit"),
+                VecnaConstants.PSYCHO_SHIELD_PRIORITY, VecnaPsychoHandler::resolveShield);
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerWorld world : server.getWorlds()) {
                 Set<UUID> activeVecnas = new HashSet<>();
@@ -58,7 +58,8 @@ public final class VecnaPsychoHandler {
                 }
                 if (!activeVecnas.isEmpty()) {
                     // GameTimeComponent 默认每 tick 减 1，这里再加 2 后净增 1 tick，实现按秒正向增加。
-                    dev.doctor4t.wathe.cca.GameTimeComponent.KEY.get(world).addTime(2 * activeVecnas.size());
+                    dev.doctor4t.wathe.cca.GameTimeComponent.KEY.get(world)
+                            .addTime(VecnaConstants.PSYCHO_TIME_RETURN_PER_TICK * activeVecnas.size());
                 }
                 for (var other : world.getPlayers()) {
                     // 疯魔逆转只对“其他存活玩家”生效，绝不写入能力标记字段。
@@ -82,9 +83,9 @@ public final class VecnaPsychoHandler {
     public static boolean start(PlayerEntity player) {
         if (!GameFunctions.isPlayerAliveAndSurvival(player)
                 || !GameWorldComponent.KEY.get(player.getWorld()).isRole(player, NoellesRoleRegistry.VECNA)
-                || player.getItemCooldownManager().isCoolingDown(org.agmas.noellesroles.ModItems.PSYCHO_VECNA)) return false;
+                || player.getItemCooldownManager().isCoolingDown(ModItems.PSYCHO_VECNA)) return false;
         boolean started = PsychoModeApi.start(player, PROFILE_ID);
-        if (started) player.getItemCooldownManager().set(org.agmas.noellesroles.ModItems.PSYCHO_VECNA, VecnaConstants.PSYCHO_COOLDOWN_TICKS);
+        if (started) player.getItemCooldownManager().set(ModItems.PSYCHO_VECNA, VecnaConstants.PSYCHO_COOLDOWN_TICKS);
         return started;
     }
 }

@@ -215,6 +215,7 @@ NoellesRoles 的职业 / 词条运行时资源在源码中按所有者拆分，�
 - 匕首蓄力和命中音效使用 Wathe 的 `KnifeAttackApi.registerSoundRule(...)`。静语者的接入放在 `roles/muzzler/MuzzlerKnifeSoundHandler`，由 `NoellesRolesCombatBootstrap` 注册。`PREPARE` 两端查询，`STAB` 服务端查询。静音只省去播放，扩展的代理刺击默认反馈也需查询该 API。
 - 静语文字走 `MuzzlerCommunicationHandler` 定向转给非存活观察者。使用 Wathe 的 `DebugIdentityCommunication.tryBroadcast(...)` 保留调试显示名，需向有资格的收件人发原签名消息时沿用原版过滤。
 - 匕首冷却：`KnifeCooldownApi`、`KnifeCooldownContext`
+- 自定义球棒：`BatAttackApi.registerBat(...)`，由 Wathe 统一处理资格、蓄力、命中、准心与声音。扩展逻辑放职业的 `*BatHandler`，由 `NoellesRolesCombatBootstrap` 注册。
 - 扩展手雷模式与爆炸：`GrenadeApi`、`GrenadeExplosionContext`、`GrenadeExplosionResult`
 - 普通掉落物拾取：`ItemPickupApi`、`ItemPickupContext`、`ItemPickupResult`
 - 客户端武器目标选择：`WeaponTargetingApi`
@@ -291,6 +292,8 @@ NoellesRoles 里的疯魔相关改动必须按职业拆分，不要把所有规�
 - 疯魔皮肤采用“profile 默认皮肤 + 客户端 visual provider 按优先级覆盖”。职业需要特殊皮肤时，先在 profile 给默认值；临时状态覆盖再放客户端 provider。
 - 疯魔 Mood 显示采用 Wathe `MoodHudApi.registerPsychoStyle(...)`。职业要自定义完整/破损图标、跑马文本、文本颜色或倒计时条颜色时返回自己的 `PsychoMoodHudStyle`；Wathe 会按当前护盾是否大于 0 切换 body / hitBody，0 护盾 profile 从启动开始就应显示破损态。颜色 provider 可返回 `0xRRGGBB` 或 `0xAARRGGBB`。
 - 已被 Wathe API 覆盖的 mixin 不要重新加回：Jester 触发疯魔、BountyHunter 锁槽/防丢弃、Muzzler 静音、Rememberer 狙击穿盾都应走各职业 handler。
+- 标记球棒由 `VecnaMarkBatHandler` 注册 Wathe `BatAttackApi`。颠倒疯魔 profile 只负责授予、锁定和回收该球棒。新增同类武器继续走该接口，避免重新包装 `PlayerEntity#attack`。
+- 维克那被确认死亡或通过 `GameEvents.ON_ASSIGNED_ROLE_CHANGED` 离开正式职业时，只撤销该玩家施加的颠倒标记。在线目标立即同步，离线目标重连时校验对局与施加批次。死亡批次接入时停快照，转职批次沿用正式职业表的边界，主动本能生效时被动描边让位。
 
 ### 停电 API 接入
 

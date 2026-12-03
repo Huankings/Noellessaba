@@ -18,6 +18,7 @@ import org.agmas.noellesroles.roles.perceiver.PerceiverGunCooldownHandler;
 import org.agmas.noellesroles.roles.robber.RobberGunHandler;
 import org.agmas.noellesroles.roles.shadow_jester.ShadowJesterGunHandler;
 import org.agmas.noellesroles.roles.vecna.VecnaGunHandler;
+import org.agmas.noellesroles.roles.vecna.VecnaMarkBatHandler;
 import org.agmas.noellesroles.roles.killer_queen.KillerQueenGunHandler;
 import org.agmas.noellesroles.roles.party_animal.PartyAnimalCombatHandler;
 import org.agmas.noellesroles.modifiers.dual_personality.DualPersonalityKnifeCooldownHandler;
@@ -73,6 +74,7 @@ public final class NoellesRolesCombatBootstrap {
         ShadowJesterGunHandler.init();
         MorphlingGunPenaltyHandler.init();
         VecnaGunHandler.init();
+        VecnaMarkBatHandler.init();
         DemonHunterGunHandler.init();
         KillerQueenGunHandler.init();
         PartyAnimalCombatHandler.init();

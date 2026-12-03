@@ -27,6 +27,7 @@ import org.agmas.noellesroles.roles.licensed_villain.LicensedVillainConstants;
 import org.agmas.noellesroles.roles.lich.LichConstants;
 import org.agmas.noellesroles.roles.medium.MediumConstants;
 import org.agmas.noellesroles.roles.vecna.VecnaConstants;
+import org.agmas.noellesroles.roles.bartender.BartenderConstants;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
 import org.agmas.noellesroles.roles.magician.MagicianConstants;
 import org.agmas.noellesroles.roles.muzzler.MuzzlerConstants;
@@ -66,7 +67,7 @@ public final class NoellesRoleRegistry {
     //记者(好人)：有便条和撬棍
     public static final Role AWESOME_BINGLUS = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.AWESOME_BINGLUS_ID, new Color(155, 255, 168).getRGB(), true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //酒保(好人)：可以看到托盘是否有人下毒，可购买防御试剂，覆盖掉毒药的同时给饮用的玩家提供护盾保护
-    public static final Role BARTENDER = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.BARTENDER_ID, new Color(217, 241, 240).getRGB(), true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
+    public static final Role BARTENDER = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.BARTENDER_ID, BartenderConstants.ROLE_COLOR, true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //敲钟人(好人)：可以查看剩余时间，并花钱减少时间
     public static final Role BELLRINGER = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.BELLRINGER_ID, BellringerConstants.ROLE_COLOR, true, false, Role.MoodType.REAL, WatheRoles.CIVILIAN.getMaxSprintTime(), true));
     //列车长(好人)：开局拥有万能钥匙，开锁器，假枪。可以打开一般人无法打开的门

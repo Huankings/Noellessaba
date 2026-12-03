@@ -30,6 +30,7 @@ import org.agmas.noellesroles.roles.convener.ConvenerSummonHandler;
 import org.agmas.noellesroles.roles.convener.ConvenerTaskShieldHandler;
 import org.agmas.noellesroles.roles.convener.ConvenerVictoryRule;
 import org.agmas.noellesroles.roles.cook.CookFeedingHandler;
+import org.agmas.noellesroles.roles.bartender.BartenderFeedingHandler;
 import org.agmas.noellesroles.roles.waiter.WaiterTrayTakeRules;
 import org.agmas.noellesroles.roles.bartender.BartenderTrayTakeRules;
 import org.agmas.noellesroles.roles.cook.CookTrayTakeRules;
@@ -137,6 +138,7 @@ public final class NoellesRolesBootstrap {
         HackerRoleAssignmentRules.init();
         WaiterInteractionHandler.init();
         CookFeedingHandler.init();
+        BartenderFeedingHandler.init();
         StarstruckAbility.registerTaskCompletionApi();
         PerceiverTaskCompletionHandler.init();
         MuzzlerInteractionHandler.init();

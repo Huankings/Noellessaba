@@ -579,7 +579,7 @@ NoellesRoles 的职业机制优先遵循以下原则：
 - 目标职业/词条玩家正常存活时，仍能按自己的规则阻拦或触发独立胜利。
 - 目标职业/词条玩家死亡并进入时间狭缝时，如果排除狭缝玩家后已经只剩一个可获胜阵营，狭缝应立即收束为真死亡，普通结算不应被拖住。
 
-## 枪械、匕首、手雷与死亡 API 接入方式
+## 枪械、球棒、匕首、手雷与死亡 API 接入方式
 
 NoellesRoles 的枪击、匕首目标/命中/冷却、手雷模式/爆炸、击杀流程和掉落物拾取已经迁移到 Wathe 公开 API。新增或维护同类机制时，默认不要再 mixin `GunShootPayload`、`RevolverItem`、`DerringerItem`、`KnifeItem`、`KnifeStabPayload.Receiver`、`GrenadeThrowModePayload.Receiver`、`GrenadeEntity#onCollision`、`ItemEntity#onPlayerCollision` 或 `GameFunctions.killPlayer(...)`。
 
@@ -587,6 +587,7 @@ Wathe 侧公开入口：
 
 - `dev.doctor4t.wathe.api.combat.GunShotApi`
 - `dev.doctor4t.wathe.api.combat.GunShotContext`
+- `dev.doctor4t.wathe.api.combat.BatAttackApi`
 - `dev.doctor4t.wathe.api.combat.KnifeAttackApi`
 - `dev.doctor4t.wathe.api.combat.KnifeStabContext`
 - `dev.doctor4t.wathe.api.combat.GrenadeApi`
@@ -607,6 +608,12 @@ NoellesRoles 侧接入入口：
 - `src/main/java/org/agmas/noellesroles/combat/NoellesRolesCombatBootstrap.java`
 - `src/main/java/org/agmas/noellesroles/death/NoellesRolesDeathBootstrap.java`
 - `src/main/java/org/agmas/noellesroles/pickup/NoellesItemPickupHandlers.java`
+
+### 自定义球棒与维克那标记生命周期
+
+`VecnaMarkBatHandler` 通过 `BatAttackApi.registerBat(...)` 为标记球棒选择命中模式。存活且处于颠倒疯魔的维克那默认在满蓄力命中时施加永久标记，杀伤开关启用时走 Wathe 的标准球棒伤害。可正常攻击的非存活调试玩家走跳过蓄力的致死模式，旁观交互优先。Wathe 共用球棒准心、持握、命中音效以及标准球棒死因，颠倒疯魔 profile 管理临时物品。接入时先编译 Wathe，再将非 sources jar 替换到本工程的 `libs`，最后编译 NoellesRoles。
+
+颠倒标记的蓝色描边只向仍是维克那的施加者显示，Wathe 主动本能生效时使用主动规则。施加者正式死亡或通过 `GameEvents.ON_ASSIGNED_ROLE_CHANGED` 离开维克那时，其永久和限时标记都撤销；其他维克那施加的标记继续有效。离线目标登录时校验对局和施加批次。时停回溯恢复玩家标记与死亡批次，转职批次保留实际职业变更的结果。
 
 枪械相关逻辑按职业或词条拆到自己的包里，例如：
 

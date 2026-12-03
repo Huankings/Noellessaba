@@ -4,7 +4,9 @@ import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
 import dev.doctor4t.wathe.api.Role;
-import dev.doctor4t.wathe.api.WatheGameModes;
+import dev.doctor4t.wathe.api.combat.GunShotApi;
+import dev.doctor4t.wathe.api.combat.KnifeStabContext;
+import dev.doctor4t.wathe.api.combat.RevolverPenaltyContext;
 import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.api.psycho.PsychoModeApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
@@ -59,7 +61,6 @@ import org.agmas.noellesroles.config.NoellesRolesConfig;
 import org.agmas.noellesroles.mixin.roles.spiritualist.PlayerEntityPoseInvoker;
 import org.agmas.noellesroles.roles.assassin.BayonetKnockbackHandler;
 import org.agmas.noellesroles.roles.assassin.AssassinGunHandler;
-import dev.doctor4t.wathe.api.combat.KnifeAttackApi;
 import org.agmas.noellesroles.roles.cook.CookConstants;
 import org.agmas.noellesroles.roles.coward.CowardConstants;
 import org.agmas.noellesroles.roles.coward.SedativePlayerComponent;
@@ -917,7 +918,9 @@ public final class SpiritualistManager {
                 );
             }
 
-            if (watheRevolver && innocentTarget && !host.isCreative()) {
+            // 代理左轮也以宿主为实际射手查询 Wathe 误伤规则，维克那的颠倒标记可以正常免罚并结算奖励。
+            if (watheRevolver && !host.isCreative() && GunShotApi.shouldApplyInnocentRevolverPenalty(
+                    new RevolverPenaltyContext(host, target, heldStack, game, innocentTarget))) {
                 if (game.isInnocent(host) && host.getRandom().nextFloat() <= game.getBackfireChance()) {
                     backfire = true;
                     GameFunctions.killPlayer(host, true, host, GameConstants.DeathReasons.GUN);
@@ -995,26 +998,12 @@ public final class SpiritualistManager {
             return;
         }
 
-        if (target instanceof ServerPlayerEntity serverTarget) {
-            GameRecordManager.recordItemHit(
-                    host,
-                    releasedStack,
-                    GameConstants.DeathReasons.KNIFE,
-                    serverTarget,
-                    null
-            );
-        }
-
-        GameFunctions.killPlayer(target, true, host, GameConstants.DeathReasons.KNIFE);
-        // 附身由服务端补发普通匕首命中，仍查询与本体一致的声音规则。
-        if (KnifeAttackApi.shouldPlaySound(new KnifeAttackApi.SoundContext(
-                host, releasedStack, KnifeAttackApi.SoundPhase.STAB, target))) {
-            target.playSound(WatheSounds.ITEM_KNIFE_STAB, 1.0f, 1.0f);
-        }
-
-        if (!host.isCreative() && GameWorldComponent.KEY.get(host.getWorld()).getGameMode() != WatheGameModes.LOOSE_ENDS) {
-            host.getItemCooldownManager().set(WatheItems.KNIFE, GameConstants.ITEM_COOLDOWNS.get(WatheItems.KNIFE));
-        }
+        // 代理刺击复用 Wathe 顺序，正式死亡先结算，冷却 API 再读取维克那等职业的当次击杀结果。
+        KnifeStabContext stab = new KnifeStabContext(host, releasedStack, target, GameWorldComponent.KEY.get(host.getWorld()));
+        stab.recordPlayerHit(target);
+        stab.killPlayer(target);
+        stab.playDefaultFeedback();
+        stab.applyModifiedCooldown(target);
     }
 
     /**

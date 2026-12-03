@@ -25,12 +25,15 @@ public final class VecnaAbility {
         if (ability.cooldown > 0) return;
         PlayerEntity target = resolveTarget(player, clientTargetId);
         if (target == null) target = player;
-        VecnaPlayerComponent.KEY.get(target).applyMark(player);
+        VecnaPlayerComponent mark = VecnaPlayerComponent.KEY.get(target);
+        mark.applyMark(player);
         ability.setCooldown(VecnaConstants.ABILITY_COOLDOWN_TICKS);
         net.minecraft.text.MutableText message = target == player
                 ? Text.translatable("message.noellesroles.vecna.self_mark")
                 : Text.translatable("message.noellesroles.vecna.marked", target.getDisplayName());
         player.sendMessage(message.withColor(VecnaConstants.ROLE_COLOR), true);
+        // 已有永久标记时 G 键仍按正常按键节奏处理，本次没有生成新的限时标记或周期回放。
+        if (mark.isPermanentlyMarked()) return;
         NbtCompound extra = new NbtCompound();
         extra.putUuid("target_player", target.getUuid());
         GameRecordManager.recordGlobalEvent(player.getServerWorld(), NoellesEventIds.VECNA_MARK_APPLIED_EVENT, player, extra);

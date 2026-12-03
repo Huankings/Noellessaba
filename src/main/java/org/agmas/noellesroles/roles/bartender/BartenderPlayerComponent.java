@@ -2,7 +2,6 @@ package org.agmas.noellesroles.roles.bartender;
 
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
-import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -55,7 +54,7 @@ public class BartenderPlayerComponent implements AutoSyncedComponent, ServerTick
 
 
     public boolean startGlow() {
-        setGlowTicks(GameConstants.getInTicks(0,40));
+        setGlowTicks(BartenderConstants.DRINK_GLOW_TICKS);
         return true;
     }
 

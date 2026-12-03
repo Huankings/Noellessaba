@@ -289,13 +289,13 @@ public final class JasonConstants {
     public static final int ABILITY_GOOD_FACTION_REWARD_INTERVAL_TICKS = GameConstants.getInTicks(0, 5);
 
     /** 无恶不在期间每次发给符合阵营条件玩家的金币数量；奖励不在发动瞬间提前发放。 */
-    public static final int ABILITY_GOOD_FACTION_REWARD_COINS = 25;
+    public static final int ABILITY_GOOD_FACTION_REWARD_COINS = 50;
 
     /**
      * 无恶不在正常解除后的冷却。
-     * 用户指定为 15 秒；只有该冷却允许在杰森确认击杀后被立即清零。
+     * 用户指定为 30 秒；只有该冷却允许在杰森确认击杀后被立即清零。
      */
-    public static final int ABILITY_EXIT_COOLDOWN_TICKS = GameConstants.getInTicks(0, 15);
+    public static final int ABILITY_EXIT_COOLDOWN_TICKS = GameConstants.getInTicks(0, 30);
 
     /**
      * 无恶不在发动时迷雾笼罩和隐身进入的过渡时间。

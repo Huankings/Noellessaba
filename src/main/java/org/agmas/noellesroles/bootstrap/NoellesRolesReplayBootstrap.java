@@ -205,6 +205,7 @@ public final class NoellesRolesReplayBootstrap {
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.WAITER_SERVE_EVENT, NoellesRolesReplayFormatters::formatWaiterServe);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.WAITER_SELF_USE_EVENT, NoellesRolesReplayFormatters::formatWaiterSelfUse);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.COOK_FEED_EVENT, NoellesRolesReplayFormatters::formatCookFeed);
+        ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.BARTENDER_FEED_EVENT, NoellesRolesReplayFormatters::formatBartenderFeed);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.DREAMER_COUNTS_EVENT, NoellesRolesReplayFormatters::formatDreamerCounts);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.MAGICIAN_RECORDING_STARTED_EVENT, NoellesRolesReplayFormatters::formatMagicianRecordingStarted);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.MAGICIAN_RECORDING_FINISHED_EVENT, NoellesRolesReplayFormatters::formatMagicianRecordingFinished);
@@ -256,6 +257,7 @@ public final class NoellesRolesReplayBootstrap {
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.LICH_MAGIC_BARRIER_ENTER_EVENT, NoellesRolesReplayFormatters::formatLichMagicBarrierEnter);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.LICH_MAGIC_BARRIER_EXIT_EVENT, NoellesRolesReplayFormatters::formatLichMagicBarrierExit);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.VECNA_MARK_APPLIED_EVENT, NoellesRolesReplayFormatters::formatVecnaMarkApplied);
+        ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.VECNA_BAT_MARK_APPLIED_EVENT, NoellesRolesReplayFormatters::formatVecnaBatMarkApplied);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.VECNA_MARK_ENDED_EVENT, NoellesRolesReplayFormatters::formatVecnaMarkEnded);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.OUTLAW_REVIVED_EVENT, NoellesRolesReplayFormatters::formatOutlawRevived);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.OUTLAW_TIME_ENDED_EVENT, NoellesRolesReplayFormatters::formatOutlawTimeEnded);

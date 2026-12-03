@@ -5,7 +5,7 @@ import dev.doctor4t.wathe.api.combat.KnifeCooldownContext;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
-/** 维克那用匕首杀死自己领取标记目标时免除冷却。 */
+/** 维克那用匕首击杀自己标记过的目标时免除本次冷却。 */
 public final class VecnaKnifeCooldownHandler {
     private static final int PRIORITY = 200;
     private static boolean initialized;
@@ -27,9 +27,9 @@ public final class VecnaKnifeCooldownHandler {
 
     private static int modify(KnifeCooldownContext context, int currentCooldown) {
         VecnaPlayerComponent mark = VecnaPlayerComponent.KEY.get(context.target());
-        if (context.game().isRole(context.attacker(), NoellesRoleRegistry.VECNA)
-                && mark.isMarked()
-                && context.attacker().getUuid().equals(mark.getMarker())) {
+        // 此时目标的标记已随死亡清理，只消费本次已确认的击杀凭据。挡刀或免死不会产生凭据。
+        if (mark.consumeKnifeCooldownExemption(context.attacker())
+                && context.game().isRole(context.attacker(), NoellesRoleRegistry.VECNA)) {
             return 0;
         }
         return currentCooldown;

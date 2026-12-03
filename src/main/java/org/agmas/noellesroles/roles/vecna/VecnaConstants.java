@@ -10,6 +10,22 @@ public final class VecnaConstants {
     public static final int MAX_ROLE_COUNT = 1;
     /** 颠倒疯魔持续时间：45 秒。 */
     public static final int PSYCHO_DURATION_TICKS = GameConstants.getInTicks(0, 45);
+    /** 颠倒疯魔的初始护盾层数。 */
+    public static final int PSYCHO_ARMOUR_LAYERS = 1;
+    /** 颠倒疯魔扣时护盾规则的优先级。 */
+    public static final int PSYCHO_SHIELD_PRIORITY = 1000;
+    /** 每名处于颠倒疯魔的维克那每 tick 回加的对局时间，单人时抵消自然倒计时后净增 1 tick。 */
+    public static final int PSYCHO_TIME_RETURN_PER_TICK = 2;
+    /** 是否启用标记球棒的 Wathe 球棒击杀。关闭时，存活维克那的疯魔命中改为永久标记。 */
+    public static final boolean MARK_BAT_LETHAL = false;
+    /** 标记球棒堆叠上限。 */
+    public static final int MARK_BAT_MAX_COUNT = 1;
+    /** 标记球棒主手面板攻击速度。 */
+    public static final double MARK_BAT_ATTACK_SPEED = 1.0D;
+    /** 疯魔中用标记球棒成功施加一次新永久标记时，发给维克那的金币。 */
+    public static final int MARK_BAT_REWARD_COINS = 50;
+    /** 原版玩家基础攻击速度，用于把面板速度换算成主手属性增量。 */
+    public static final double PLAYER_BASE_ATTACK_SPEED = 4.0D;
     /** 购买颠倒疯魔后的冷却：4 分 10 秒。 */
     public static final int PSYCHO_COOLDOWN_TICKS = GameConstants.getInTicks(4, 10);
     /** 颠倒疯魔比默认疯魔贵 30 金币。 */
@@ -28,7 +44,7 @@ public final class VecnaConstants {
     public static final int CIVILIAN_MARK_REWARD_COINS = 50;
     /** 标记好人误伤好人的左轮保护奖励：100 金币。 */
     public static final int REVOLVER_MARK_REWARD_COINS = 100;
-    /** 颠倒疯魔中每次致死伤害扣除的疯魔时间：15 秒。 */
+    /** 颠倒疯魔中每次致死伤害扣除的疯魔时间：5 秒。 */
     public static final int PSYCHO_FATAL_HIT_PENALTY_TICKS = GameConstants.getInTicks(0, 5);
     /** 游戏时间增加商品价格：70 金币。 */
     public static final int ADD_TIME_PRICE = 70;

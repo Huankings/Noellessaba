@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.record;
 
+import dev.doctor4t.wathe.api.task.MoodTaskApi;
+
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.record.GameRecordEvent;
@@ -1296,6 +1298,29 @@ public final class NoellesRolesReplayFormatters {
     }
 
     @Nullable
+    public static Text formatBartenderFeed(GameRecordEvent event, GameRecordManager.MatchRecord match, ServerWorld world) {
+        Text actor = actorText(event, match);
+        Text target = targetText(event, match);
+        if (actor == null || target == null) {
+            return null;
+        }
+
+        // 身份采用 Wathe 当前回放帧的阵营色和职业色，物品使用 Wathe 的标准括号样式。
+        Text itemName = ReplayGenerator.formatItemName(event.data(), world);
+        Text task = Text.translatable(MoodTaskApi.getTranslationKey(MoodTaskApi.DRINK));
+        boolean completedTask = event.data().getBoolean("completed_task");
+        if (event.data().contains("effect_translation_key")) {
+            Text effect = whiteBracketed(effectText(event));
+            return completedTask
+                    ? Text.translatable("replay.global.noellesroles.bartender_feed.effect_task", actor, effect, itemName, target, target, task)
+                    : Text.translatable("replay.global.noellesroles.bartender_feed.effect", actor, effect, itemName, target);
+        }
+        return completedTask
+                ? Text.translatable("replay.global.noellesroles.bartender_feed.task", actor, itemName, target, target, task)
+                : Text.translatable("replay.global.noellesroles.bartender_feed", actor, itemName, target);
+    }
+
+    @Nullable
     public static Text formatWaiterSelfUse(GameRecordEvent event, GameRecordManager.MatchRecord match, ServerWorld world) {
         Text actor = actorText(event, match);
         if (actor == null) {
@@ -2235,6 +2260,15 @@ public final class NoellesRolesReplayFormatters {
         Text actor = actorText(event, match);
         Text target = playerFromKey(event, match, "target_player");
         return actor == null || target == null ? null : Text.translatable("replay.global.noellesroles.vecna_mark_applied", actor, target);
+    }
+
+    @Nullable
+    public static Text formatVecnaBatMarkApplied(GameRecordEvent event, GameRecordManager.MatchRecord match, ServerWorld world) {
+        Text actor = actorText(event, match);
+        Text target = targetText(event, match);
+        // 记录的是非致死的标记，按语言模板先显示被标记者，再显示施加者。
+        return actor == null || target == null ? null
+                : Text.translatable("replay.global.noellesroles.vecna_bat_mark_applied", target, actor);
     }
 
     public static Text formatVecnaMarkEnded(GameRecordEvent event, GameRecordManager.MatchRecord match, ServerWorld world) {

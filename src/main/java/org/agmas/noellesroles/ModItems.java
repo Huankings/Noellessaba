@@ -48,6 +48,7 @@ import org.agmas.noellesroles.roles.timekeeper.TimekeeperConstants;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperWatchMode;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperWatchState;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
+import org.agmas.noellesroles.roles.vecna.VecnaMarkBatItem;
 
 public class ModItems {
     public static void init() {
@@ -200,6 +201,7 @@ public class ModItems {
             entries.add(ONCE_STAFF);
             entries.add(PSYCHO_STAFF);
             entries.add(MARKER_STAFF);
+            entries.add(MARK_BAT);
             entries.add(MAGIC_BARRIER);
             entries.add(PHONE);
             entries.add(DEFENSE_VIAL);
@@ -693,6 +695,8 @@ public class ModItems {
     );
     // 维克那颠倒疯魔商店图标：购买后立即启动专属疯魔 profile。
     public static final Item PSYCHO_VECNA = register(new Item(new Item.Settings().maxCount(1)), "psycho_vecna");
+    // 颠倒疯魔临时授予的实物球棒，创造栏也可拿取未绑定的调试副本。
+    public static final Item MARK_BAT = register(new VecnaMarkBatItem(), "mark_bat");
     /** 迈尔斯恶灵附身期间授予的屠刀。 */
     public static final Item BUTCHER_KNIFE = register(
             new MyersButcherKnifeItem(new Item.Settings().maxCount(1)), "butcher_knife"

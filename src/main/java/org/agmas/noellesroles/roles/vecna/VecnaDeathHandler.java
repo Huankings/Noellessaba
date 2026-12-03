@@ -2,8 +2,10 @@ package org.agmas.noellesroles.roles.vecna;
 
 import dev.doctor4t.wathe.api.Faction;
 import dev.doctor4t.wathe.api.death.DeathApi;
+import dev.doctor4t.wathe.api.death.DeathContext;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
+import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
@@ -23,7 +25,7 @@ public final class VecnaDeathHandler {
         if (initialized) return;
         initialized = true;
         DeathApi.registerAfterAttempt(NoellesRolesCore.id("vecna_reverse_backfire"), DeathApi.PRIORITY_POST_CONFIRMED_DEATH, context -> {
-            if (!context.confirmedDeath() || context.deathReason().equals(NoellesDeathReasons.REVERSE_DEATH_REASON)
+            if (!completedRealDeath(context) || context.deathReason().equals(NoellesDeathReasons.REVERSE_DEATH_REASON)
                     || !(context.killer() instanceof ServerPlayerEntity attacker)) return;
             ServerPlayerEntity victim = context.serverVictim();
             if (victim == null) return;
@@ -46,6 +48,26 @@ public final class VecnaDeathHandler {
                 GameFunctions.killPlayer(attacker, true, victim, NoellesDeathReasons.REVERSE_DEATH_REASON);
             }
         });
+        // 最终清理放在反噬和奖励之后。普通匕首在死亡回调返回后才算冷却，因此清标记时要交接本次击杀结果。
+        DeathApi.registerAfterAttempt(NoellesRolesCore.id("vecna_mark_death_cleanup"), DeathApi.PRIORITY_FINAL_CLEANUP, context -> {
+            ServerPlayerEntity victim = context.serverVictim();
+            if (victim != null && completedRealDeath(context)) {
+                ServerPlayerEntity knifeKiller = GameConstants.DeathReasons.KNIFE.equals(context.deathReason())
+                        ? context.serverKiller() : null;
+                VecnaPlayerComponent.KEY.get(victim).clearAfterDeath(knifeKiller);
+                // 施加者清理在反噬之后，只撤销此次真正死亡的维克那所施加的标记。
+                if (GameWorldComponent.KEY.get(victim.getWorld()).getAssignedRole(victim.getUuid()) == NoellesRoleRegistry.VECNA) {
+                    VecnaResetHandler.invalidateMarksBy(victim.getServerWorld(), victim.getUuid());
+                }
+            }
+        });
+    }
+
+    private static boolean completedRealDeath(DeathContext context) {
+        // 时间狭缝会在死亡收尾中立即赋予特殊存活身份。使用本次死亡已经完成的阶段标记，
+        // 让反噬和清理仍结算真实死亡，同时排除护盾、免死、重复死亡和灵媒代理死亡。
+        return context.victimAliveAtStart() && context.markedDead()
+                && context.completedDefaultFlow() && !context.isProxyDeath();
     }
 
     private static boolean isKillerSide(GameWorldComponent game, ServerPlayerEntity player) {
