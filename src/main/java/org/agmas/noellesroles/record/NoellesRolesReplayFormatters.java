@@ -315,6 +315,12 @@ public final class NoellesRolesReplayFormatters {
             return null;
         }
 
+        // 旧回放记录的是职业阵营判断，新事件字段则表示已确认的本局击杀史。
+        if (event.data().contains("bloody")) {
+            return Text.translatable(event.data().getBoolean("bloody")
+                    ? "replay.skill_use.noellesroles.detective.bloody"
+                    : "replay.skill_use.noellesroles.detective.clear", actor, target);
+        }
         boolean innocent = event.data().getBoolean("innocent");
         return Text.translatable(
                 innocent
@@ -323,6 +329,25 @@ public final class NoellesRolesReplayFormatters {
                 actor,
                 target
         );
+    }
+
+    @Nullable
+    public static Text formatDetectiveBodyExamined(GameRecordEvent event, GameRecordManager.MatchRecord match, ServerWorld world) {
+        Text actor = actorText(event, match);
+        UUID owner = uuid(event.data(), "corpse_owner");
+        if (actor == null || owner == null) {
+            return null;
+        }
+
+        var identities = ReplayGenerator.getPlayerInfoCache(match);
+        Text corpseOwner = ReplayGenerator.formatPlayerName(owner, identities);
+        String corpseName = event.data().getString("corpse_name");
+        Identifier roleId = Identifier.tryParse(event.data().getString("corpse_role"));
+        if (!identities.containsKey(owner) && !corpseName.isBlank() && roleId != null) {
+            Role role = WatheRoles.getRole(roleId);
+            corpseOwner = ReplayGenerator.formatPlayerName(owner, corpseName, role == null ? WatheRoles.CIVILIAN : role);
+        }
+        return Text.translatable("replay.global.noellesroles.detective_body_examined", actor, corpseOwner);
     }
 
     @Nullable

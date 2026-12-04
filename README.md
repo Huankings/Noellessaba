@@ -581,6 +581,10 @@ NoellesRoles 的职业机制优先遵循以下原则：
 
 ## 枪械、球棒、匕首、手雷与死亡 API 接入方式
 
+侦探勘察读取 Wathe 尸体快照的凶手 UUID。玩家查验的染血状态来自本局实际击杀，读取 `DeathContext.attributedKillerUuid()`，并在时间狭缝的特殊存活授权发放前记录确认死亡。毒发即使施毒者离线也能归因，未发作的毒不参与其他死因。魔术师播放体、胶带致死与其他延迟伤害通过真实归因字段或前置接口登记来源，回放身份仍由 Wathe 的格式器处理。
+
+侦探用独立冷却勘察尸体，玩家查验花费 50 金币并冷却 45 秒。染血时只会附带显示本人已勘察的匹配尸体。先知继承 Wathe 被动收入，可购买四阵营的短时实时人数查询。查询由服务端按有效职业与胜负席位统计，排除时间狭缝，仅向购买者同步。两职业的新运行态都接入时停快照，停局和结算时按职业清理。
+
 NoellesRoles 的枪击、匕首目标/命中/冷却、手雷模式/爆炸、击杀流程和掉落物拾取已经迁移到 Wathe 公开 API。新增或维护同类机制时，默认不要再 mixin `GunShootPayload`、`RevolverItem`、`DerringerItem`、`KnifeItem`、`KnifeStabPayload.Receiver`、`GrenadeThrowModePayload.Receiver`、`GrenadeEntity#onCollision`、`ItemEntity#onPlayerCollision` 或 `GameFunctions.killPlayer(...)`。
 
 Wathe 侧公开入口：

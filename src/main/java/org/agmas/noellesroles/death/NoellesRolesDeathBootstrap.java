@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.death;
 
+import org.agmas.noellesroles.roles.detective.DetectiveDeathHandler;
+
 import org.agmas.noellesroles.roles.bartender.BartenderPlayerComponent;
 import dev.doctor4t.wathe.api.death.DeathApi;
 import org.agmas.noellesroles.roles.professor.ProfessorPowerHandler;
@@ -126,6 +128,7 @@ public final class NoellesRolesDeathBootstrap {
         BomberDeathHandler.init();
         AngelDeathCleanupHandler.init();
         ProphetDeathCleanupHandler.init();
+        DetectiveDeathHandler.init();
         AssassinBodySpawnHandler.init();
         NoisemakerBodySpawnHandler.init();
         MagicianPlaybackDeathHandler.init();

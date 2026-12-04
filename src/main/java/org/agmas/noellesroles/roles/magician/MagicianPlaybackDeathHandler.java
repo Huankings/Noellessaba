@@ -67,6 +67,8 @@ public final class MagicianPlaybackDeathHandler {
         }
 
         UUID ownerUuid = playbackKiller.getMagicianOwnerUuid();
+        // 尸体和击杀史归给真实魔术师，回放皮套由后续的既有上下文控制。
+        context.attributeKillerTo(ownerUuid);
         ServerPlayerEntity magician = serverWorld.getServer().getPlayerManager().getPlayer(ownerUuid);
         if (magician == null) {
             PLAYBACK_KILL_SCOPES.get().push(MagicianPlaybackKillCreditScope.empty());

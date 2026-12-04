@@ -685,6 +685,10 @@ Wathe API 定义在 `D:\哈比快车最新源码\wathe\Wathe - 副本1\src\main\
 
 ## 回放和语言
 
+- 需要判断本次实际击杀归因时读取 Wathe `DeathContext.attributedKillerUuid()`。延迟伤害通过 `DeathContext.ATTRIBUTED_KILLER_KEY` 携带离线来源，代理攻击可在前置阶段调用 `attributeKillerTo(uuid)`。毒发 UUID 由 Wathe 的毒发入口传递，`replay_actor` 保留展示语义。
+- 侦探在时间狭缝授予特殊存活前记录已确认的击杀。世界击杀史、玩家勘察标记及限时描边都随时停快照恢复。尸体与凶手的匹配只用于服务端，客户端只收自己的描边结果。
+- 先知查询用 Wathe `ShopEntry.action` 即时购买，显示期间由服务端按有效阵营实时统计。使用 Wathe 存活口径和胜负席位，并额外排除时间狭缝。四个图标只作商店和回放展示。
+
 新增回放一般分两步：
 
 1. 记录：`GameRecordManager.recordGlobalEvent(...)` 或 `GameRecordManager.event(GameRecordTypes.GLOBAL_EVENT)...record()`，必要时把 item id、target uuid、离线显示名、任务 key 等放进 extra。

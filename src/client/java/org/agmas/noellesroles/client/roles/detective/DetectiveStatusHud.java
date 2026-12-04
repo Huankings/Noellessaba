@@ -7,6 +7,7 @@ import org.agmas.noellesroles.client.input.NoellesClientKeybindings;
 import org.agmas.noellesroles.client.hud.NoellesHudSupport;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.roles.detective.DetectiveConstants;
+import org.agmas.noellesroles.roles.detective.DetectiveTargeting;
 
 /**
  * 侦探右下角能力 HUD。
@@ -17,7 +18,7 @@ public final class DetectiveStatusHud {
 
     public static void register() {
         NoellesHudSupport.registerAliveRole("roles/detective/status", NoellesRoleRegistry.DETECTIVE, context -> {
-            if (NoellesClientKeybindings.getAbilityBind() == null) {
+            if (NoellesClientKeybindings.getAbilityBind() == null || !DetectiveTargeting.canInvestigate(context.player())) {
                 return;
             }
 
@@ -27,7 +28,7 @@ public final class DetectiveStatusHud {
             if (shop.balance < DetectiveConstants.ABILITY_PRICE) {
                 line = Text.translatable("tip.noellesroles.detective.not_enough_money", DetectiveConstants.ABILITY_PRICE);
             } else if (ability.cooldown > 0) {
-                line = Text.translatable("tip.noellesroles.cooldown", Math.max(0, (ability.cooldown + 19) / 20));
+                line = Text.translatable("tip.noellesroles.cooldown", DetectiveConstants.cooldownSeconds(ability.cooldown));
             } else {
                 line = Text.translatable("tip.noellesroles.detective.use", NoellesClientKeybindings.getAbilityBind().getBoundKeyLocalizedText());
             }

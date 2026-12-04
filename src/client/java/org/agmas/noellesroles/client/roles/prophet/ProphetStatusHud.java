@@ -1,5 +1,6 @@
 package org.agmas.noellesroles.client.roles.prophet;
 
+import dev.doctor4t.wathe.api.client.gui.RoleNameHudApi;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import net.minecraft.text.Text;
 import org.agmas.noellesroles.AbilityPlayerComponent;
@@ -8,6 +9,8 @@ import org.agmas.noellesroles.client.hud.NoellesHudSupport;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.roles.prophet.ProphetConstants;
 import org.agmas.noellesroles.roles.prophet.ProphetPlayerComponent;
+import org.agmas.noellesroles.roles.prophet.ProphetSearchComponent;
+import org.agmas.noellesroles.roles.timekeeper.TimekeeperWorldComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +30,14 @@ public final class ProphetStatusHud {
 
             Text unknown = Text.translatable("message.noellesroles.prophet.unknown_player");
             List<Text> lines = new ArrayList<>();
+            // 上方先排最新查询，过期行由组件删除，HUD 由下往上重新布局。
+            if (!TimekeeperWorldComponent.KEY.get(context.player().getWorld()).isRewinding()) {
+                for (var search : ProphetSearchComponent.KEY.get(context.player()).visibleSearches()) {
+                    var faction = RoleNameHudApi.defaultAffiliationLine(search.faction());
+                    lines.add(Text.translatable("tip.prophet.faction_count", faction.text(), search.count())
+                            .withColor(faction.color()));
+                }
+            }
             if (prophet.hasMarkedTarget()) {
                 lines.add(Text.translatable(
                         "tip.prophet.target_marked",
@@ -37,7 +48,7 @@ public final class ProphetStatusHud {
             }
 
             if (ability.cooldown > 0) {
-                lines.add(Text.translatable("tip.noellesroles.cooldown", Math.max(0, (ability.cooldown + 19) / 20)));
+                lines.add(Text.translatable("tip.noellesroles.cooldown", ProphetConstants.cooldownSeconds(ability.cooldown)));
             } else if (shop.balance < ProphetConstants.REVEAL_COST) {
                 lines.add(Text.translatable("tip.prophet.not_enough_money", ProphetConstants.REVEAL_COST));
             } else {

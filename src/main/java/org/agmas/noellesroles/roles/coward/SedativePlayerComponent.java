@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.coward;
 
+import dev.doctor4t.wathe.api.death.DeathContext;
+
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
@@ -70,6 +72,8 @@ public class SedativePlayerComponent implements AutoSyncedComponent, ServerTicki
             NbtCompound deathData = new NbtCompound();
             if (applierUuid != null) {
                 deathData.putUuid("replay_actor", applierUuid);
+                // 镇静过量由施加者归因，保留原本无需在线攻击实体的死亡流程。
+                deathData.putUuid(DeathContext.ATTRIBUTED_KILLER_KEY, applierUuid);
             }
             GameFunctions.killPlayer(player, true, null, NoellesDeathReasons.DEATH_REASON_SEDATIVE_OVERDOSE, deathData);
             return;

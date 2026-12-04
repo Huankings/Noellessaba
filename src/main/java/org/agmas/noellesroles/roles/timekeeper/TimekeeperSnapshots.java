@@ -99,6 +99,9 @@ import org.agmas.noellesroles.roles.perceiver.PerceiverPlayerComponent;
 import org.agmas.noellesroles.roles.phantom.PhantomPlayerComponent;
 import org.agmas.noellesroles.roles.physician.PhysicianPlayerComponent;
 import org.agmas.noellesroles.roles.prophet.ProphetPlayerComponent;
+import org.agmas.noellesroles.roles.prophet.ProphetSearchComponent;
+import org.agmas.noellesroles.roles.detective.DetectivePlayerComponent;
+import org.agmas.noellesroles.roles.detective.DetectiveWorldComponent;
 import org.agmas.noellesroles.roles.recaller.RecallerPlayerComponent;
 import org.agmas.noellesroles.roles.rememberer.RemembererPlayerComponent;
 import org.agmas.noellesroles.roles.robot.RobotPlayerComponent;
@@ -215,6 +218,9 @@ public final class TimekeeperSnapshots {
             component("noellesroles:executioner", ExecutionerPlayerComponent.KEY),
             component("noellesroles:recaller", RecallerPlayerComponent.KEY),
             component("noellesroles:prophet", ProphetPlayerComponent.KEY),
+            // 恢复私人查询窗口、尸体标记及描边剩余时长，角色 HUD 仍根据当前历史帧判定显示资格。
+            component("noellesroles:prophet_search", ProphetSearchComponent.KEY),
+            component("noellesroles:detective", DetectivePlayerComponent.KEY),
             component("noellesroles:vulture", VulturePlayerComponent.KEY),
             component("noellesroles:chameleon", ChameleonPlayerComponent.KEY),
             component("noellesroles:noisemaker", NoisemakerPlayerComponent.KEY),
@@ -289,6 +295,8 @@ public final class TimekeeperSnapshots {
     );
 
     private static final List<ComponentEntry> WORLD_COMPONENTS = List.of(
+            // 全局击杀史和尸体一同回溯，避免撤销的击杀仍导致染血判定。
+            component("noellesroles:detective_world", DetectiveWorldComponent.KEY),
             component("wathe:time", GameTimeComponent.KEY),
             component("wathe:train", TrainWorldComponent.KEY),
             component("wathe:blackout", WorldBlackoutComponent.KEY),

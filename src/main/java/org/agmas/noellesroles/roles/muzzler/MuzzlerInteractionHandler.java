@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.muzzler;
 
+import dev.doctor4t.wathe.api.death.DeathContext;
+
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
@@ -140,6 +142,8 @@ public final class MuzzlerInteractionHandler {
         if (victimSilence.getSilencer() != null) {
             extraDeathData.putUuid("silencer", victimSilence.getSilencer());
             extraDeathData.putUuid("replay_actor", victimSilence.getSilencer());
+            // 撕除胶带触发的致死仍归给施加静语的人。
+            extraDeathData.putUuid(DeathContext.ATTRIBUTED_KILLER_KEY, victimSilence.getSilencer());
             killer = victim.getWorld().getPlayerByUuid(victimSilence.getSilencer());
         }
         extraDeathData.putUuid("remover", remover.getUuid());

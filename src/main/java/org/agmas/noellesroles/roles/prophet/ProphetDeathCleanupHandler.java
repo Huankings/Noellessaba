@@ -33,6 +33,7 @@ public final class ProphetDeathCleanupHandler {
                     }
                     if (GameWorldComponent.KEY.get(context.victim().getWorld()).isRole(context.victim(), NoellesRoleRegistry.PROPHET)) {
                         ProphetPlayerComponent.KEY.get(context.victim()).clearMarkOnly();
+                        ProphetSearchComponent.KEY.get(context.victim()).reset();
                     }
                 }
         );

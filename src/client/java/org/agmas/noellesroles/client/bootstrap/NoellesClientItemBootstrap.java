@@ -60,6 +60,8 @@ public final class NoellesClientItemBootstrap {
                 ModItems.THROWING_TOYS_AXE, ModItems.THROWING_PICKAXE, ModItems.THROWING_JERRY_CAN,
                 ModItems.ONCE_LIGHTER, ModItems.RANDOM_THROWING_WEAPON, ModItems.PSYCHO_JASON,
                 ModItems.PSYCHO_COOK, ModItems.CRYSTAL_BALL, ModItems.ROBBER_PISTOL,
+                ModItems.SEARCH_CIVILIANS_NUMBER, ModItems.SEARCH_VIGILANTES_NUMBER,
+                ModItems.SEARCH_KILLERS_NUMBER, ModItems.SEARCH_NEUTRALS_NUMBER,
                 ModItems.BOUNTY_PISTOL, ModItems.BOUNTY_DERRINGER, ModItems.BOUNTY_MODE, ModItems.BAYONET,
                 ModItems.SILENCED_REVOLVER, ModItems.SILENT_GRENADE, ModItems.SNIPER_RIFLE,
                 ModItems.SNIPER_RIFLE_BULLET, ModItems.BAYONET_COLDOWN_REFRESH, ModItems.DREAM_IMPRINT,

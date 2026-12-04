@@ -195,6 +195,7 @@ public final class NoellesEventIds {
     public static final Identifier HACKER_REVEAL_EVENT = NoellesRolesCore.id("hacker_reveal");
     public static final Identifier BELLRINGER_REDUCE_TIME_EVENT = NoellesRolesCore.id("bellringer_reduce_time");
     public static final Identifier DETECTIVE_CHECK_EVENT = NoellesRolesCore.id("detective_check");
+    public static final Identifier DETECTIVE_BODY_EXAMINED_EVENT = NoellesRolesCore.id("detective_body_examined");
     public static final Identifier MEDICAL_KIT_USE_EVENT = NoellesRolesCore.id("medical_kit");
     public static final Identifier PILL_SHIELD_SOURCE = NoellesRolesCore.id("pill");
     public static final Identifier PAN_SHIELD_SOURCE = NoellesRolesCore.id("pan");

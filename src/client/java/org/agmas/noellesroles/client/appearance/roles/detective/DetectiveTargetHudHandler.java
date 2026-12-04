@@ -5,7 +5,6 @@ import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import dev.doctor4t.wathe.api.client.gui.RoleNameHudApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
-import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
@@ -13,6 +12,7 @@ import org.agmas.noellesroles.AbilityPlayerComponent;
 import org.agmas.noellesroles.client.input.NoellesClientKeybindings;
 import org.agmas.noellesroles.client.appearance.NoellesAppearanceSupport;
 import org.agmas.noellesroles.roles.detective.DetectiveConstants;
+import org.agmas.noellesroles.roles.detective.DetectiveTargeting;
 
 /**
  * 侦探准心目标能力提示。
@@ -28,14 +28,14 @@ public final class DetectiveTargetHudHandler {
                 context -> {
                     ClientPlayerEntity player = context.player();
                     GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.getWorld());
-                    if (!gameWorld.isRole(player, NoellesRoleRegistry.DETECTIVE)
-                            || !GameFunctions.isPlayerAliveAndSurvival(player)) {
+                    if (!DetectiveTargeting.canInvestigate(player)) {
                         return null;
                     }
 
                     PlayerEntity target = context.targetPlayer();
                     if (target == null
-                            || !GameFunctions.isPlayerAliveAndSurvival(target)
+                            || DetectiveTargeting.lookedAtPlayer(player) != target
+                            || gameWorld.getAssignedRole(target.getUuid()) == null
                             || NoellesClientKeybindings.getAbilityBind() == null) {
                         return null;
                     }
@@ -57,7 +57,7 @@ public final class DetectiveTargetHudHandler {
                     return RoleNameHudApi.AdditionalLine.below(
                             targetInfo,
                             NoellesRoleRegistry.DETECTIVE.color(),
-                            1.0F
+                            DetectiveConstants.TARGET_HINT_SCALE
                     );
                 }
         );

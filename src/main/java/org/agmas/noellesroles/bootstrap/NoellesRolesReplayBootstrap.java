@@ -85,6 +85,7 @@ public final class NoellesRolesReplayBootstrap {
         ReplayRegistry.registerSkillFormatter(NoellesEventIds.HACKER_REVEAL_EVENT, NoellesRolesReplayFormatters::formatHackerReveal);
         ReplayRegistry.registerSkillFormatter(NoellesEventIds.BELLRINGER_REDUCE_TIME_EVENT, NoellesRolesReplayFormatters::formatBellringerReduceTime);
         ReplayRegistry.registerSkillFormatter(NoellesEventIds.DETECTIVE_CHECK_EVENT, NoellesRolesReplayFormatters::formatDetectiveCheck);
+        ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.DETECTIVE_BODY_EXAMINED_EVENT, NoellesRolesReplayFormatters::formatDetectiveBodyExamined);
         ReplayRegistry.registerSkillFormatter(NoellesEventIds.STARSTRUCK_ABILITY_EVENT, NoellesRolesReplayFormatters::formatStarstruckAbility);
         ReplayRegistry.registerSkillFormatter(NoellesEventIds.CLEANER_CLEAR_ITEMS_EVENT, NoellesRolesReplayFormatters::formatCleanerClearItems);
         ReplayRegistry.registerSkillFormatter(NoellesEventIds.HUNTER_REFRESH_EVENT, NoellesRolesReplayFormatters::formatHunterRefresh);

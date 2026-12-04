@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.controller;
 
+import dev.doctor4t.wathe.api.death.DeathContext;
+
 import dev.doctor4t.wathe.api.death.DeathApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.effect.StatusEffects;
@@ -60,6 +62,8 @@ public final class ControllerDeathHandler {
                              */
                             NbtCompound replayDeathData = new NbtCompound();
                             replayDeathData.putUuid("replay_actor", context.victim().getUuid());
+                            // 附体巫毒的验尸归因是操控者，游戏原有死亡链和奖励仍读取 killer 参数。
+                            replayDeathData.putUuid(DeathContext.ATTRIBUTED_KILLER_KEY, context.victim().getUuid());
                             GameFunctions.killPlayer(target, true, context.killer(), NoellesDeathReasons.VOODOO_MAGIC_DEATH_REASON, replayDeathData);
                         }
                     }

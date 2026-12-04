@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.muzzler;
 
+import dev.doctor4t.wathe.api.death.DeathContext;
+
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperPlayerComponent;
@@ -81,6 +83,8 @@ public class SilencePlayerComponent implements AutoSyncedComponent, ServerTickin
             if (this.silencer != null) {
                 extraDeathData.putUuid("silencer", this.silencer);
                 extraDeathData.putUuid("replay_actor", this.silencer);
+                // 静语者离线时仍能为这次胶带致死提供真实归因。
+                extraDeathData.putUuid(DeathContext.ATTRIBUTED_KILLER_KEY, this.silencer);
                 killer = serverVictim.getWorld().getPlayerByUuid(this.silencer);
             }
             GameFunctions.killPlayer(

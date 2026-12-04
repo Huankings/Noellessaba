@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.rememberer;
 
+import dev.doctor4t.wathe.api.death.DeathContext;
+
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
 
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -217,6 +219,8 @@ public final class RemembererSniperManager {
                     }
                     if (this.killCreditOwnerUuid != null) {
                         deathData.putUuid("magician_owner", this.killCreditOwnerUuid);
+                        // 实际归因使用真实射手，回放仍可使用播放体的外观身份。
+                        deathData.putUuid(DeathContext.ATTRIBUTED_KILLER_KEY, this.killCreditOwnerUuid);
                     }
 
                     GameFunctions.killPlayer(

@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.detective.DetectiveBodyExamineHandler;
+
 import org.agmas.noellesroles.roles.professor.ProfessorResetHandler;
 import org.agmas.noellesroles.roles.professor.ProfessorInvisibility;
 import org.agmas.noellesroles.roles.professor.ProfessorFeeding;
@@ -163,6 +165,7 @@ public final class NoellesRolesBootstrap {
         ThiefTaskCompletionHandler.init();
         MagicianPlaybackManager.init();
         AmnesiacRoleSelectionHandler.init();
+        DetectiveBodyExamineHandler.init();
         OilDousingHandler.init();
         ArsonistReplayTracker.init();
         ArsonistVictoryRule.init();

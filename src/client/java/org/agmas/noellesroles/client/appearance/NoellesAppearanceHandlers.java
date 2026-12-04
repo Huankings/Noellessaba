@@ -16,6 +16,7 @@ import org.agmas.noellesroles.client.appearance.roles.coroner.CoronerAppearanceH
 import org.agmas.noellesroles.client.appearance.roles.coroner.CoronerBodyExamineHudHandler;
 import org.agmas.noellesroles.client.appearance.roles.coroner.CoronerBodyHudHandler;
 import org.agmas.noellesroles.client.appearance.roles.detective.DetectiveTargetHudHandler;
+import org.agmas.noellesroles.client.appearance.roles.detective.DetectiveBodyHudHandler;
 import org.agmas.noellesroles.client.appearance.roles.insane_observer.InsaneObserverAppearanceHandler;
 import org.agmas.noellesroles.client.appearance.roles.insane_damned_paranoid_killer.InsaneDamnedKillerAppearanceHandler;
 import org.agmas.noellesroles.client.appearance.roles.morphling.MorphlingAppearanceHandler;
@@ -60,6 +61,7 @@ public final class NoellesAppearanceHandlers {
         MimicCohortTargetHudHandler.register();
         HackerTargetHudHandler.register();
         DetectiveTargetHudHandler.register();
+        DetectiveBodyHudHandler.register();
         PhysicianBodyHudHandler.register();
         VultureBodyHudHandler.register();
         NecromancerBodyHudHandler.register();

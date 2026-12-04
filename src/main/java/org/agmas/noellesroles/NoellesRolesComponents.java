@@ -64,6 +64,9 @@ import org.agmas.noellesroles.roles.avaricious.AvariciousPayoutComponent;
 import org.agmas.noellesroles.roles.phantom.PhantomPlayerComponent;
 import org.agmas.noellesroles.roles.physician.PhysicianPlayerComponent;
 import org.agmas.noellesroles.roles.prophet.ProphetPlayerComponent;
+import org.agmas.noellesroles.roles.prophet.ProphetSearchComponent;
+import org.agmas.noellesroles.roles.detective.DetectivePlayerComponent;
+import org.agmas.noellesroles.roles.detective.DetectiveWorldComponent;
 import org.agmas.noellesroles.roles.recaller.RecallerPlayerComponent;
 import org.agmas.noellesroles.roles.robot.RobotPlayerComponent;
 import org.agmas.noellesroles.roles.shadow_jester.ShadowJesterComponent;
@@ -129,6 +132,8 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerEntity.class, ExecutionerPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ExecutionerPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, RecallerPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(RecallerPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, ProphetPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ProphetPlayerComponent::new);
+        registry.beginRegistration(PlayerEntity.class, ProphetSearchComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ProphetSearchComponent::new);
+        registry.beginRegistration(PlayerEntity.class, DetectivePlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(DetectivePlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, VulturePlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(VulturePlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, ChameleonPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ChameleonPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, NoisemakerPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(NoisemakerPlayerComponent::new);
@@ -189,6 +194,7 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
     @Override
     public void registerWorldComponentFactories(WorldComponentFactoryRegistry worldComponentFactoryRegistry) {
         worldComponentFactoryRegistry.register(ConfigWorldComponent.KEY, ConfigWorldComponent::new);
+        worldComponentFactoryRegistry.register(DetectiveWorldComponent.KEY, DetectiveWorldComponent::new);
         worldComponentFactoryRegistry.register(HiddenBodiesWorldComponent.KEY, HiddenBodiesWorldComponent::new);
         worldComponentFactoryRegistry.register(HackerSafeTimeComponent.KEY, HackerSafeTimeComponent::new);
         worldComponentFactoryRegistry.register(AvariciousPayoutComponent.KEY, AvariciousPayoutComponent::new);

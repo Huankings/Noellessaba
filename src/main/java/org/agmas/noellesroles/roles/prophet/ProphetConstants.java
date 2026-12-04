@@ -15,10 +15,25 @@ public final class ProphetConstants {
      */
     public static final int CRYSTAL_BALL_PRICE = 25;
 
+    /** 查询存活平民人数的商店金币售价。 */
+    public static final int SEARCH_CIVILIANS_PRICE = 50;
+    /** 查询存活义警人数的商店金币售价。 */
+    public static final int SEARCH_VIGILANTES_PRICE = 25;
+    /** 查询存活杀手人数的商店金币售价。 */
+    public static final int SEARCH_KILLERS_PRICE = 100;
+    /** 查询存活中立人数的商店金币售价。 */
+    public static final int SEARCH_NEUTRALS_PRICE = 75;
+    /** 一次购买所开启的实时人数显示秒数。 */
+    public static final int SEARCH_SECONDS = 5;
+    /** 人数显示在服务端和客户端共用的剩余 tick 数。 */
+    public static final int SEARCH_TICKS = GameConstants.getInTicks(0, SEARCH_SECONDS);
+    /** HUD 和指南书把游戏时长换算为秒时使用的 tick 频率。 */
+    private static final int TICKS_PER_SECOND = GameConstants.getInTicks(0, 1);
+
     /**
      * 先知发动揭露能力时需要消耗的金币。
      */
-    public static final int REVEAL_COST = 125;
+    public static final int REVEAL_COST = 75;
 
     /**
      * 先知揭露能力冷却时间：120 秒。
@@ -37,5 +52,17 @@ public final class ProphetConstants {
     public static final float CRYSTAL_BALL_RANGE = 3.0F;
 
     private ProphetConstants() {
+    }
+
+    public static int cooldownSeconds(int ticks) {
+        return Math.ceilDiv(ticks, TICKS_PER_SECOND);
+    }
+
+    /** 指南书读取职业常量，和游戏内价格及持续时间保持一致。 */
+    public static Object[] guidebookDescriptionArguments() {
+        return new Object[] { CRYSTAL_BALL_PRICE, REVEAL_COST,
+                cooldownSeconds(REVEAL_COOLDOWN_TICKS),
+                SEARCH_CIVILIANS_PRICE, SEARCH_VIGILANTES_PRICE, SEARCH_KILLERS_PRICE,
+                SEARCH_NEUTRALS_PRICE, SEARCH_SECONDS };
     }
 }

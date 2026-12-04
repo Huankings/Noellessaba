@@ -407,6 +407,11 @@ public class ModItems {
             new CrystalBallItem(new Item.Settings().maxCount(1)),
             "crystal_ball"
     );
+    // 先知查询图标仅作商店条目和购买回放的展示物，创造物品栏不添加这四项。
+    public static final Item SEARCH_CIVILIANS_NUMBER = register(new Item(new Item.Settings()), "search_civilians_number");
+    public static final Item SEARCH_VIGILANTES_NUMBER = register(new Item(new Item.Settings()), "search_vigilantes_number");
+    public static final Item SEARCH_KILLERS_NUMBER = register(new Item(new Item.Settings()), "search_killers_number");
+    public static final Item SEARCH_NEUTRALS_NUMBER = register(new Item(new Item.Settings()), "search_neutrals_number");
     //强盗手枪
     public static final Item ROBBER_PISTOL = register(
             new RobberPistolItem(new Item.Settings().maxCount(1)),

@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.reset;
 
+import org.agmas.noellesroles.roles.detective.DetectiveResetHandler;
+
 import org.agmas.noellesroles.roles.wizard.WizardResetHandler;
 import org.agmas.noellesroles.roles.pikachu.PikachuResetHandler;
 
@@ -115,6 +117,7 @@ public final class NoellesRolesResetBootstrap {
         PhantomResetHandler.init();
         PhysicianResetHandler.init();
         ProphetResetHandler.init();
+        DetectiveResetHandler.init();
         RecallerResetHandler.init();
         RemembererResetHandler.init();
         RobberResetHandler.init();

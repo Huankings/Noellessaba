@@ -69,7 +69,8 @@ public final class NoellesRolesShopBootstrap {
         ShopApi.registerRoleShop(NoellesRoleRegistry.PROFESSOR, player -> ProfessorShopHandler.getShopEntries());
         registerStatic(NoellesRoleRegistry.ENGINEER, EngineerShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.RECALLER, RecallerShopHandler::getShopEntries);
-        registerStatic(NoellesRoleRegistry.PROPHET, ProphetShopHandler::getShopEntries);
+        // 先知的 ACTION 条目使用 Wathe 默认交付器执行 onBuy。
+        ShopApi.registerStaticRoleShop(NoellesRoleRegistry.PROPHET, ProphetShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.REMEMBERER, RemembererShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.TRAPPER, TrapperShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.WINDER, WinderShopHandler::getShopEntries);

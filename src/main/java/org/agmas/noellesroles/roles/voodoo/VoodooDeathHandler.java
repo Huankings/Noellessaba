@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.voodoo;
 
+import dev.doctor4t.wathe.api.death.DeathContext;
+
 import dev.doctor4t.wathe.api.death.DeathApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -58,12 +60,13 @@ public final class VoodooDeathHandler {
                     }
 
                     /*
-                     * 只把巫毒来源写进额外回放数据；若后续被护盾或免死拦下，
+                     * 将巫毒来源随本次死亡请求传入；若后续被护盾或免死拦下，
                      * Wathe 不会记录假死亡回放。
                      * gameplay killer 传 null，避免把原攻击者错误记成“直接杀死绑定目标的人”。
                      */
                     NbtCompound replayDeathData = new NbtCompound();
                     replayDeathData.putUuid("replay_actor", context.victim().getUuid());
+                    replayDeathData.putUuid(DeathContext.ATTRIBUTED_KILLER_KEY, context.victim().getUuid());
                     GameFunctions.killPlayer(voodooed, true, null, NoellesDeathReasons.VOODOO_MAGIC_DEATH_REASON, replayDeathData);
                 }
         );
