@@ -22,6 +22,7 @@ public final class NoellesDeathReasons {
     public static final Identifier SILENCED_OUTSIDE_DEATH_REASON = NoellesRolesCore.id("silenced_and_outside");
     public static final Identifier SILENCED_TAPE_REMOVED_DEATH_REASON = NoellesRolesCore.id("tape_removed_low_mood");
     public static final Identifier MAGIC_ATTACK = NoellesRolesCore.id("magic_attack");
+    public static final Identifier LIGHTNING_ATTACK = NoellesRolesCore.id("lightning_attack");
     public static final Identifier ANGEL_SACRIFICE_DEATH_REASON = NoellesRolesCore.id("angel_sacrifice");
     public static final Identifier SPIRITUALIST_SOUL_GUARD_DEATH_REASON = NoellesRolesCore.id("spiritualist_soul_guard");
     public static final Identifier VOODOO_MAGIC_DEATH_REASON = NoellesRolesCore.id("voodoo");

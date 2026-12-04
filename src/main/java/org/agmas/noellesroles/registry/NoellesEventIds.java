@@ -150,6 +150,16 @@ public final class NoellesEventIds {
     public static final Identifier WIZARD_REVIVED = NoellesRolesCore.id("wizard_revived");
     public static final Identifier WIZARD_MOMENT_END = NoellesRolesCore.id("wizard_moment_end");
 
+    // 皮卡丘技能释放、命中和自然到期由 Wathe 回放分别记录。
+    public static final Identifier PIKACHU_ATTACK = NoellesRolesCore.id("pikachu_attack");
+    public static final Identifier PIKACHU_STUN = NoellesRolesCore.id("pikachu_stun");
+    public static final Identifier PIKACHU_SEEK = NoellesRolesCore.id("pikachu_seek");
+    public static final Identifier PIKACHU_CHARGE = NoellesRolesCore.id("pikachu_charge");
+    public static final Identifier PIKACHU_STUN_HIT = NoellesRolesCore.id("pikachu_stun_hit");
+    public static final Identifier PIKACHU_STUN_END = NoellesRolesCore.id("pikachu_stun_end");
+    public static final Identifier PIKACHU_SEEK_HIT = NoellesRolesCore.id("pikachu_seek_hit");
+    public static final Identifier PIKACHU_SEEK_END = NoellesRolesCore.id("pikachu_seek_end");
+
     public static final Identifier ANGEL_SOOTHE_CAST_EVENT = NoellesRolesCore.id("angel_soothe_cast");
     public static final Identifier ANGEL_SOOTHED_EVENT = NoellesRolesCore.id("angel_soothed");
     public static final Identifier ANGEL_GUARD_SELECTED_EVENT = NoellesRolesCore.id("angel_guard_selected");

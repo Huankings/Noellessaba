@@ -42,6 +42,7 @@ import org.agmas.noellesroles.client.roles.stalker.StalkerStatusHud;
 import org.agmas.noellesroles.client.roles.starstruck.StarstruckStatusHud;
 import org.agmas.noellesroles.client.roles.thief.ThiefStatusHud;
 import org.agmas.noellesroles.client.roles.timekeeper.TimekeeperStatusHud;
+import org.agmas.noellesroles.client.roles.pikachu.PikachuStatusHud;
 import org.agmas.noellesroles.client.roles.vulture.VultureStatusHud;
 import org.agmas.noellesroles.client.roles.winder.WinderStatusHud;
 import org.agmas.noellesroles.client.roles.commoner.CommonerRevivalHud;
@@ -101,6 +102,7 @@ public final class NoellesHudHandlers {
         DreamerStatusHud.register();
         InsaneDamnedKillerStatusHud.register();
         TimekeeperStatusHud.register();
+        PikachuStatusHud.register();
         JasonAbilityStatusHud.register();
         JasonWoundedSelfHud.register();
         JasonWoundedTargetHud.register();

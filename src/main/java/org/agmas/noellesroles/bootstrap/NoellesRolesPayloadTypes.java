@@ -2,6 +2,8 @@ package org.agmas.noellesroles.bootstrap;
 
 import org.agmas.noellesroles.packet.role.professor.ProfessorRemoteFeedC2S;
 import org.agmas.noellesroles.packet.role.wizard.WizardModePayload;
+import org.agmas.noellesroles.packet.role.pikachu.PikachuSelectSkillC2S;
+import org.agmas.noellesroles.packet.role.pikachu.PikachuLightningS2C;
 
 import org.agmas.noellesroles.packet.role.wizard.WizardEffectPayload;
 
@@ -56,6 +58,8 @@ public final class NoellesRolesPayloadTypes {
     public static void register() {
         PayloadTypeRegistry.playC2S().register(WizardModePayload.ID, WizardModePayload.CODEC);
         PayloadTypeRegistry.playS2C().register(WizardEffectPayload.ID, WizardEffectPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(PikachuSelectSkillC2S.ID, PikachuSelectSkillC2S.CODEC);
+        PayloadTypeRegistry.playS2C().register(PikachuLightningS2C.ID, PikachuLightningS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(DemonHunterShotC2S.ID, DemonHunterShotC2S.CODEC);
         PayloadTypeRegistry.playS2C().register(DemonHunterMuzzleS2C.ID, DemonHunterMuzzleS2C.CODEC);
         PayloadTypeRegistry.playC2S().register(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID, org.agmas.noellesroles.packet.role.medium.MediumActionC2S.CODEC);

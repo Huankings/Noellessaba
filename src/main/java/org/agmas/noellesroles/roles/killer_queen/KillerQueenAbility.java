@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.roles.killer_queen;
 
 import org.agmas.noellesroles.roles.wizard.WizardMoment;
+import org.agmas.noellesroles.roles.pikachu.PikachuDeathHandler;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterItemPickupHandler;
 import dev.doctor4t.wathe.api.Faction;
@@ -74,6 +75,7 @@ public final class KillerQueenAbility {
         DemonHunterItemPickupHandler.dropRecruitedHuntingGuns(target);
         state.recruit(target.getUuid(), queen.getUuid(), assassinationTarget.getUuid());
         WizardMoment.recruited(target);
+        PikachuDeathHandler.onRecruited(target);
         KillerQueenManager.dropAllRevolvers(target);
         target.giveItemStack(WatheItems.KNIFE.getDefaultStack());
         queen.sendMessage(Text.translatable("message.noellesroles.killer_queen.recruit_self", target.getDisplayName())

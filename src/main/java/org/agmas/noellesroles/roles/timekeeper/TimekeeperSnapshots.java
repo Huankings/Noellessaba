@@ -5,6 +5,7 @@ import org.agmas.noellesroles.roles.professor.ProfessorEffectComponent;
 import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+import org.agmas.noellesroles.roles.pikachu.PikachuPlayerComponent;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterPlayerComponent;
 import dev.doctor4t.wathe.api.PlayerLifeStateApi;
@@ -282,7 +283,9 @@ public final class TimekeeperSnapshots {
             /* 平民复活倒计时、亡命时间、护盾和逐级缓慢都必须随时间线回滚。 */
             component("noellesroles:outlaw_player", OutlawPlayerComponent.KEY)
             ,component("noellesroles:myers", MyersPlayerComponent.KEY),
-            component("noellesroles:wizard", WizardPlayerComponent.KEY)
+            component("noellesroles:wizard", WizardPlayerComponent.KEY),
+            // 伏特余额已经由 Wathe 商店组件覆盖，另外恢复技能冷却、收入进度和目标身上的效果计时。
+            component("noellesroles:pikachu", PikachuPlayerComponent.KEY)
     );
 
     private static final List<ComponentEntry> WORLD_COMPONENTS = List.of(

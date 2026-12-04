@@ -2,6 +2,7 @@ package org.agmas.noellesroles.bootstrap;
 
 import org.agmas.noellesroles.roles.professor.ProfessorEconomyHandler;
 import org.agmas.noellesroles.roles.wizard.WizardEconomyHandler;
+import org.agmas.noellesroles.roles.pikachu.PikachuEconomyHandler;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
@@ -36,6 +37,7 @@ public final class NoellesRolesEconomyBootstrap {
 
     public static void init() {
         WizardEconomyHandler.init();
+        PikachuEconomyHandler.init();
         ProfessorEconomyHandler.init();
         EconomyApi.registerCurrency(
                 TimekeeperConstants.TIME_CURRENCY_ID,

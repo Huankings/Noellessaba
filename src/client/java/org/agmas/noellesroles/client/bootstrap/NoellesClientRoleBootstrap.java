@@ -7,6 +7,8 @@ import org.agmas.noellesroles.client.roles.wizard.WizardBlindnessSprintHandler;
 import org.agmas.noellesroles.client.roles.wizard.WizardCrosshair;
 
 import org.agmas.noellesroles.client.roles.wizard.WizardMoodHud;
+import org.agmas.noellesroles.client.roles.pikachu.PikachuMoodHud;
+import org.agmas.noellesroles.client.roles.pikachu.PikachuCrosshair;
 
 import org.agmas.noellesroles.client.roles.demon_hunter.DemonHunterMoodHud;
 import org.agmas.noellesroles.client.modifiers.dual_personality.DualPersonalityKeybinds;
@@ -67,6 +69,8 @@ public final class NoellesClientRoleBootstrap {
         DemonHunterMoodHud.register();
         WizardMoodHud.register();
         WizardCrosshair.register();
+        PikachuMoodHud.register();
+        PikachuCrosshair.register();
         WizardBlindnessSprintHandler.register();
         JasonBlindnessSprintHandler.register();
         KillerQueenMoodHud.register();

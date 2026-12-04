@@ -2,6 +2,7 @@ package org.agmas.noellesroles.bootstrap;
 
 import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.wizard.WizardConstants;
+import org.agmas.noellesroles.roles.pikachu.PikachuConstants;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import org.agmas.harpymodloader.Harpymodloader;
@@ -31,6 +32,7 @@ public final class NoellesRoleLimitsBootstrap {
     public static void initStaticLimits() {
         Harpymodloader.setRoleMaximum(NoellesRoleIds.DEMON_HUNTER_ID, DemonHunterConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.WIZARD_ID, WizardConstants.RANDOM_LIMIT);
+        Harpymodloader.setRoleMaximum(NoellesRoleIds.PIKACHU_ID, PikachuConstants.RANDOM_LIMIT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.MEDIUM_ID, org.agmas.noellesroles.roles.medium.MediumConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.CONDUCTOR_ID, 1);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.EXECUTIONER_ID, 1);

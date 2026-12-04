@@ -2,6 +2,7 @@ package org.agmas.noellesroles.client.inventory;
 
 import org.agmas.noellesroles.client.ui.roles.professor.ProfessorInventoryButtons;
 import org.agmas.noellesroles.client.ui.roles.wizard.WizardInventoryButtons;
+import org.agmas.noellesroles.client.ui.roles.pikachu.PikachuInventoryButtons;
 
 import org.agmas.noellesroles.client.ui.modifiers.guesser.GuesserInventoryButtons;
 import org.agmas.noellesroles.client.ui.roles.brainwasher.BrainwasherInventoryButtons;
@@ -33,6 +34,7 @@ public final class NoellesInventoryButtons {
 
     public static void register() {
         WizardInventoryButtons.register();
+        PikachuInventoryButtons.register();
         org.agmas.noellesroles.client.ui.roles.medium.MediumInventoryButtons.register();
         SwapperInventoryButtons.register();
         ThiefInventoryButtons.register();

@@ -155,11 +155,12 @@ public final class KillerQueenDeathHandler {
          */
         queenWorld.clearRecruitmentAndRefundOpportunity(victim.getUuid());
         if (gameWorld.getAssignedRole(victim.getUuid()) == NoellesRoleRegistry.KILLER_QUEEN) {
-            // 皇后真死确认后只解除她对魔法少女的招募。其它招募继续走原有生命周期。
+            // 皇后真死后仅解除她名下依赖招募状态封锁技能的两个正式职业，其它招募沿用原生命周期。
             for (UUID recruit : queenWorld.getRecruitedPlayers()) {
                 var recruitment = queenWorld.getRecruitment(recruit);
+                var role = gameWorld.getAssignedRole(recruit);
                 if (recruitment != null && recruitment.queen().equals(victim.getUuid())
-                        && gameWorld.getAssignedRole(recruit) == NoellesRoleRegistry.WIZARD) {
+                        && (role == NoellesRoleRegistry.WIZARD || role == NoellesRoleRegistry.PIKACHU)) {
                     queenWorld.clearRecruitment(recruit);
                 }
             }

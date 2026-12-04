@@ -4,6 +4,7 @@ import org.agmas.noellesroles.roles.bartender.BartenderPlayerComponent;
 import dev.doctor4t.wathe.api.death.DeathApi;
 import org.agmas.noellesroles.roles.professor.ProfessorPowerHandler;
 import org.agmas.noellesroles.roles.wizard.WizardDeathHandler;
+import org.agmas.noellesroles.roles.pikachu.PikachuDeathHandler;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterDeathHandler;
 import dev.doctor4t.wathe.api.event.AllowPlayerDeath;
@@ -108,6 +109,7 @@ public final class NoellesRolesDeathBootstrap {
         ProfessorPowerHandler.registerDeath();
         TimekeeperDeathHandler.init();
         WizardDeathHandler.init();
+        PikachuDeathHandler.init();
         DualPersonalityDeathHandler.init();
         ControllerDeathHandler.init();
         VoodooDeathHandler.init();

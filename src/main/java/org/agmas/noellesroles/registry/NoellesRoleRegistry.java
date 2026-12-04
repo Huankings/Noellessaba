@@ -2,6 +2,7 @@ package org.agmas.noellesroles.registry;
 
 import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.wizard.WizardConstants;
+import org.agmas.noellesroles.roles.pikachu.PikachuConstants;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterConstants;
 import dev.doctor4t.wathe.api.Role;
@@ -131,6 +132,8 @@ public final class NoellesRoleRegistry {
     public static final Role DEMON_HUNTER = WatheRoles.registerVigilanteRole(new Role(NoellesRoleIds.DEMON_HUNTER_ID, DemonHunterConstants.ROLE_COLOR, true, false, WatheRoles.VIGILANTE.getMoodType(), WatheRoles.VIGILANTE.getMaxSprintTime(), false));
     // 魔法少女
     public static final Role WIZARD = WatheRoles.registerVigilanteRole(new Role(NoellesRoleIds.WIZARD_ID, WizardConstants.ROLE_COLOR, true, false, WatheRoles.VIGILANTE.getMoodType(), WatheRoles.VIGILANTE.getMaxSprintTime(), WatheRoles.VIGILANTE.canSeeTime()));
+    // 皮卡丘，沿用 Wathe 义警心情、冲刺时间与可见时间设置。
+    public static final Role PIKACHU = WatheRoles.registerVigilanteRole(new Role(NoellesRoleIds.PIKACHU_ID, PikachuConstants.ROLE_COLOR, true, false, WatheRoles.VIGILANTE.getMoodType(), WatheRoles.VIGILANTE.getMaxSprintTime(), WatheRoles.VIGILANTE.canSeeTime()));
 
 /**
  * 杀手：杀死阻碍自己获胜的人

@@ -24,6 +24,8 @@ import org.agmas.noellesroles.roles.timekeeper.TimekeeperWorldComponent;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
 import org.agmas.noellesroles.roles.party_animal.HeliumBuzzPlayerComponent;
 import org.agmas.noellesroles.roles.wizard.WizardConstants;
+import org.agmas.noellesroles.roles.pikachu.PikachuConstants;
+import org.agmas.noellesroles.roles.pikachu.PikachuEconomyHandler;
 
 /**
  * NoellesRoles 调试/配置指令入口。
@@ -78,6 +80,10 @@ public final class NoellesRolesCommand {
                         .then(CommandManager.argument("player", EntityArgumentType.player())
                                 .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
                                         .executes(NoellesRolesCommand::addMana))))
+                .then(CommandManager.literal("addvolt")
+                        .then(CommandManager.argument("player", EntityArgumentType.player())
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
+                                        .executes(NoellesRolesCommand::addVolt))))
                 .then(CommandManager.literal("timekeeper")
                         .then(CommandManager.literal("finish_rift")
                                 .then(CommandManager.argument("player", EntityArgumentType.player())
@@ -189,6 +195,19 @@ public final class NoellesRolesCommand {
         if (added > 0) shop.addCurrencyAmount(WizardConstants.MANA, added);
         context.getSource().sendFeedback(() -> Text.translatable("commands.noellesroles.add_mana.success",
                 player.getDisplayName(), added, balance + added), true);
+        return 1;
+    }
+
+    /** 在根指令既有 OP 权限下追加测试伏特，反馈实际到账值与追加后的余额。 */
+    private static int addVolt(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {
+        ServerPlayerEntity player = EntityArgumentType.getPlayer(context, "player");
+        int amount = IntegerArgumentType.getInteger(context, "amount");
+        PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
+        int before = shop.getCurrencyAmount(PikachuConstants.VOLT);
+        PikachuEconomyHandler.addVolt(player, amount);
+        int after = shop.getCurrencyAmount(PikachuConstants.VOLT);
+        context.getSource().sendFeedback(() -> Text.translatable("commands.noellesroles.add_volt.success",
+                player.getDisplayName(), after - before, after), true);
         return 1;
     }
 

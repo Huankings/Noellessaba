@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.reset;
 
 import org.agmas.noellesroles.roles.wizard.WizardResetHandler;
+import org.agmas.noellesroles.roles.pikachu.PikachuResetHandler;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterLifecycle;
 import org.agmas.noellesroles.modifiers.RoundModifierResetHandler;
@@ -73,6 +74,7 @@ public final class NoellesRolesResetBootstrap {
 
     public static void init() {
         WizardResetHandler.init();
+        PikachuResetHandler.init();
         if (initialized) {
             return;
         }

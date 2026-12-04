@@ -5,6 +5,7 @@ import org.agmas.noellesroles.roles.professor.ProfessorEffectComponent;
 import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
+import org.agmas.noellesroles.roles.pikachu.PikachuPlayerComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardBodyComponent;
 
@@ -117,6 +118,7 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerBodyEntity.class, MediumBodyColorComponent.KEY).end(MediumBodyColorComponent::new);
         registry.beginRegistration(PlayerBodyEntity.class, WizardBodyComponent.KEY).end(body -> new WizardBodyComponent());
         registry.beginRegistration(PlayerEntity.class, WizardPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(WizardPlayerComponent::new);
+        registry.beginRegistration(PlayerEntity.class, PikachuPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PikachuPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, AbilityPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(AbilityPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, ThiefPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(ThiefPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, DousedPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(DousedPlayerComponent::new);

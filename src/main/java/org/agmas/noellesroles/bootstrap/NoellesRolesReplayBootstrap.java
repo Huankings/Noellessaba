@@ -2,6 +2,7 @@ package org.agmas.noellesroles.bootstrap;
 
 import org.agmas.noellesroles.roles.professor.ProfessorReplay;
 import org.agmas.noellesroles.roles.wizard.WizardReplay;
+import org.agmas.noellesroles.roles.pikachu.PikachuReplay;
 
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterReplay;
 import dev.doctor4t.wathe.record.replay.ReplayRegistry;
@@ -24,6 +25,7 @@ public final class NoellesRolesReplayBootstrap {
         org.agmas.noellesroles.roles.muzzler.MuzzlerReplay.register();
         ProfessorReplay.register();
         WizardReplay.register();
+        PikachuReplay.register();
         org.agmas.noellesroles.roles.medium.MediumReplay.register();
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.DELUSION_SYRINGE), NoellesRolesReplayFormatters::formatSyringeInjectionUse);
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.TIMED_BOMB), NoellesRolesReplayFormatters::formatTimedBombUse);

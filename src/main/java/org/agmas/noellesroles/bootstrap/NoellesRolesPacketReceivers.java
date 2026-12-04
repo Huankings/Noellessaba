@@ -8,6 +8,8 @@ import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
 import org.agmas.noellesroles.roles.wizard.WizardSpells;
 
 import org.agmas.noellesroles.packet.role.wizard.WizardModePayload;
+import org.agmas.noellesroles.packet.role.pikachu.PikachuSelectSkillC2S;
+import org.agmas.noellesroles.roles.pikachu.PikachuAbility;
 
 import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterShotC2S;
 import org.agmas.noellesroles.roles.demon_hunter.DemonHunterGunHandler;
@@ -111,6 +113,9 @@ public final class NoellesRolesPacketReceivers {
     public static void register() {
         ServerPlayNetworking.registerGlobalReceiver(WizardModePayload.ID,
                 guardItemAction((payload, context) -> WizardSpells.switchMode(context.player(), payload)));
+        ServerPlayNetworking.registerGlobalReceiver(PikachuSelectSkillC2S.ID, (payload, context) -> context.server().execute(() -> {
+            if (!shouldBlockTimeRiftAction(context.player())) PikachuAbility.select(context.player(), payload.skill());
+        }));
         ServerPlayNetworking.registerGlobalReceiver(DemonHunterShotC2S.ID,
                 guardItemAction((payload, context) -> DemonHunterGunHandler.fire(context.player(), payload)));
         ServerPlayNetworking.registerGlobalReceiver(org.agmas.noellesroles.packet.role.medium.MediumActionC2S.ID,
@@ -341,6 +346,8 @@ public final class NoellesRolesPacketReceivers {
                 InsaneDamnedKillerAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.TIMEKEEPER)) {
                 TimekeeperAbility.handleRepairOrUpgrade(player);
+            } else if (gameWorld.isRole(player, NoellesRoleRegistry.PIKACHU)) {
+                PikachuAbility.cast(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.JASON)) {
                 JasonAbilityManager.handleAbilityKey(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.SHADOW_JESTER)) {
