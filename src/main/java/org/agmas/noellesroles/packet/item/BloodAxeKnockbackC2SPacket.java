@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.packet.item;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
@@ -52,6 +53,11 @@ public record BloodAxeKnockbackC2SPacket(int target) implements CustomPayload {
                 return;
             }
 
+            // 播放体和真实玩家都用近战遮挡复核，避免自定义斧头在墙后仍触发命中。
+            if (rawTarget == null || !WeaponTargetingApi.hasClearPathToTarget(attacker, rawTarget,
+                    SpringTrapConstants.BLOOD_AXE_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)) {
+                return;
+            }
             if (MagicianServerHooks.stopPlaybackByWeaponTarget(
                     rawTarget,
                     attacker,
@@ -65,7 +71,6 @@ public record BloodAxeKnockbackC2SPacket(int target) implements CustomPayload {
             if (!(rawTarget instanceof PlayerEntity target)
                     || !GameFunctions.isPlayerAliveAndSurvival(attacker)
                     || !GameFunctions.isPlayerAliveAndSurvival(target)
-                    || target.distanceTo(attacker) > SpringTrapConstants.BLOOD_AXE_TARGET_RANGE
                     || !TargetVisibilityApi.canAttackPlayer(attacker, target)) {
                 return;
             }

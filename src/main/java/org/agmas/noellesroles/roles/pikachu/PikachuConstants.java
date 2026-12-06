@@ -64,7 +64,7 @@ public final class PikachuConstants {
     /** 寻觅对每名目标施加的发光时间。 */
     public static final int SEEK_GLOW_DURATION = GameConstants.getInTicks(0, 30);
     /** 只点燃寻觅目标本身，持续对应的 Minecraft tick 数。 */
-    public static final int SEEK_FIRE_DURATION = GameConstants.getInTicks(0, 5);
+    public static final int SEEK_FIRE_DURATION = GameConstants.getInTicks(0, 0);
 
     /** 闪电充能每次消耗的伏特。 */
     public static final int CHARGE_COST = 60;

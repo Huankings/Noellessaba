@@ -5,9 +5,11 @@ import dev.doctor4t.wathe.api.combat.GunShotContext;
 import dev.doctor4t.wathe.api.combat.GunShotResult;
 import dev.doctor4t.wathe.api.combat.GunTargetContext;
 import dev.doctor4t.wathe.api.combat.GunTargetResult;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.game.GameConstants;
+import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.tag.WatheItemTags;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -55,10 +57,15 @@ public final class MagicianGunHandler {
         if (!isSupportedGun(context.stack())) {
             return GunTargetResult.pass();
         }
-        HitResult playbackHit = ProjectileUtil.getCollision(
+        // 对播放体使用与普通枪击相同的树叶、门和墙面规则，保留比默认玩家更近时的替换行为。
+        HitResult playbackHit = WeaponTargetingApi.raycast(
                 context.user(),
-                entity -> entity instanceof MagicianPlaybackEntity,
-                context.range()
+                context.range(),
+                WeaponTargetingApi.BlockPolicy.FIREARM,
+                entity -> entity instanceof MagicianPlaybackEntity
+                        && (context.purpose() == GunTargetContext.Purpose.ATTACK
+                        ? TargetVisibilityApi.canAttackEntity(context.user(), entity)
+                        : entity.canHit() && TargetVisibilityApi.canTargetEntity(context.user(), entity))
         );
         if (!(playbackHit instanceof EntityHitResult)) {
             return GunTargetResult.pass();
@@ -92,9 +99,15 @@ public final class MagicianGunHandler {
             MagicianServerHooks.recordGunShoot(context.shooter());
         }
 
-        if (context.targetEntityId() >= 0
+        // 播放体是自定义目标，接管发生在默认枪击之前，所以要在这里复核枪械距离和遮挡。
+        var target = context.targetEntity();
+        double range = context.stack().isOf(WatheItems.DERRINGER)
+                ? GameConstants.DERRINGER_TARGET_RANGE : GameConstants.REVOLVER_TARGET_RANGE;
+        if (!context.isCoolingDown() && target instanceof MagicianPlaybackEntity
+                && TargetVisibilityApi.canAttackEntity(context.shooter(), target)
+                && context.hasValidGeometry(target, range, true)
                 && MagicianServerHooks.stopPlaybackByWeaponTarget(
-                context.targetEntity(),
+                target,
                 context.shooter(),
                 GameConstants.DeathReasons.GUN,
                 MagicianServerHooks.getWeaponName(context.stack())

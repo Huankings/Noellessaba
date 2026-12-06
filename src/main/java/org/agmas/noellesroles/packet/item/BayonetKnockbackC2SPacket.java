@@ -3,6 +3,9 @@ package org.agmas.noellesroles.packet.item;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.game.GameConstants;
+import org.agmas.noellesroles.ModItems;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
@@ -48,7 +51,10 @@ public record BayonetKnockbackC2SPacket(int target) implements CustomPayload {
         public void receive(@NotNull BayonetKnockbackC2SPacket payload, ServerPlayNetworking.@NotNull Context context) {
             ServerPlayerEntity attacker = context.player();
             net.minecraft.entity.Entity rawTarget = attacker.getServerWorld().getEntityById(payload.target());
-            if (rawTarget == null) {
+            // 左键击退也要用实形验收，尤其是能在默认处理之前打断播放体的特殊分支。
+            if (!attacker.getMainHandStack().isOf(ModItems.BAYONET) || rawTarget == null
+                    || !WeaponTargetingApi.hasClearPathToTarget(attacker, rawTarget,
+                            GameConstants.KNIFE_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)) {
                 return;
             }
 
@@ -62,7 +68,7 @@ public record BayonetKnockbackC2SPacket(int target) implements CustomPayload {
             if (MagicianServerHooks.stopPlaybackByWeaponTarget(
                     rawTarget,
                     attacker,
-                    dev.doctor4t.wathe.game.GameConstants.DeathReasons.KNIFE,
+                    GameConstants.DeathReasons.KNIFE,
                     MagicianServerHooks.getWeaponName(attacker.getMainHandStack())
             )) {
                 return;
@@ -81,7 +87,7 @@ public record BayonetKnockbackC2SPacket(int target) implements CustomPayload {
             if (!TargetVisibilityApi.canAttackPlayer(attacker, target)) {
                 return;
             }
-            if (!GameFunctions.isPlayerAliveAndSurvival(target) || target.distanceTo(attacker) > 3.0F) {
+            if (!GameFunctions.isPlayerAliveAndSurvival(target)) {
                 return;
             }
 

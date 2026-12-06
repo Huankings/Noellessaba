@@ -11,7 +11,6 @@ import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.WatheDataComponentTypes;
 import dev.doctor4t.wathe.index.tag.WatheItemTags;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.EntityHitResult;
@@ -55,12 +54,16 @@ public final class ThiefAllayCombatHandler {
         if (!isSupportedGun(context.stack())) {
             return GunTargetResult.pass();
         }
-        HitResult allayHit = ProjectileUtil.getCollision(
+        // 悦灵按枪械的实体形状和树叶规则参与排序，预览仍受自身的选中权限控制。
+        HitResult allayHit = WeaponTargetingApi.raycast(
                 context.user(),
+                context.range(),
+                WeaponTargetingApi.BlockPolicy.FIREARM,
                 entity -> entity instanceof ThiefAllayEntity allay
                         && allay.isOperationallyAlive()
-                        && TargetVisibilityApi.canAttackEntity(context.user(), allay),
-                context.range()
+                        && (context.purpose() == GunTargetContext.Purpose.ATTACK
+                        ? TargetVisibilityApi.canAttackEntity(context.user(), allay)
+                        : allay.canHit() && TargetVisibilityApi.canTargetEntity(context.user(), allay))
         );
         if (!(allayHit instanceof EntityHitResult allayEntityHit)) {
             return GunTargetResult.pass();
@@ -84,16 +87,10 @@ public final class ThiefAllayCombatHandler {
         }
         if (context.isCoolingDown()
                 || !allay.isOperationallyAlive()
-                /*
-                 * 枪械准心通过射线命中悦灵碰撞箱，因此服务端也使用 Wathe 的碰撞箱距离。
-                 * 这同时覆盖普通左轮和两把赏金枪，避免它们在各自极限射程产生假锁定。
-                 */
-                || !WeaponTargetingApi.isWithinTargetingRange(
-                        context.shooter(),
-                        allay,
-                        resolveGunRange(context.stack())
-                )) {
-            return GunShotResult.HANDLED;
+                || !TargetVisibilityApi.canAttackEntity(context.shooter(), allay)
+                // 遮挡或距离失效时交回武器结算空枪，避免错误消耗悦灵或跳过枪械开火反馈。
+                || !context.hasValidGeometry(allay, resolveGunRange(context.stack()), true)) {
+            return GunShotResult.PASS;
         }
 
         /* Wathe 德林杰仍然只能发射一次；命中悦灵不能绕过 USED 数据组件。 */

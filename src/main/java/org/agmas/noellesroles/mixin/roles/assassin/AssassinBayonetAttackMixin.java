@@ -1,7 +1,8 @@
 package org.agmas.noellesroles.mixin.roles.assassin;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
-import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Hand;
@@ -35,8 +36,12 @@ public abstract class AssassinBayonetAttackMixin {
          * 这里继续保留服务端兜底：
          * 如果有别的系统直接调用了 player.attack(...)，刺刀也仍然只会击退而不会造成普通伤害。
          */
-        BayonetKnockbackHandler.applyKnockback(self, targetPlayer);
-        self.swingHand(Hand.MAIN_HAND, true);
+        // 其它服务端系统直接调用 attack 时也只允许近战射线可达的击退，拦下后不落入普通伤害。
+        if (WeaponTargetingApi.hasClearPathToTarget(self, targetPlayer, GameConstants.KNIFE_TARGET_RANGE,
+                WeaponTargetingApi.BlockPolicy.STANDARD)) {
+            BayonetKnockbackHandler.applyKnockback(self, targetPlayer);
+            self.swingHand(Hand.MAIN_HAND, true);
+        }
         ci.cancel();
     }
 }

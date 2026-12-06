@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.packet.item;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheSounds;
 import dev.doctor4t.wathe.record.GameRecordManager;
@@ -57,6 +58,11 @@ public record ColorfulAxeAttackC2SPacket(int target) implements CustomPayload {
             }
 
             var rawTarget = player.getServerWorld().getEntityById(payload.target());
+            // 播放体和真实玩家都用近战遮挡复核，避免自定义斧头在墙后仍触发命中。
+            if (rawTarget == null || !WeaponTargetingApi.hasClearPathToTarget(player, rawTarget,
+                    SpringTrapConstants.COLORFUL_AXE_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)) {
+                return;
+            }
             if (MagicianServerHooks.stopPlaybackByWeaponTarget(
                     rawTarget,
                     player,
@@ -70,7 +76,6 @@ public record ColorfulAxeAttackC2SPacket(int target) implements CustomPayload {
             if (!(rawTarget instanceof PlayerEntity target)
                     || !GameFunctions.isPlayerAliveAndSurvival(player)
                     || !GameFunctions.isPlayerAliveAndSurvival(target)
-                    || target.distanceTo(player) > SpringTrapConstants.COLORFUL_AXE_TARGET_RANGE
                     || !TargetVisibilityApi.canAttackPlayer(player, target)) {
                 return;
             }

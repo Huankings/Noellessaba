@@ -1,12 +1,9 @@
 package org.agmas.noellesroles.client.roles.spring_trap;
 
 import dev.doctor4t.wathe.api.client.gui.CrosshairHudApi;
-import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
-import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 import org.agmas.noellesroles.roles.spring_trap.SpringTrapConstants;
@@ -31,14 +28,7 @@ public final class SpringTrapAxeCrosshair {
         if (context.mainHandStack().isOf(ModItems.BLOOD_AXE)) {
             boolean coolingDown = context.player().getItemCooldownManager().isCoolingDown(ModItems.BLOOD_AXE)
                     && !GameFunctions.isPlayerSpectatingOrCreative(context.player());
-            HitResult hitResult = ProjectileUtil.getCollision(
-                    context.player(),
-                    entity -> entity instanceof PlayerEntity target
-                            && GameFunctions.isPlayerAliveAndSurvival(target)
-                            && TargetVisibilityApi.canTargetPlayer(context.player(), target),
-                    SpringTrapConstants.BLOOD_AXE_TARGET_RANGE
-            );
-            boolean target = !coolingDown && hitResult instanceof EntityHitResult;
+            boolean target = !coolingDown && hasTarget(context.player(), SpringTrapConstants.BLOOD_AXE_TARGET_RANGE);
             float progress = context.player().isUsingItem() && context.player().getActiveItem().isOf(ModItems.BLOOD_AXE)
                     ? Math.min(1.0F, context.player().getItemUseTime() / (float) SpringTrapConstants.BLOOD_AXE_MIN_USE_TICKS)
                     : 1.0F - context.player().getItemCooldownManager().getCooldownProgress(ModItems.BLOOD_AXE, context.tickDelta());
@@ -47,17 +37,16 @@ public final class SpringTrapAxeCrosshair {
         }
 
         if (context.mainHandStack().isOf(ModItems.COLORFUL_AXE)) {
-            HitResult hitResult = ProjectileUtil.getCollision(
-                    context.player(),
-                    entity -> entity instanceof PlayerEntity target
-                            && GameFunctions.isPlayerAliveAndSurvival(target)
-                            && TargetVisibilityApi.canTargetPlayer(context.player(), target),
-                    SpringTrapConstants.COLORFUL_AXE_TARGET_RANGE
-            );
-            boolean target = hitResult instanceof EntityHitResult;
+            boolean target = hasTarget(context.player(), SpringTrapConstants.COLORFUL_AXE_TARGET_RANGE);
             CrosshairHudApi.renderBatProgressCrosshair(context, target, target, 1.0F);
             return CrosshairHudApi.Result.HANDLED;
         }
         return CrosshairHudApi.Result.PASS;
+    }
+
+    private static boolean hasTarget(PlayerEntity player, double range) {
+        // 显示和真实挥击使用相同的近战遮挡。更近的伪装目标可以命中，但准心不会显示为锁定。
+        return WeaponTargetingApi.isSameEntityTarget(WeaponTargetingApi.getVisibleAlivePlayerTarget(player, range),
+                WeaponTargetingApi.getAttackableAlivePlayerTarget(player, range));
     }
 }

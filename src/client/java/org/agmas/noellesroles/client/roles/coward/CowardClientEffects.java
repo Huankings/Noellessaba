@@ -2,6 +2,8 @@ package org.agmas.noellesroles.client.roles.coward;
 
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 
+import dev.doctor4t.wathe.api.combat.GunTargetContext;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -9,15 +11,11 @@ import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.RaycastContext;
 import org.agmas.noellesroles.roles.angel.AngelPlayerComponent;
 import org.agmas.noellesroles.roles.coward.CowardConstants;
 import org.agmas.noellesroles.roles.coward.CowardPlayerComponent;
@@ -145,7 +143,8 @@ public final class CowardClientEffects {
         return new CowardRevolverOffset(yawOffset, pitchOffset, positionOffset);
     }
 
-    public static @Nullable HitResult getOffsetRevolverTarget(@NotNull PlayerEntity user) {
+    public static @Nullable HitResult getOffsetRevolverTarget(@NotNull PlayerEntity user,
+                                                               @NotNull GunTargetContext.Purpose purpose) {
         if (!shouldApplyRevolverShake(user)) {
             return null;
         }
@@ -158,37 +157,15 @@ public final class CowardClientEffects {
         Vec3d direction = Vec3d.fromPolar(adjustedPitch, adjustedYaw).normalize();
         Vec3d end = start.add(direction.multiply(CowardConstants.REVOLVER_RAYCAST_DISTANCE));
 
-        HitResult blockHit = user.getWorld().raycast(new RaycastContext(
-                start,
-                end,
-                RaycastContext.ShapeType.COLLIDER,
-                RaycastContext.FluidHandling.NONE,
-                user
-        ));
-
-        double maxDistanceSquared = start.squaredDistanceTo(end);
-        if (blockHit.getType() != HitResult.Type.MISS) {
-            maxDistanceSquared = start.squaredDistanceTo(blockHit.getPos());
-        }
-
-        Box searchBox = user.getBoundingBox()
-                .stretch(direction.multiply(CowardConstants.REVOLVER_RAYCAST_DISTANCE))
-                .expand(1.0);
-        EntityHitResult entityHit = ProjectileUtil.raycast(
-                user,
-                start,
-                end,
-                searchBox,
+        // 抖动只改变起点和朝向，枪械的树叶规则和按用途查询的伪装权限仍由公共射线实现。
+        return WeaponTargetingApi.raycast(user, start, end, WeaponTargetingApi.BlockPolicy.FIREARM,
                 entity -> entity instanceof PlayerEntity player
+                        && !player.isSpectator()
                         && GameFunctions.isPlayerAliveAndSurvival(player)
-                        /*
-                         * 胆小鬼会把左轮射线改成“抖动后的射线”，不能只依赖 Wathe 默认左轮目标过滤。
-                         * 这里继续询问 TargetVisibilityApi，确保亡语杀手伪装尸体时不会被偏移射线锁定。
-                         */
-                        && TargetVisibilityApi.canTargetPlayer(user, player),
-                maxDistanceSquared
+                        && (purpose == GunTargetContext.Purpose.ATTACK
+                        ? TargetVisibilityApi.canAttackPlayer(user, player)
+                        : player.canHit() && TargetVisibilityApi.canTargetPlayer(user, player))
         );
-        return entityHit != null ? entityHit : blockHit;
     }
 
     private static boolean shouldApplySense(@Nullable PlayerEntity player) {

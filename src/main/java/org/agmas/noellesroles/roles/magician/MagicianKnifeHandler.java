@@ -6,7 +6,8 @@ import dev.doctor4t.wathe.api.combat.KnifeStabResult;
 import dev.doctor4t.wathe.api.combat.KnifeTargetContext;
 import dev.doctor4t.wathe.api.combat.KnifeTargetResult;
 import dev.doctor4t.wathe.game.GameConstants;
-import net.minecraft.entity.projectile.ProjectileUtil;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.entities.MagicianPlaybackEntity;
@@ -41,10 +42,15 @@ public final class MagicianKnifeHandler {
     }
 
     private static @NotNull KnifeTargetResult resolveTarget(@NotNull KnifeTargetContext context) {
-        HitResult playbackHit = ProjectileUtil.getCollision(
+        // 玩家刺击播放体也使用标准近战射线，这条规则与播放代理主动刺击的遮挡一致。
+        HitResult playbackHit = WeaponTargetingApi.raycast(
                 context.user(),
-                entity -> entity instanceof MagicianPlaybackEntity,
-                context.range()
+                context.range(),
+                WeaponTargetingApi.BlockPolicy.STANDARD,
+                entity -> entity instanceof MagicianPlaybackEntity
+                        && (context.purpose() == KnifeTargetContext.Purpose.ATTACK
+                        ? TargetVisibilityApi.canAttackEntity(context.user(), entity)
+                        : entity.canHit() && TargetVisibilityApi.canTargetEntity(context.user(), entity))
         );
         if (!(playbackHit instanceof EntityHitResult)) {
             return KnifeTargetResult.pass();

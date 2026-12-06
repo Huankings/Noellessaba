@@ -2,12 +2,12 @@ package org.agmas.noellesroles.item;
 
 import org.agmas.noellesroles.registry.NoellesEventIds;
 
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.item.RevolverItem;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.TooltipType;
@@ -106,15 +106,17 @@ public class SniperRifleItem extends Item {
     /**
      * 仅用于准心高亮的“可见目标”检测。
      *
-     * <p>这里刻意不做穿墙，因为用户只要求“没有穿墙时对准玩家才高亮”。</p>
+     * <p>高亮穿过草花和树叶，仍被实际墙面截断。狙击枪独立的服务端贯穿弹道仍在追忆者模块结算。</p>
      */
     public static HitResult getVisibleTarget(@NotNull PlayerEntity user) {
-        return ProjectileUtil.getCollision(
+        return WeaponTargetingApi.raycast(
                 user,
+                RemembererConstants.SNIPER_RANGE_BLOCKS,
+                WeaponTargetingApi.BlockPolicy.FIREARM,
                 entity -> entity instanceof PlayerEntity player
+                        && player.canHit()
                         && GameFunctions.isPlayerAliveAndSurvival(player)
-                        && TargetVisibilityApi.canTargetPlayer(user, player),
-                (float) RemembererConstants.SNIPER_RANGE_BLOCKS
+                        && TargetVisibilityApi.canTargetPlayer(user, player)
         );
     }
 

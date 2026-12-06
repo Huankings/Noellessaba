@@ -5,9 +5,9 @@ import dev.doctor4t.wathe.api.combat.KnifeStabContext;
 import dev.doctor4t.wathe.api.combat.KnifeStabResult;
 import dev.doctor4t.wathe.api.combat.KnifeTargetContext;
 import dev.doctor4t.wathe.api.combat.KnifeTargetResult;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.game.GameConstants;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
@@ -39,14 +39,16 @@ public final class ThiefAllayKnifeHandler {
     }
 
     private static @NotNull KnifeTargetResult resolveTarget(@NotNull KnifeTargetContext context) {
-        HitResult allayHit = ProjectileUtil.getCollision(
+        // 匕首命中悦灵时与默认玩家目标采用同一近战遮挡，树叶仍阻挡。
+        HitResult allayHit = WeaponTargetingApi.raycast(
                 context.user(),
+                context.range(),
+                WeaponTargetingApi.BlockPolicy.STANDARD,
                 entity -> entity instanceof ThiefAllayEntity allay
                         && allay.isOperationallyAlive()
                         && (context.purpose() == KnifeTargetContext.Purpose.ATTACK
                         ? TargetVisibilityApi.canAttackEntity(context.user(), allay)
-                        : TargetVisibilityApi.canTargetEntity(context.user(), allay)),
-                context.range()
+                        : allay.canHit() && TargetVisibilityApi.canTargetEntity(context.user(), allay))
         );
         if (!(allayHit instanceof EntityHitResult)) {
             return KnifeTargetResult.pass();

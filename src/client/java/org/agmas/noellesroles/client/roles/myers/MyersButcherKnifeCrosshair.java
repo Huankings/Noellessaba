@@ -1,12 +1,9 @@
 package org.agmas.noellesroles.client.roles.myers;
 
 import dev.doctor4t.wathe.api.client.gui.CrosshairHudApi;
-import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
-import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.hit.HitResult;
+import org.agmas.noellesroles.roles.myers.MyersTargeting;
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
@@ -25,12 +22,9 @@ public final class MyersButcherKnifeCrosshair {
         if (!context.mainHandStack().isOf(ModItems.BUTCHER_KNIFE)) return CrosshairHudApi.Result.PASS;
         boolean cooling = context.player().getItemCooldownManager().isCoolingDown(ModItems.BUTCHER_KNIFE)
                 && !GameFunctions.isPlayerSpectatingOrCreative(context.player());
-        HitResult hit = ProjectileUtil.getCollision(context.player(),
-                entity -> entity instanceof PlayerEntity target
-                        && GameFunctions.isPlayerAliveAndSurvival(target)
-                        && TargetVisibilityApi.canTargetPlayer(context.player(), target),
-                MyersConstants.BUTCHER_KNIFE_TARGET_RANGE);
-        boolean target = hit instanceof EntityHitResult;
+        // 准心和实际释放共用屠刀锥角及门体特例，预览仍只在两种权限命中同一目标时点亮。
+        PlayerEntity visible = MyersTargeting.findTarget(context.player(), MyersConstants.BUTCHER_KNIFE_TARGET_RANGE, true);
+        boolean target = visible != null && visible == MyersTargeting.findTarget(context.player(), MyersConstants.BUTCHER_KNIFE_TARGET_RANGE);
         float progress = context.player().isUsingItem() && context.player().getActiveItem().isOf(ModItems.BUTCHER_KNIFE)
                 ? Math.min(1.0F, context.player().getItemUseTime() / (float) MyersConstants.BUTCHER_KNIFE_MIN_CHARGE_TICKS)
                 : 1.0F - context.player().getItemCooldownManager().getCooldownProgress(ModItems.BUTCHER_KNIFE, context.tickDelta());

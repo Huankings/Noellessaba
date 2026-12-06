@@ -1,6 +1,7 @@
 package org.agmas.noellesroles.roles.vecna;
 
 import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.record.GameRecordManager;
@@ -42,7 +43,10 @@ public final class VecnaAbility {
     private static PlayerEntity resolveTarget(ServerPlayerEntity player, int clientTargetId) {
         if (clientTargetId >= 0 && player.getServerWorld().getEntityById(clientTargetId) instanceof PlayerEntity target
                 && target != player && GameFunctions.isPlayerAliveAndSurvival(target)
-                && target.squaredDistanceTo(player) <= VecnaConstants.MARK_RANGE_BLOCKS * VecnaConstants.MARK_RANGE_BLOCKS) {
+                && TargetVisibilityApi.canTargetPlayer(player, target)
+                // G 键标记使用标准能力遮挡，树叶和门墙不能被目标 id 绕开。
+                && WeaponTargetingApi.hasClearPathToTarget(player, target, VecnaConstants.MARK_RANGE_BLOCKS,
+                        WeaponTargetingApi.BlockPolicy.STANDARD)) {
             return target;
         }
         EntityHitResult hit = WeaponTargetingApi.getVisibleAlivePlayerTarget(player, VecnaConstants.MARK_RANGE_BLOCKS);

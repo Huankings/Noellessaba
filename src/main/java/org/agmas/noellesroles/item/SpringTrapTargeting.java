@@ -1,11 +1,8 @@
 package org.agmas.noellesroles.item;
 
-import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
-import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.hit.HitResult;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -18,16 +15,7 @@ public final class SpringTrapTargeting {
     }
 
     public static @Nullable EntityHitResult getPlayerTarget(PlayerEntity player, double range) {
-        HitResult hitResult = ProjectileUtil.getCollision(
-                player,
-                entity -> entity instanceof PlayerEntity target
-                        && GameFunctions.isPlayerAliveAndSurvival(target)
-                        && TargetVisibilityApi.canAttackPlayer(player, target),
-                range
-        );
-        return hitResult instanceof EntityHitResult entityHitResult
-                && entityHitResult.getEntity() instanceof PlayerEntity
-                ? entityHitResult
-                : null;
+        // 斧头挥击或蓄力松手都使用同一条近战攻击射线。
+        return WeaponTargetingApi.getAttackableAlivePlayerTarget(player, range);
     }
 }

@@ -21,7 +21,6 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import org.agmas.noellesroles.api.timekeeper.TimekeeperSnapshotApi;
 import org.agmas.noellesroles.registry.NoellesDeathReasons;
@@ -33,6 +32,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public final class PikachuAbility {
+    private static final double SPLASH_SURFACE_OFFSET = 0.001D;
+
     private PikachuAbility() {}
 
     public static boolean isLiving(PlayerEntity player) {
@@ -122,14 +123,28 @@ public final class PikachuAbility {
         return role != null && role.getFaction() != Faction.CIVILIAN && role.getFaction() != Faction.VIGILANTE;
     }
 
-    /** 两端都解析准心所见与可攻击权限。方块会截断直击射线，命中天空没有落点。 */
+    /** 客户端提示和服务端结算共用这条射线，优先尝试直击路径上的玩家。 */
     public static @Nullable LightningAim aim(PlayerEntity player) {
-        EntityHitResult hit = WeaponTargetingApi.getVisibleAlivePlayerTarget(player, PikachuConstants.ATTACK_RANGE);
-        if (hit != null && hit.getEntity() instanceof PlayerEntity target && isLiving(target)
-                && WeaponTargetingApi.isSameEntityTarget(hit,
-                        WeaponTargetingApi.getAttackableAlivePlayerTarget(player, PikachuConstants.ATTACK_RANGE))) {
+        Vec3d start = player.getEyePos();
+        Vec3d end = start.add(player.getRotationVec(1.0F).normalize().multiply(PikachuConstants.ATTACK_RANGE));
+        // 先比较直击候选，再查遮挡，才能把雷落在挡住玩家的实体表面，而不会落到它前面的草花轮廓。
+        EntityHitResult visible = WeaponTargetingApi.raycastEntities(player, start, end,
+                entity -> entity instanceof PlayerEntity candidate && !candidate.isSpectator() && isLiving(candidate)
+                        && candidate.canHit() && TargetVisibilityApi.canTargetPlayer(player, candidate));
+        EntityHitResult attackable = WeaponTargetingApi.raycastEntities(player, start, end,
+                entity -> entity instanceof PlayerEntity candidate && !candidate.isSpectator() && isLiving(candidate)
+                        && TargetVisibilityApi.canAttackPlayer(player, candidate));
+        if (WeaponTargetingApi.isSameEntityTarget(visible, attackable) && visible.getEntity() instanceof PlayerEntity target) {
+            // 闪电共用近战的实体形状规则。树叶、关门和台阶碰撞部分都能挡住闪电。
+            HitResult obstruction = WeaponTargetingApi.raycastBlockingBlock(player, start, visible.getPos(),
+                    WeaponTargetingApi.BlockPolicy.STANDARD);
+            if (obstruction.getType() == HitResult.Type.BLOCK) {
+                return new LightningAim(obstruction.getPos(), null);
+            }
             return new LightningAim(target.getPos(), target);
         }
+
+        // 没有可直击玩家时保留普通准心落点，命中天空不施放。
         HitResult block = player.raycast(PikachuConstants.ATTACK_RANGE, 1.0F, false);
         return block.getType() == HitResult.Type.BLOCK ? new LightningAim(block.getPos(), null) : null;
     }
@@ -138,9 +153,14 @@ public final class PikachuAbility {
         // 直击落在玩家脚下但只作用于选中者；地面命中才使用 0.7 格范围。
         if (aim.target() instanceof ServerPlayerEntity target) return List.of(target);
         double radius = PikachuConstants.ATTACK_SPLASH_RADIUS;
+        // 从落点往施法者侧退出表面一点点，溅射可命中同侧玩家，但不能绕过叶子或门命中另一侧。
+        Vec3d splashStart = aim.position().add(player.getEyePos().subtract(aim.position()).normalize()
+                .multiply(SPLASH_SURFACE_OFFSET));
         return player.getServerWorld().getPlayers(target -> target != player && isLiving(target)
                 && TargetVisibilityApi.canAttackPlayer(player, target)
-                && target.getBoundingBox().squaredMagnitude(aim.position()) <= radius * radius);
+                && target.getBoundingBox().squaredMagnitude(aim.position()) <= radius * radius
+                && WeaponTargetingApi.hasClearPathToTarget(player, splashStart, target,
+                        radius + SPLASH_SURFACE_OFFSET, WeaponTargetingApi.BlockPolicy.STANDARD));
     }
 
     private static void attack(ServerPlayerEntity player, LightningAim aim, List<ServerPlayerEntity> targets) {

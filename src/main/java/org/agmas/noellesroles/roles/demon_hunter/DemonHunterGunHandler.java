@@ -20,11 +20,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Hand;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.Box;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.RaycastContext;
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.entities.MagicianPlaybackEntity;
 import org.agmas.noellesroles.packet.role.demon_hunter.DemonHunterMuzzleS2C;
@@ -141,24 +136,9 @@ public final class DemonHunterGunHandler {
             return DemonHunterConstants.MISSED_SHOT_TARGET;
         }
 
-        // 沿服务器上的实体碰撞箱检查遮挡。移动目标可以偏离收到包时的准心，墙后的目标仍判打空。
-        Vec3d eye = shooter.getEyePos();
-        Box box = target.getBoundingBox().expand(target.getTargetingMargin());
-        Vec3d closest = new Vec3d(
-                MathHelper.clamp(eye.x, box.minX, box.maxX),
-                MathHelper.clamp(eye.y, box.minY, box.maxY),
-                MathHelper.clamp(eye.z, box.minZ, box.maxZ));
-        double rangeSquared = range * range + DemonHunterConstants.RAY_EPSILON;
-        return isClear(shooter, eye, closest, rangeSquared)
-                || isClear(shooter, eye, target.getEyePos(), rangeSquared)
-                || isClear(shooter, eye, box.getCenter(), rangeSquared)
+        // 两把枪的发包和服务端校验统一用 Wathe 枪械遮挡，继续容许移动目标偏离收包时的精确准心。
+        return WeaponTargetingApi.hasClearPathToTarget(shooter, target, range, WeaponTargetingApi.BlockPolicy.FIREARM)
                 ? targetId : DemonHunterConstants.MISSED_SHOT_TARGET;
-    }
-
-    private static boolean isClear(ServerPlayerEntity shooter, Vec3d from, Vec3d to, double rangeSquared) {
-        return from.squaredDistanceTo(to) <= rangeSquared
-                && shooter.getWorld().raycast(new RaycastContext(from, to, RaycastContext.ShapeType.OUTLINE,
-                RaycastContext.FluidHandling.NONE, shooter)).getType() == HitResult.Type.MISS;
     }
 
     private static void sendMuzzle(ServerPlayerEntity shooter, Hand hand) {

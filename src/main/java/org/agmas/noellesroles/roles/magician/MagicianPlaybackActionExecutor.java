@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.magician;
 
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerGrenadeComponent;
@@ -224,7 +226,7 @@ public final class MagicianPlaybackActionExecutor {
             );
             if (blockResult.isAccepted()) {
                 swingReplayHand(proxy, visibleEntity, hand);
-                if (!heldStack.isEmpty() && hand == Hand.MAIN_HAND && tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, heldStack, hitResult)) {
+                if (!heldStack.isEmpty() && hand == Hand.MAIN_HAND && tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, heldStack)) {
                     return;
                 }
                 return;
@@ -240,7 +242,7 @@ public final class MagicianPlaybackActionExecutor {
             return;
         }
 
-        if (hand == Hand.MAIN_HAND && tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, heldStack, hitResult)) {
+        if (hand == Hand.MAIN_HAND && tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, heldStack)) {
             return;
         }
 
@@ -332,17 +334,13 @@ public final class MagicianPlaybackActionExecutor {
                 && GameFunctions.isPlayerAliveAndSurvival(player)
                 && canPlaybackAttackPlayer(proxy, player);
 
-        /*
-         * Wathe 原版 KnifeItem.getKnifeTarget 使用 ProjectileUtil.getCollision。
-         * 这对真实玩家手感很好，但播放代理是每 tick 按录制轨迹硬同步，且允许穿墙，
-         * 宽松碰撞会把站在侧边的人也吸进命中结果。
-         *
-         * 这里先用更接近“准星线”的盒射线：只要玩家命中盒真的被这条线穿过才算命中。
-         */
+        // 皮套仍按录制位置播放。刺击射线单独采用 Wathe 近战遮挡，草花可过，树叶与门墙实形拦截。
+        Vec3d clearEnd = WeaponTargetingApi.raycastBlockingBlock(proxy, eyePos, endPos,
+                WeaponTargetingApi.BlockPolicy.STANDARD).getPos();
         EntityHitResult directHit = ProjectileUtil.raycast(
                 proxy,
                 eyePos,
-                endPos,
+                clearEnd,
                 searchBox,
                 entity -> {
                     if (!predicate.test(entity)) {
@@ -350,10 +348,10 @@ public final class MagicianPlaybackActionExecutor {
                     }
                     return entity.getBoundingBox()
                             .expand(entity.getTargetingMargin() + KNIFE_TARGET_BOX_EXPAND)
-                            .raycast(eyePos, endPos)
+                            .raycast(eyePos, clearEnd)
                             .isPresent();
                 },
-                MELEE_TARGET_RANGE * MELEE_TARGET_RANGE
+                eyePos.squaredDistanceTo(clearEnd)
         );
         if (directHit != null) {
             return directHit;
@@ -377,7 +375,10 @@ public final class MagicianPlaybackActionExecutor {
 
             Vec3d closestPoint = eyePos.add(look.multiply(projection));
             double sidewaysDistanceSquared = targetCenter.squaredDistanceTo(closestPoint);
-            if (sidewaysDistanceSquared > KNIFE_FALLBACK_MAX_SIDEWAYS * KNIFE_FALLBACK_MAX_SIDEWAYS) {
+            // 录制视角的横向容错也要检查真实目标盒的可达性，不能在直击被挡后绕过同一堵墙。
+            if (sidewaysDistanceSquared > KNIFE_FALLBACK_MAX_SIDEWAYS * KNIFE_FALLBACK_MAX_SIDEWAYS
+                    || !WeaponTargetingApi.hasClearPathToTarget(proxy, playerTarget, MELEE_TARGET_RANGE,
+                            WeaponTargetingApi.BlockPolicy.STANDARD)) {
                 continue;
             }
 
@@ -395,7 +396,7 @@ public final class MagicianPlaybackActionExecutor {
             @NotNull MagicianPlaybackFakePlayer proxy,
             @NotNull MagicianPlaybackEntity visibleEntity
     ) {
-        if (!tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, proxy.getMainHandStack(), getInteractionTarget(proxy, MELEE_TARGET_RANGE))) {
+        if (!tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, proxy.getMainHandStack())) {
             swingReplayHand(proxy, visibleEntity, Hand.MAIN_HAND);
         }
     }
@@ -404,7 +405,7 @@ public final class MagicianPlaybackActionExecutor {
             @NotNull MagicianPlaybackFakePlayer proxy,
             @NotNull MagicianPlaybackEntity visibleEntity
     ) {
-        HitResult hitResult = getInteractionTarget(proxy, MELEE_TARGET_RANGE);
+        HitResult hitResult = getKnifeEntityTarget(proxy);
         if (!(hitResult instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof PlayerEntity target)) {
             swingReplayHand(proxy, visibleEntity, Hand.MAIN_HAND);
             return;
@@ -561,18 +562,13 @@ public final class MagicianPlaybackActionExecutor {
                 && GameFunctions.isPlayerAliveAndSurvival(player)
                 && canPlaybackAttackPlayer(proxy, player);
 
-        /*
-         * Wathe 左轮的原逻辑是客户端用 ProjectileUtil.getCollision 算目标再发包。
-         * 魔术师播放没有真实客户端发包，只能在服务端用代理玩家补算。
-         *
-         * 之前直接调用 RevolverItem.getGunTarget(proxy) 时，fake player 的碰撞搜索会比较宽松：
-         * 有时准星前方的人没被命中，旁边的人反而被吸到。因此这里改成“枪械专用准星线”：
-         * 只有从眼睛沿录制视角射出的线真正穿过玩家命中盒，才算开枪命中。
-         */
+        // 普通枪械播放保留录制视角和较窄的命中盒，先沿同一条线裁掉枪械的第一处实体遮挡面。
+        Vec3d clearEnd = WeaponTargetingApi.raycastBlockingBlock(proxy, eyePos, endPos,
+                WeaponTargetingApi.BlockPolicy.FIREARM).getPos();
         EntityHitResult directHit = ProjectileUtil.raycast(
                 proxy,
                 eyePos,
-                endPos,
+                clearEnd,
                 searchBox,
                 entity -> {
                     if (!predicate.test(entity)) {
@@ -580,10 +576,10 @@ public final class MagicianPlaybackActionExecutor {
                     }
                     return entity.getBoundingBox()
                             .expand(entity.getTargetingMargin() + GUN_TARGET_BOX_EXPAND)
-                            .raycast(eyePos, endPos)
+                            .raycast(eyePos, clearEnd)
                             .isPresent();
                 },
-                range * range
+                eyePos.squaredDistanceTo(clearEnd)
         );
         if (directHit != null) {
             return directHit;
@@ -612,7 +608,9 @@ public final class MagicianPlaybackActionExecutor {
             double boxDistanceSquared = playerTarget.getBoundingBox()
                     .expand(GUN_CLOSE_FALLBACK_BOX_EXPAND)
                     .squaredMagnitude(closestPointOnShotLine);
-            if (boxDistanceSquared > GUN_TARGET_BOX_EXPAND * GUN_TARGET_BOX_EXPAND) {
+            // 极近距离容错沿用枪械遮挡，允许透过树叶，墙后候选不能经由兜底命中。
+            if (boxDistanceSquared > GUN_TARGET_BOX_EXPAND * GUN_TARGET_BOX_EXPAND
+                    || !WeaponTargetingApi.hasClearPathToTarget(proxy, playerTarget, range, WeaponTargetingApi.BlockPolicy.FIREARM)) {
                 continue;
             }
 
@@ -629,10 +627,14 @@ public final class MagicianPlaybackActionExecutor {
             @NotNull ServerPlayerEntity magician,
             @NotNull MagicianPlaybackFakePlayer proxy,
             @NotNull MagicianPlaybackEntity visibleEntity,
-            @NotNull ItemStack heldStack,
-            @Nullable HitResult hitResult
+            @NotNull ItemStack heldStack
     ) {
-        if (!heldStack.isOf(ModItems.BAYONET) || !(hitResult instanceof EntityHitResult entityHitResult)) {
+        if (!heldStack.isOf(ModItems.BAYONET)) {
+            return false;
+        }
+        // 复刻刺刀和匕首共用代理近战选人，方块交互的准心轮廓不参与刺杀。
+        EntityHitResult entityHitResult = getKnifeEntityTarget(proxy);
+        if (entityHitResult == null) {
             return false;
         }
         if (!(entityHitResult.getEntity() instanceof PlayerEntity target)
@@ -640,7 +642,7 @@ public final class MagicianPlaybackActionExecutor {
                 || !canPlaybackAttackPlayer(proxy, target)) {
             return false;
         }
-        if (proxy.getItemCooldownManager().isCoolingDown(ModItems.BAYONET) || target.distanceTo(proxy) > MELEE_TARGET_RANGE) {
+        if (proxy.getItemCooldownManager().isCoolingDown(ModItems.BAYONET)) {
             return false;
         }
 
@@ -690,7 +692,7 @@ public final class MagicianPlaybackActionExecutor {
          * 对空手按钮、未上锁门、床这类交互来说，关键就是不能因为 heldStack 为空提前退出。
          */
         if (!heldStack.isEmpty() && hand == Hand.MAIN_HAND) {
-            tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, heldStack, blockHitResult);
+            tryHandleBayonetStabAfterUse(magician, proxy, visibleEntity, heldStack);
         }
         return true;
     }

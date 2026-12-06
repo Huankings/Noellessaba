@@ -2,10 +2,13 @@ package org.agmas.noellesroles.roles.myers;
 
 import dev.doctor4t.wathe.block.DoorPartBlock;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.api.door.DoorCollisionApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.block_entity.DoorBlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperPlayerComponent;
@@ -21,6 +24,10 @@ public final class MyersTargeting {
      * 客户端只用于表现，真正目标必须在服务端再次通过该方法确认。
      */
     public static @Nullable PlayerEntity findTarget(PlayerEntity viewer, double range) {
+        return findTarget(viewer, range, false);
+    }
+
+    public static @Nullable PlayerEntity findTarget(PlayerEntity viewer, double range, boolean visible) {
         Vec3d start = viewer.getEyePos();
         Vec3d direction = viewer.getRotationVector().normalize();
         PlayerEntity best = null;
@@ -30,7 +37,8 @@ public final class MyersTargeting {
             if (target == viewer
                     || !GameFunctions.isPlayerAliveAndSurvival(target)
                     || TimekeeperPlayerComponent.KEY.get(target).isInTimeRift()
-                    || !TargetVisibilityApi.canAttackPlayer(viewer, target)) {
+                    || !(visible ? target.canHit() && TargetVisibilityApi.canTargetPlayer(viewer, target)
+                    : TargetVisibilityApi.canAttackPlayer(viewer, target))) {
                 continue;
             }
 
@@ -41,7 +49,11 @@ public final class MyersTargeting {
                 continue;
             }
             double dot = direction.dotProduct(offset.normalize());
-            if (dot < MyersConstants.BUTCHER_KNIFE_TARGET_DOT_MIN || !hasLineOfSight(viewer.getWorld(), start, targetPoint)) {
+            // 屠刀保留自己的锥形判定与 Wathe 门穿透；其它遮挡物按实际碰撞形状检测。
+            if (dot < MyersConstants.BUTCHER_KNIFE_TARGET_DOT_MIN
+                    || WeaponTargetingApi.raycastBlockingBlock(viewer, start, targetPoint,
+                            WeaponTargetingApi.BlockPolicy.STANDARD, state -> DoorCollisionApi.getDoorType(state) != null)
+                    .getType() != HitResult.Type.MISS) {
                 continue;
             }
             if (distance < bestDistance) {

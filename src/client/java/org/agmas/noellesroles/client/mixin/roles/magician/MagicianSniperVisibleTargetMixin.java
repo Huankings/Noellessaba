@@ -1,9 +1,9 @@
 package org.agmas.noellesroles.client.mixin.roles.magician;
 
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.entities.MagicianPlaybackEntity;
@@ -23,13 +23,16 @@ public abstract class MagicianSniperVisibleTargetMixin {
 
     @Inject(method = "getVisibleTarget", at = @At("HEAD"), cancellable = true)
     private static void noellesroles$allowPlaybackTarget(@NotNull PlayerEntity user, CallbackInfoReturnable<HitResult> cir) {
-        HitResult hitResult = ProjectileUtil.getCollision(
+        // 狙击准星的播放体候选与玩家候选走同一条枪械预览射线，避免树叶改变实体优先级。
+        HitResult hitResult = WeaponTargetingApi.raycast(
                 user,
-                entity -> (entity instanceof PlayerEntity player
+                RemembererConstants.SNIPER_RANGE_BLOCKS,
+                WeaponTargetingApi.BlockPolicy.FIREARM,
+                entity -> entity.canHit() && TargetVisibilityApi.canTargetEntity(user, entity)
+                        && ((entity instanceof PlayerEntity player
                         && GameFunctions.isPlayerAliveAndSurvival(player)
                         && TargetVisibilityApi.canTargetPlayer(user, player))
-                        || entity instanceof MagicianPlaybackEntity,
-                (float) RemembererConstants.SNIPER_RANGE_BLOCKS
+                        || entity instanceof MagicianPlaybackEntity)
         );
 
         if (hitResult instanceof EntityHitResult entityHitResult && entityHitResult.getEntity() instanceof MagicianPlaybackEntity) {

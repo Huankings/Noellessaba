@@ -2,7 +2,6 @@ package org.agmas.noellesroles.client.input;
 
 import dev.doctor4t.wathe.api.client.input.ClientInputApi;
 import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
-import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -10,7 +9,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.EntityHitResult;
-import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.client.roles.spiritualist.SpiritualistClientController;
 import org.agmas.noellesroles.client.roles.timekeeper.TimekeeperRewindInputLock;
@@ -20,7 +18,7 @@ import org.agmas.noellesroles.packet.item.ColorfulAxeAttackC2SPacket;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 import org.agmas.noellesroles.roles.spring_trap.SpringTrapConstants;
 
-/** Noelles 自定义左键武器在 TARGET 隐藏、ATTACK 允许时的最终动作接管。 */
+/** 原版准心被草花轮廓或伪装挡住时，补发 Noelles 左键武器的真实近战命中。 */
 public final class NoellesWeaponActionRules {
     private static final int PRIORITY = 4000;
 
@@ -34,7 +32,7 @@ public final class NoellesWeaponActionRules {
             }
 
             ClientPlayerEntity localPlayer = context.client().player;
-            if (localPlayer == null || !GameFunctions.isPlayerAliveAndSurvival(localPlayer)
+            if (localPlayer == null || context.client().attackCooldown > 0 || !GameFunctions.isPlayerAliveAndSurvival(localPlayer)
                     || SpiritualistClientController.isProjectionActive()
                     || SpiritualistClientController.isPossessionViewActive()
                     || TimekeeperRewindInputLock.isInputLocked(context.client())) {
@@ -54,14 +52,16 @@ public final class NoellesWeaponActionRules {
             }
 
             EntityHitResult hitResult = WeaponTargetingApi.getAttackableAlivePlayerTarget(localPlayer, range);
+            var vanillaTarget = context.client().crosshairTarget;
             if (hitResult == null || !(hitResult.getEntity() instanceof PlayerEntity target)
-                    || TargetVisibilityApi.canTargetPlayer(localPlayer, target)
-                    || !isEntityHitBeforeBlockingBlock(localPlayer, hitResult, range)) {
+                    || WeaponTargetingApi.isSameEntityTarget(vanillaTarget, hitResult)
+                    || (vanillaTarget instanceof EntityHitResult vanillaHit && !(vanillaHit.getEntity() instanceof PlayerEntity)
+                    && localPlayer.getEyePos().squaredDistanceTo(vanillaHit.getPos()) <= localPlayer.getEyePos().squaredDistanceTo(hitResult.getPos()))) {
                 return ClientInputApi.ActionResult.pass();
             }
 
             /*
-             * 这里只补发三种自定义左键包。服务端仍会重新验证物品、距离、存活与 ATTACK 权限；
+             * 公共近战射线已按碰撞形状截断，不重复检查草花的原版选取轮廓。服务端重新验证距离、遮挡和物品；
              * 返回 handled(true) 会阻止原版 doAttack 重复处理，同时保留“本次点击已成功处理”的返回值。
              */
             if (stack.isOf(ModItems.BAYONET)) {
@@ -76,17 +76,4 @@ public final class NoellesWeaponActionRules {
         });
     }
 
-    private static boolean isEntityHitBeforeBlockingBlock(
-            ClientPlayerEntity player,
-            EntityHitResult entityHit,
-            double range
-    ) {
-        HitResult blockHit = player.raycast(range, 1.0F, false);
-        if (blockHit == null || blockHit.getType() == HitResult.Type.MISS) {
-            return true;
-        }
-        double entityDistanceSquared = player.getEyePos().squaredDistanceTo(entityHit.getPos());
-        double blockDistanceSquared = player.getEyePos().squaredDistanceTo(blockHit.getPos());
-        return entityDistanceSquared <= blockDistanceSquared + 1.0E-4D;
-    }
 }

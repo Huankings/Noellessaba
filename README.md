@@ -658,11 +658,14 @@ boolean ready = WeaponTargetingApi.isSameEntityTarget(visibleTarget, attackTarge
 HitResult gunTarget =
         WeaponTargetingApi.resolveAttackableGunTarget(player, stack, range);
 
-// 服务端收到目标 id 后，按眼睛到目标可瞄准碰撞箱的最近距离复核。
-boolean inRange = WeaponTargetingApi.isWithinTargetingRange(player, target, range);
+// 服务端独立命中包按目标碰撞箱复核距离，并用近战规则检查遮挡。
+boolean reachable = WeaponTargetingApi.hasClearPathToTarget(
+        player, target, range, WeaponTargetingApi.BlockPolicy.STANDARD);
 ```
 
-枪械准心对应使用 `resolveVisibleGunTarget(player, stack, range)`，真实发包对应使用 `resolveAttackableGunTarget(player, stack, range)`。枪械 `stack` 应使用当前 `use()` / `onStoppedUsing()` 收到的手持物品，避免副手物品误读主手状态。客户端只负责准备目标实体 id，服务端仍要重新校验目标类型、职业、存活、冷却、距离和 `TargetVisibilityApi.canAttackPlayer(...)`。服务端距离不能使用 `Entity#distanceTo(...)` 对照客户端射线：射线命中的是目标碰撞箱表面，而 `distanceTo` 比较实体位置点，会让极限距离准心先变化却无法命中。猎刀普通发包和灵术师附身代用路径都必须调用 `isWithinTargetingRange(...)`。
+草花等无碰撞植被可穿过。台阶、栏杆和玻璃板等按射线实际交点遮挡。枪械准心用 `resolveVisibleGunTarget(...)`，开火用 `resolveAttackableGunTarget(...)`，服务端用 `GunShotContext.hasValidGeometry(...)` 支持同样的枪械树叶规则。副手枪使用实际开火手的物品。近战、吹矢和闪电使用 `STANDARD`，树叶会拦截。实体权限、职业、主手、存活和冷却由各自的服务端入口复核。
+
+魔术师播放代理的普通枪击、匕首和刺刀按对应遮挡规则限制直接命中及近距离容错。追忆者狙击弹道维持原有贯穿，准心高亮可经树叶。迈尔斯屠刀保留 Wathe 门的穿透特例。皮卡丘用同一条准心与服务端射线解析 30 格直击，直击落到挡住目标的表面时，0.7 格溅射也会检查遮挡。寻觅仍会发光，本次本地改动的点燃时长为零。
 
 NoellesRoles 猎刀使用 `UseAction.SPEAR` 表现举刀与收刀，成功击杀玩家或悦灵后只保留刺中声音，不再追加 `swingHand(...)`。灵术师附身代用 Wathe 匕首或 Noelles 猎刀也遵循同一表现规则；其它左键近战、击退和平底锅动画不受影响。
 

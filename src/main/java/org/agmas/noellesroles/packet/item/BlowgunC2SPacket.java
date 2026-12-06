@@ -4,6 +4,7 @@ import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
 import dev.doctor4t.wathe.game.GameConstants;
@@ -55,7 +56,9 @@ public record BlowgunC2SPacket(int target) implements CustomPayload {
         public void receive(@NotNull BlowgunC2SPacket payload, ServerPlayNetworking.@NotNull Context context) {
             ServerPlayerEntity player = context.player();
             if (!(player.getServerWorld().getEntityById(payload.target()) instanceof PlayerEntity target)
-                    || target.distanceTo(player) > DrugmakerConstants.BLOWGUN_TARGET_RANGE
+                    // 服务端按瞄准盒复核距离和遮挡，草花允许通过，树叶按普通武器处理。
+                    || !WeaponTargetingApi.hasClearPathToTarget(player, target,
+                            DrugmakerConstants.BLOWGUN_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)
                     /*
                      * 客户端准心已经会跳过不可选中的玩家，服务端仍要用 TargetVisibilityApi 做兜底。
                      * 这样尸体伪装这类“不能被当作活人目标”的状态不会被伪造发包绕过。

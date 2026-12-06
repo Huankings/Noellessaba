@@ -25,7 +25,7 @@ public final class CowardGunTargetHandler {
                     if (!context.stack().isOf(WatheItems.REVOLVER)) {
                         return GunTargetResult.pass();
                     }
-                    HitResult offsetTarget = CowardClientEffects.getOffsetRevolverTarget(context.user());
+                    HitResult offsetTarget = CowardClientEffects.getOffsetRevolverTarget(context.user(), context.purpose());
                     return offsetTarget == null
                             ? GunTargetResult.pass()
                             : GunTargetResult.target(offsetTarget);

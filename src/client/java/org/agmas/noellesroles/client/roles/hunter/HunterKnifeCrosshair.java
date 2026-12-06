@@ -7,8 +7,8 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.player.ItemCooldownManager;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.ModItems;
+import org.agmas.noellesroles.item.HuntingKnifeItem;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
-import org.agmas.noellesroles.roles.hunter.HunterConstants;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -40,14 +40,8 @@ public final class HunterKnifeCrosshair {
          * 只有两条语义命中同一实体才点亮准心，避免目标可见但处于不可攻击状态时
          * 给玩家错误的“已经锁定”反馈。
          */
-        HitResult visibleTarget = WeaponTargetingApi.getVisibleAlivePlayerTarget(
-                player,
-                HunterConstants.HUNTING_KNIFE_TARGET_RANGE
-        );
-        HitResult attackTarget = WeaponTargetingApi.getAttackableAlivePlayerTarget(
-                player,
-                HunterConstants.HUNTING_KNIFE_TARGET_RANGE
-        );
+        HitResult visibleTarget = HuntingKnifeItem.getTarget(player, false);
+        HitResult attackTarget = HuntingKnifeItem.getTarget(player, true);
         /*
          * 与物品 use()/服务端命中保持一致：创造/旁观语义玩家调试猎刀时忽略冷却。
          * 否则即使右键不被拦截，准星仍会因为客户端冷却显示成不可命中状态。

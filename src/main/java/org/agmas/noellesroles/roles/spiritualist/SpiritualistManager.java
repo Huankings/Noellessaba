@@ -8,6 +8,7 @@ import dev.doctor4t.wathe.api.combat.GunShotApi;
 import dev.doctor4t.wathe.api.combat.KnifeStabContext;
 import dev.doctor4t.wathe.api.combat.RevolverPenaltyContext;
 import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
+import dev.doctor4t.wathe.api.combat.BatAttackApi;
 import dev.doctor4t.wathe.api.psycho.PsychoModeApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -486,7 +487,7 @@ public final class SpiritualistManager {
             @NotNull ServerPlayerEntity host,
             @NotNull SpiritualistPlayerComponent component
     ) {
-        HitResult hitResult = getPossessionCrosshairHit(
+        HitResult vanillaHit = getPossessionCrosshairHit(
                 host,
                 entity -> entity.canHit()
                         && entity != host
@@ -496,6 +497,18 @@ public final class SpiritualistManager {
                         && (!(entity instanceof PlayerEntity target)
                         || TargetVisibilityApi.canAttackPlayer(host, target))
         );
+        HitResult hitResult = vanillaHit;
+        ItemStack weapon = host.getMainHandStack();
+        EntityHitResult weaponHit = null;
+        if (BatAttackApi.isBatWeapon(host, weapon)) {
+            weaponHit = BatAttackApi.getAttackTarget(host, vanillaHit);
+        } else if (weapon.isOf(ModItems.BAYONET)) {
+            weaponHit = WeaponTargetingApi.getAttackableAlivePlayerTarget(host, GameConstants.KNIFE_TARGET_RANGE);
+        }
+        if (weaponHit != null) {
+            // 附身时由服务端代做武器选人。普通交互和持续挖掘仍使用原来的方块准心。
+            hitResult = weaponHit;
+        }
         boolean attacking = component.possessionAttacking;
 
         if (attacking && hitResult instanceof EntityHitResult entityHitResult && entityHitResult.getEntity().canHit()) {
@@ -759,7 +772,7 @@ public final class SpiritualistManager {
             return itemResult;
         }
 
-        tryHandlePossessionClientOnlyItemEffects(host, heldStack, hand, hitResult);
+        tryHandlePossessionClientOnlyItemEffects(host, heldStack, hand);
         if (!shouldSkipAcceptedItemSwing(heldStack)) {
             host.swingHand(hand);
         }
@@ -783,14 +796,13 @@ public final class SpiritualistManager {
     private static void tryHandlePossessionClientOnlyItemEffects(
             @NotNull ServerPlayerEntity host,
             @NotNull ItemStack heldStack,
-            @NotNull Hand hand,
-            @Nullable HitResult hitResult
+            @NotNull Hand hand
     ) {
         if (hand != Hand.MAIN_HAND) {
             return;
         }
 
-        if (tryHandleBayonetStabAfterUse(host, heldStack, hitResult)) {
+        if (tryHandleBayonetStabAfterUse(host, heldStack)) {
             return;
         }
 
@@ -902,8 +914,8 @@ public final class SpiritualistManager {
                 ? DerringerItem.getGunAttackTarget(host, heldStack)
                 : RevolverItem.getGunAttackTarget(host, heldStack);
 
-        if (collision instanceof EntityHitResult entityHitResult && entityHitResult.getEntity() instanceof PlayerEntity target
-                && target.distanceTo(host) < 65.0f) {
+        // 实际枪械射线已用宿主当前眼位限制距离和遮挡，命中后按原误伤及枪械规则结算。
+        if (collision instanceof EntityHitResult entityHitResult && entityHitResult.getEntity() instanceof PlayerEntity target) {
             GameWorldComponent game = GameWorldComponent.KEY.get(host.getWorld());
             boolean innocentTarget = isRevolverTargetConsideredInnocent(game, target);
             boolean backfire = false;
@@ -1012,10 +1024,10 @@ public final class SpiritualistManager {
      */
     private static boolean tryHandleBayonetStabAfterUse(
             @NotNull ServerPlayerEntity host,
-            @NotNull ItemStack heldStack,
-            @Nullable HitResult hitResult
+            @NotNull ItemStack heldStack
     ) {
-        if (!heldStack.isOf(ModItems.BAYONET) || !(hitResult instanceof EntityHitResult entityHitResult)) {
+        if (!heldStack.isOf(ModItems.BAYONET)
+                || !(KnifeItem.getKnifeAttackTarget(host, heldStack) instanceof EntityHitResult entityHitResult)) {
             return false;
         }
         if (!(entityHitResult.getEntity() instanceof PlayerEntity target)
@@ -1026,7 +1038,7 @@ public final class SpiritualistManager {
                 || !TargetVisibilityApi.canAttackPlayer(host, target)) {
             return false;
         }
-        if (host.getItemCooldownManager().isCoolingDown(ModItems.BAYONET) || target.distanceTo(host) > POSSESSION_MELEE_TARGET_RANGE) {
+        if (host.getItemCooldownManager().isCoolingDown(ModItems.BAYONET)) {
             return false;
         }
 
@@ -1062,7 +1074,8 @@ public final class SpiritualistManager {
         }
         if (!BayonetKnockbackHandler.canKnockback(host, target)
                 || !TargetVisibilityApi.canAttackPlayer(host, target)
-                || target.distanceTo(host) > POSSESSION_MELEE_TARGET_RANGE) {
+                || !WeaponTargetingApi.hasClearPathToTarget(host, target, GameConstants.KNIFE_TARGET_RANGE,
+                        WeaponTargetingApi.BlockPolicy.STANDARD)) {
             return false;
         }
 
@@ -1086,25 +1099,11 @@ public final class SpiritualistManager {
             return;
         }
 
-        HitResult collision = ProjectileUtil.getCollision(
-                host,
-                entity -> entity instanceof PlayerEntity player
-                        && GameFunctions.isPlayerAliveAndSurvival(player)
-                        /*
-                         * 附身状态下没有宿主客户端帮忙发目标包，服务端会代替宿主重新射线。
-                         * 这里使用 ATTACK 语义，保证真正拒绝攻击的隐藏状态仍会被拦下；
-                         * 但只隐藏准心的尸体伪装不会被误当成免疫目标。
-                         */
-                        && TargetVisibilityApi.canAttackPlayer(host, player),
-                POSSESSION_BLOWGUN_TARGET_RANGE
-        );
+        // 吹矢与正常玩家一样使用非枪械射线，树叶继续遮挡。
+        HitResult collision = WeaponTargetingApi.getAttackableAlivePlayerTarget(host, POSSESSION_BLOWGUN_TARGET_RANGE);
         if (!(collision instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof PlayerEntity target)) {
             return;
         }
-        if (target.distanceTo(host) > POSSESSION_BLOWGUN_TARGET_RANGE) {
-            return;
-        }
-
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(host.getWorld());
         ItemStack replayStack = heldStack.copy();
         replayStack.setCount(1);
@@ -1196,13 +1195,8 @@ public final class SpiritualistManager {
          * 附身状态下真正按键的是灵术师客户端，宿主客户端不会帮宿主发包；
          * 所以这里在服务端用宿主当前朝向重新做一次命中判定，补回等价的猎刀结算。
          */
-        HitResult collision = ProjectileUtil.getCollision(
-                host,
-                entity -> entity instanceof PlayerEntity player
-                        && GameFunctions.isPlayerAliveAndSurvival(player)
-                        && TargetVisibilityApi.canAttackPlayer(host, player),
-                HunterConstants.HUNTING_KNIFE_TARGET_RANGE
-        );
+        // 附身代打按松手武器的近战射线和服务端眼位选人，共用普通玩家的实形遮挡。
+        HitResult collision = WeaponTargetingApi.getAttackableAlivePlayerTarget(host, HunterConstants.HUNTING_KNIFE_TARGET_RANGE);
         if (!(collision instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof PlayerEntity target)) {
             return;
         }
@@ -1252,20 +1246,11 @@ public final class SpiritualistManager {
             return;
         }
 
-        HitResult collision = ProjectileUtil.getCollision(
-                host,
-                entity -> entity instanceof PlayerEntity player
-                        && GameFunctions.isPlayerAliveAndSurvival(player)
-                        && TargetVisibilityApi.canAttackPlayer(host, player),
-                CookConstants.PAN_TARGET_RANGE
-        );
+        // 附身代打按松手武器的近战射线和服务端眼位选人，共用普通玩家的实形遮挡。
+        HitResult collision = WeaponTargetingApi.getAttackableAlivePlayerTarget(host, CookConstants.PAN_TARGET_RANGE);
         if (!(collision instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof PlayerEntity target)) {
             return;
         }
-        if (target.distanceTo(host) > CookConstants.PAN_TARGET_RANGE) {
-            return;
-        }
-
         StunnedPlayerComponent.KEY.get(target).stun(CookConstants.PAN_STUN_TICKS, NoellesEventIds.PAN_STUN_END_EVENT);
         if (target instanceof ServerPlayerEntity serverTarget) {
             GameRecordManager.recordItemHit(host, releasedStack, serverTarget, null);
@@ -1285,20 +1270,11 @@ public final class SpiritualistManager {
             return;
         }
 
-        HitResult collision = ProjectileUtil.getCollision(
-                host,
-                entity -> entity instanceof PlayerEntity player
-                        && GameFunctions.isPlayerAliveAndSurvival(player)
-                        && TargetVisibilityApi.canAttackPlayer(host, player),
-                POSSESSION_MELEE_TARGET_RANGE
-        );
+        // 附身代打按松手武器的近战射线和服务端眼位选人，共用普通玩家的实形遮挡。
+        HitResult collision = WeaponTargetingApi.getAttackableAlivePlayerTarget(host, POSSESSION_MELEE_TARGET_RANGE);
         if (!(collision instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof PlayerEntity target)) {
             return;
         }
-        if (target.distanceTo(host) > POSSESSION_MELEE_TARGET_RANGE) {
-            return;
-        }
-
         if (target instanceof ServerPlayerEntity serverTarget) {
             GameRecordManager.recordItemHit(
                     host,
@@ -1326,20 +1302,11 @@ public final class SpiritualistManager {
             return;
         }
 
-        HitResult collision = ProjectileUtil.getCollision(
-                host,
-                entity -> entity instanceof PlayerEntity player
-                        && GameFunctions.isPlayerAliveAndSurvival(player)
-                        && TargetVisibilityApi.canAttackPlayer(host, player),
-                POSSESSION_MELEE_TARGET_RANGE
-        );
+        // 附身代打按松手武器的近战射线和服务端眼位选人，共用普通玩家的实形遮挡。
+        HitResult collision = WeaponTargetingApi.getAttackableAlivePlayerTarget(host, POSSESSION_MELEE_TARGET_RANGE);
         if (!(collision instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof PlayerEntity target)) {
             return;
         }
-        if (target.distanceTo(host) > POSSESSION_MELEE_TARGET_RANGE) {
-            return;
-        }
-
         setKinsPlayerStunTicks(target, POSSESSION_PAN_STUN_TICKS, KINSWATHE_PAN_STUN_END_ID);
         if (target instanceof ServerPlayerEntity serverTarget) {
             GameRecordManager.recordItemHit(host, releasedStack, serverTarget, null);

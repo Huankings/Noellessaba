@@ -2,6 +2,7 @@ package org.agmas.noellesroles.client.roles.drugmaker;
 
 import dev.doctor4t.wathe.api.client.gui.CrosshairHudApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.ItemCooldownManager;
 import net.minecraft.entity.player.PlayerEntity;
@@ -40,7 +41,11 @@ public final class DrugmakerCrosshair {
         boolean ignoresCooldown = GameFunctions.isPlayerSpectatingOrCreative(player);
         ItemCooldownManager manager = player.getItemCooldownManager();
         if (context.mainHandStack().isOf(ModItems.BLOWGUN)) {
-            boolean target = hasTarget(player, DrugmakerConstants.BLOWGUN_TARGET_RANGE)
+            // 吹矢使用普通攻击射线；树叶和实体遮挡的结果与服务端吹矢包一致。
+            double range = DrugmakerConstants.BLOWGUN_TARGET_RANGE;
+            boolean target = WeaponTargetingApi.isSameEntityTarget(
+                    WeaponTargetingApi.getVisibleAlivePlayerTarget(player, range),
+                    WeaponTargetingApi.getAttackableAlivePlayerTarget(player, range))
                     && (ignoresCooldown || !manager.isCoolingDown(context.mainHandStack().getItem()));
             CrosshairHudApi.renderStandardCrosshair(context, target);
         } else {

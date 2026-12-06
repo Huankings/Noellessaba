@@ -1,12 +1,8 @@
 package org.agmas.noellesroles.client.roles.cook;
 
 import dev.doctor4t.wathe.api.client.gui.CrosshairHudApi;
-import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
-import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ProjectileUtil;
-import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.hit.HitResult;
 import org.agmas.noellesroles.ModItems;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
@@ -34,15 +30,12 @@ public final class CookPanCrosshair {
         }
 
         ClientPlayerEntity player = context.player();
-        HitResult hitResult = ProjectileUtil.getCollision(
-                player,
-                entity -> entity instanceof PlayerEntity targetPlayer
-                        && GameFunctions.isPlayerAliveAndSurvival(targetPlayer)
-                        && TargetVisibilityApi.canTargetPlayer(player, targetPlayer),
-                CookConstants.PAN_TARGET_RANGE
-        );
+        // 平底锅准心与松手发包共用近战遮挡；预览与攻击目标一致才点亮。
+        double range = CookConstants.PAN_TARGET_RANGE;
+        HitResult visibleTarget = WeaponTargetingApi.getVisibleAlivePlayerTarget(player, range);
+        HitResult attackTarget = WeaponTargetingApi.getAttackableAlivePlayerTarget(player, range);
         boolean target = !player.getItemCooldownManager().isCoolingDown(ModItems.PAN)
-                && hitResult instanceof EntityHitResult;
+                && WeaponTargetingApi.isSameEntityTarget(visibleTarget, attackTarget);
 
         float chargeProgress = 0.0F;
         if (player.isUsingItem() && player.getActiveItem().isOf(ModItems.PAN)) {

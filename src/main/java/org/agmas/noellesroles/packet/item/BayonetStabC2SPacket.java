@@ -3,6 +3,7 @@ package org.agmas.noellesroles.packet.item;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.record.GameRecordManager;
@@ -56,9 +57,13 @@ public record BayonetStabC2SPacket(int target) implements CustomPayload {
                 return;
             }
             net.minecraft.entity.Entity rawTarget = player.getServerWorld().getEntityById(payload.target());
+            // 刺刀与 Wathe 匕首使用相同的近战距离及遮挡；悦灵和玩家先过几何校验再结算。
+            if (rawTarget == null || !WeaponTargetingApi.hasClearPathToTarget(player, rawTarget,
+                    GameConstants.KNIFE_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)) {
+                return;
+            }
             if (rawTarget instanceof ThiefAllayEntity allay) {
                 if (allay.isOperationallyAlive()
-                        && allay.distanceTo(player) <= 3.0F
                         && TargetVisibilityApi.canAttackEntity(player, allay)) {
                     player.swingHand(Hand.MAIN_HAND, true);
                     allay.killByWeapon(player, player.getMainHandStack().copy(), GameConstants.DeathReasons.KNIFE);
@@ -82,10 +87,6 @@ public record BayonetStabC2SPacket(int target) implements CustomPayload {
             if (!TargetVisibilityApi.canAttackPlayer(player, target)) {
                 return;
             }
-            if (target.distanceTo(player) > 3.0F) {
-                return;
-            }
-
             if (target instanceof ServerPlayerEntity serverTarget) {
                 GameRecordManager.recordItemHit(
                         player,

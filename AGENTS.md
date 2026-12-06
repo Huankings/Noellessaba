@@ -557,9 +557,12 @@ NoellesRoles 的网络优化以“状态变化才同步、收件人尽量收窄�
 - 枪械准心使用 `WeaponTargetingApi.resolveVisibleGunTarget(player, stack, range)`。
 - 枪械真实发包使用 `WeaponTargetingApi.resolveAttackableGunTarget(player, stack, range)`。
 - 只有 `WeaponTargetingApi.isSameEntityTarget(visibleTarget, attackTarget)` 为真时，准心才应显示“当前可以命中”。
-- 服务端收到目标 id 后使用 `WeaponTargetingApi.isWithinTargetingRange(source, target, range)` 按眼睛到目标可瞄准碰撞箱最近点复核；禁止再用 `Entity#distanceTo(...)` 对照客户端射线距离。
+- 服务端收到目标 id 后复核扩张碰撞箱距离、遮挡和攻击权限。普通枪及悦灵、播放体可用 `GunShotContext.hasValidGeometry(...)`；独立近战或能力包用 `WeaponTargetingApi.hasClearPathToTarget(..., STANDARD)`。
 
-这些入口已经分别处理 `TARGET` 和 `ATTACK` 语义，并且枪械入口会继续经过 Wathe `GunShotApi` 的目标覆写链。尸体伪装可以隐藏准心变化，但不会因为隐藏 `TARGET` 而获得攻击免疫。客户端目标只负责准备实体 id，服务端 packet / `GunShotContext` 仍必须重新校验职业、存活、冷却、距离和 `TargetVisibilityApi.canAttackPlayer(...)`。`isWithinTargetingRange(...)` 只统一距离几何口径，不替代主手、墙体或权限检查。`NoellesItemTargeting` 这类扩展侧重复 helper 不应重新创建。
+两种用途共用实形遮挡。台阶、栏杆、玻璃板和关门按射线实际命中部位拦截。枪械用 `FIREARM` 穿过树叶，匕首、球棒、吹矢、斧头和平底锅用 `STANDARD`。胆小鬼的偏移射线用 `GunTargetContext.purpose()` 分别读取预览和实击权限。主手、存活、冷却与职业资格继续由各自的服务端处理器校验。
+
+- 魔术师代理的普通枪击和匕首均在直射及近距离容错中使用对应遮挡策略。追忆者狙击枪保留独立的贯穿弹道，准心高亮能透过树叶并由实体墙面截断。迈尔斯屠刀通过公开额外跳过条件保留 Wathe 门特例。
+- 皮卡丘准心和服务端施放共用 `PikachuAbility.aim(...)`。直击与 0.7 格溅射使用 `STANDARD`，实体遮挡面拦住直击时保留落雷效果，树叶后的玩家不能被伪造成直击或溅射命中。
 
 猎刀和其它 `UseAction.SPEAR` 蓄力刺杀在命中后不再调用 `swingHand(...)`，避免收刀后追加一次普通挥手；普通猎刀、命中悦灵和灵术师附身代用路径必须保持一致。其它左键攻击或明确以挥手表达动作的武器不受此规则影响。
 

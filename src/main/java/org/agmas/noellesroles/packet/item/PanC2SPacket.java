@@ -4,6 +4,7 @@ import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
+import dev.doctor4t.wathe.api.combat.WeaponTargetingApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.record.GameRecordManager;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -56,7 +57,9 @@ public record PanC2SPacket(int target) implements CustomPayload {
             }
             if (!(player.getServerWorld().getEntityById(payload.target()) instanceof PlayerEntity target)
                     || !GameFunctions.isPlayerAliveAndSurvival(target)
-                    || target.distanceTo(player) > CookConstants.PAN_TARGET_RANGE
+                    // 服务端按瞄准盒复核距离和遮挡，草花允许通过，树叶按普通武器处理。
+                    || !WeaponTargetingApi.hasClearPathToTarget(player, target,
+                            CookConstants.PAN_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)
                     /*
                      * 平底锅是控制类命中，也要尊重 TargetVisibilityApi；
                      * 否则尸体伪装虽然不高亮，仍可能被伪造目标包眩晕。

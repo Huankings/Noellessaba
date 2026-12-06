@@ -84,8 +84,6 @@ public final class DemonHunterConstants {
     public static final int CROSSHAIR_PRIORITY = 100;
     /** 优先清理刚死亡的人，确保进入时间狭缝前解除爪印。 */
     public static final int DEATH_PRIORITY_OFFSET = 10;
-    /** 枪击校验和技能射线的浮点边界容差。 */
-    public static final double RAY_EPSILON = 1.0E-6;
     /** 与左轮约定一致，打空时没有可送交服务端的目标实体。 */
     public static final int MISSED_SHOT_TARGET = -1;
     /** 客户端扣扳机时的抬枪角度，使用 Wathe 左轮的后坐力幅度。 */

@@ -63,17 +63,13 @@ public record HuntingKnifeC2SPacket(int target) implements CustomPayload {
                 return;
             }
             net.minecraft.entity.Entity rawTarget = player.getServerWorld().getEntityById(payload.target());
+            // 松手包的玩家和悦灵共用近战距离与遮挡验证。草花可过，有碰撞的树叶或门仍能挡刀。
+            if (rawTarget == null || !WeaponTargetingApi.hasClearPathToTarget(player, rawTarget,
+                    HunterConstants.HUNTING_KNIFE_TARGET_RANGE, WeaponTargetingApi.BlockPolicy.STANDARD)) {
+                return;
+            }
             if (rawTarget instanceof ThiefAllayEntity allay) {
                 if (allay.isOperationallyAlive()
-                        /*
-                         * 猎刀客户端三格射线命中的是悦灵碰撞箱表面；服务端使用相同的
-                         * 眼睛到碰撞箱距离，避免准心/发包已经命中但中心点距离仍超限。
-                         */
-                        && WeaponTargetingApi.isWithinTargetingRange(
-                                player,
-                                allay,
-                                HunterConstants.HUNTING_KNIFE_TARGET_RANGE
-                        )
                         && TargetVisibilityApi.canAttackEntity(player, allay)) {
                     hunter.reset();
                     if (!GameFunctions.isPlayerSpectatingOrCreative(player)) {
@@ -89,18 +85,6 @@ public record HuntingKnifeC2SPacket(int target) implements CustomPayload {
             }
             if (!(rawTarget instanceof PlayerEntity target)
                     || !GameFunctions.isPlayerAliveAndSurvival(target)
-                    /*
-                     * 这里不能继续比较两个实体的位置点。客户端按目标碰撞箱选中玩家，
-                     * 服务端也按 Wathe 公共碰撞箱口径校验，三格极限处才不会出现假锁定。
-                     */
-                    || !WeaponTargetingApi.isWithinTargetingRange(
-                            player,
-                            target,
-                            HunterConstants.HUNTING_KNIFE_TARGET_RANGE
-                    )
-                    /*
-                     * 服务端兜底检查目标可攻击性，避免尸体伪装玩家被伪造的猎刀命中包穿透。
-                     */
                     || !TargetVisibilityApi.canAttackPlayer(player, target)) {
                 return;
             }
