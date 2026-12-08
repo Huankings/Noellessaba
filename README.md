@@ -83,6 +83,7 @@
 当前 `NoellesrolesClient.java` 只负责调用客户端职责模块，不再堆积职业逻辑、物品清单、网络 receiver、每帧 tick、实体渲染器或客户端临时状态。新增客户端功能应按下列边界放置：
 
 - 职业能力、状态机、音乐、相机和职业专属视觉：`client/roles/<role>/`。
+- 职业心情外观、疯魔图层和动画贴图定位见 [心情 HUD 与动画接入](#心情-hud-与动画接入)。
 - 词条状态和固定 HUD：`client/modifiers/<modifier>/`、`client/hud/modifiers/<modifier>/`。
 - 公共能力键、能力键分发和左键预攻击：`client/input/`。
 - 物品颜色、Tooltip、动态 Tooltip、模型谓词和物品模式切换：`client/items/`。
@@ -440,6 +441,26 @@ src/main/java/org/agmas/noellesroles/modifiers/<modifier>/<ModifierName>RoundEnd
 杀手能力、商店、同伙关系、Harpy 分配池或 Murder 结束条件；需要完整阵营转换时应分别接入对应玩法 API。
 规则判断应覆盖死者，不要以“当前仍存活”为迁移前提。独立胜利继续由 `VictoryApi/CustomVictory` 处理。
 `WizardMoodTypeHandler` 根据同步的复活阶段为魔法少女启用假心情。`NoellesRolesRoundEndBootstrap` 目前预留给结算阵营迁移规则。
+
+## 心情 HUD 与动画接入
+
+职业样式集中在 `src/client/java/org/agmas/noellesroles/client/roles/<role>/*MoodHud.java`，由 [NoellesClientRoleBootstrap](src/client/java/org/agmas/noellesroles/client/bootstrap/NoellesClientRoleBootstrap.java) 注册给 Wathe。Wathe 负责条宽、淡出、箭头、警告和疯魔残影的逐帧绘制，职业提供图标、配色与显示条件。
+
+| 内容 | 源码与接入方式 |
+| --- | --- |
+| 真心情的颜色和阈值图标 | [追忆者](src/client/java/org/agmas/noellesroles/client/roles/rememberer/RemembererMoodHud.java)、[星界使者](src/client/java/org/agmas/noellesroles/client/roles/starstruck/StarstruckMoodHud.java)、`wizard/WizardMoodHud`、`demon_hunter/DemonHunterMoodHud` 和 `pikachu/PikachuMoodHud` 用 `barColor(context -> rgb)` 读取当前显示值。已有的默认或自定义箭头由 Wathe 播放。 |
+| 固定色、随时间变色和空间渐变 | 固定色用 `barColor(int)`，机器人用 `hsvMoodBar()`，[梦者](src/client/java/org/agmas/noellesroles/client/roles/dreamer/DreamerMoodHud.java) 用动态 `barColor`，[召集者](src/client/java/org/agmas/noellesroles/client/roles/convener/ConvenerMoodHud.java) 用 `barGradient` 按条内位置取色。共同使用 Wathe 的浮点条宽与淡出。 |
+| 星界使者星芒 | `StarstruckMoodHud#renderSparkles` 通过 `overlay(...)` 在图标与箭头之后绘制。能力可用时显示普通四帧星芒，每帧 **250 毫秒**；能力生效时切到另一套四帧，每帧 **100 毫秒**。相邻两帧按透明度连续混合。 |
+| 仇杀客转职 | [ExecutionerMoodHud](src/client/java/org/agmas/noellesroles/client/roles/executioner/ExecutionerMoodHud.java) 在客户端 tick 识别转为杀手的边沿，用高优先级 `registerMoodProvider` 短期覆盖图标。渲染时钟推进七帧，在 **1 秒**内只播一次，条色取转职后的职业颜色。 |
+| 自定义疯魔 | 例如 [VecnaMoodHud](src/client/java/org/agmas/noellesroles/client/roles/vecna/VecnaMoodHud.java) 按 profile 注册 `PsychoMoodHudStyle`，提供完整面具、破损面具、眼睛、文字和倒计时条色。Wathe 按当前护盾选择面具，并对各层计算抖动和残影。 |
+
+### 动画图集与联调
+
+[共享 GUI 图集声明](src/main/owned-resources/shared/mood_hud/assets/minecraft/atlases/gui.json) 通过 `unstitch` 从 [星界使者贴图](src/main/owned-resources/roles/starstruck/assets/noellesroles/textures/gui/sprites/hud/starstruck) 的两张 **14×68** 帧表，以及 [仇杀客贴图](src/main/owned-resources/roles/executioner/assets/noellesroles/textures/gui/sprites/hud/mood_executioner_burn.png) 的 **14×119** 帧表拆出 **14×17** 独立精灵。打包后声明位于 `assets/minecraft/atlases/gui.json`。源码保留各自的 PNG 与 `.png.mcmeta`，HUD 动画通过 `MoodHudContext.drawIconSprite(...)` 和 `frame_N` 精灵 ID 播放。
+
+遇到条尾跳格，先核对职业是否从 Wathe 的颜色或渐变入口绘制。假心情需要在最后一项任务退出后回伸、淡出，沿用 `moodAlpha()`；职业逻辑要区分心情类型时用 `effectiveMoodType()`。遇到动画拉伸，核对实际 JAR、原帧表与图集声明，按普通 HUD 路径分别回归星芒两种状态和仇杀客转职。整合包存档副本中的回归确认了图集拆帧后的画面，关闭 ImmediatelyFast 的 HUD 批处理时旧包仍可复现拉伸。
+
+调整 Wathe 样式 API 时先构建 Wathe，将非 sources JAR 同步至 `libs`，再编译 NoellesRoles。整合包实测使用同一批 Wathe 和 NoellesRoles JAR，完整依赖顺序见 [AGENTS.md 的编译说明](AGENTS.md#编译和-jar-传递顺序)。
 
 ## 时停者回溯快照接入
 

@@ -8,11 +8,12 @@ import dev.doctor4t.wathe.api.client.mood.MoodHudContext;
 import dev.doctor4t.wathe.api.client.mood.MoodHudStyle;
 import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.util.math.MathHelper;
 import org.agmas.noellesroles.AbilityPlayerComponent;
 import org.agmas.noellesroles.roles.starstruck.StarstruckPlayerComponent;
 
-import java.util.List;
+import java.util.stream.IntStream;
 
 /**
  * 星界使者心情 HUD。
@@ -21,11 +22,15 @@ public final class StarstruckMoodHud {
     private static final Identifier ABILITY_HAPPY = id("ability_happy");
     private static final Identifier ABILITY_MID = id("ability_mid");
     private static final Identifier ABILITY_DEPRESSIVE = id("ability_depressive");
-    private static final Identifier ABILITY_SPARKLES = id("ability_sparkles");
     private static final Identifier HAPPY = id("happy");
     private static final Identifier MID = id("mid");
     private static final Identifier DEPRESSIVE = id("depressive");
-    private static final Identifier SPARKLES = id("sparkles");
+    private static final int SPARKLE_FRAMES = 4;
+    private static final Identifier[] SPARKLES = sparkleFrames("sparkles");
+    private static final Identifier[] ABILITY_SPARKLES = sparkleFrames("ability_sparkles");
+    // 原图集普通每帧 5 tick、能力每帧 2 tick。沿用对应时长，以渲染帧插值。
+    private static final long NORMAL_FRAME_NS = 250_000_000L;
+    private static final long ABILITY_FRAME_NS = 100_000_000L;
 
     private StarstruckMoodHud() {
     }
@@ -34,13 +39,17 @@ public final class StarstruckMoodHud {
         MoodHudApi.registerRoleStyle(NoellesRoleRegistry.STARSTRUCK, MoodHudStyle
                 .builder(StarstruckMoodHud::getMoodSprite)
                 .arrows()
-                .overlays(StarstruckMoodHud::getOverlays)
-                .bar(StarstruckMoodHud::renderMoodBar)
+                .overlay(StarstruckMoodHud::renderSparkles)
+                .barColor(context -> lerpColor(0x271BAD, 0x6156E6, context.moodRender()))
                 .build());
     }
 
     private static Identifier id(String path) {
         return Identifier.of(NoellesRolesCore.MOD_ID, "hud/starstruck/" + path);
+    }
+
+    private static Identifier[] sparkleFrames(String name) {
+        return IntStream.range(0, SPARKLE_FRAMES).mapToObj(frame -> id(name + "/frame_" + frame)).toArray(Identifier[]::new);
     }
 
     private static Identifier getMoodSprite(MoodHudContext context) {
@@ -54,27 +63,20 @@ public final class StarstruckMoodHud {
         return abilityActive ? ABILITY_HAPPY : HAPPY;
     }
 
-    private static List<Identifier> getOverlays(MoodHudContext context) {
-        if (StarstruckPlayerComponent.KEY.get(context.player()).ticks > 0) {
-            return List.of(ABILITY_SPARKLES);
-        }
-        if (AbilityPlayerComponent.KEY.get(context.player()).cooldown == 0) {
-            return List.of(SPARKLES);
-        }
-        return List.of();
-    }
-
-    private static void renderMoodBar(MoodHudContext context, int width, float alpha) {
-        if (width <= 0 || alpha <= 0.0F) {
+    private static void renderSparkles(MoodHudContext context) {
+        boolean abilityActive = StarstruckPlayerComponent.KEY.get(context.player()).ticks > 0;
+        if (!abilityActive && AbilityPlayerComponent.KEY.get(context.player()).cooldown != 0) {
             return;
         }
-
-        /*
-         * 星界使者保留 StarryExpress 的紫色渐变。
-         * 当前心情越高越接近亮紫，低心情时则压到更暗的蓝紫。
-         */
-        int colour = lerpColor(0x271BAD, 0x6156E6, context.moodRender());
-        context.drawContext().fill(0, 0, width, 1, colour | ((int) (alpha * 255.0F) << 24));
+        Identifier[] sprites = abilityActive ? ABILITY_SPARKLES : SPARKLES;
+        long frameNanos = abilityActive ? ABILITY_FRAME_NS : NORMAL_FRAME_NS;
+        long phase = Math.floorMod(Util.getMeasuringTimeNano(), frameNanos * SPARKLE_FRAMES);
+        int frame = (int) (phase / frameNanos);
+        float blend = (phase % frameNanos) / (float) frameNanos;
+        // 资源重载时由 GUI 图集将原帧表拆成独立精灵。两帧沿用图标层的纹理批次和逐顶点透明度，
+        // 避免在正常 HUD 渲染中插入独立纹理裁剪与全局颜色切换。
+        context.drawIconSprite(sprites[frame], 1f - blend);
+        context.drawIconSprite(sprites[(frame + 1) % SPARKLE_FRAMES], blend);
     }
 
     private static int lerpColor(int from, int to, float delta) {

@@ -34,12 +34,7 @@ public final class DemonHunterMoodHud {
     public static void register() {
         MoodHudApi.registerRoleStyle(NoellesRoleRegistry.DEMON_HUNTER,
                 MoodHudStyle.builder(context -> sprite(context.moodRender())).arrows(UP, DOWN)
-                        .bar((context, width, alpha) -> {
-                            if (width > 0 && alpha > 0.0F) {
-                                int color = barColor(context.moodRender()) | ((int) (alpha * 255.0F) << 24);
-                                context.drawContext().fill(0, 0, width, 1, color);
-                            }
-                        }).build());
+                        .barColor(context -> barColor(context.moodRender())).build());
         MoodHudApi.registerPsychoStyle(NoellesRolesCore.id("mood/demon_hunting"), MoodHudApi.DEFAULT_PRIORITY,
                 (context, psycho) -> DemonHunterPsychoHandler.PROFILE_ID.equals(psycho.getProfileId()) ? MOMENT : null);
     }

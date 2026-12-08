@@ -14,22 +14,24 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Util;
+
+import java.util.stream.IntStream;
 
 public final class ExecutionerMoodHud {
     /**
      * 仇杀客成功转杀手后，burn 动态图标显示 1 秒。
      *
-     * <p>Minecraft 默认 20 tick = 1 秒；后续想改成 2 秒时只需要调这个常量。</p>
+     * <p>保留 20 tick 的时长配置单位，换算为渲染时钟上的 1 秒播放窗口。</p>
      */
     public static final int BURN_ICON_TICKS = 20;
+    private static final long BURN_DURATION_NANOS = BURN_ICON_TICKS * 50_000_000L;
     private static final int BURN_STYLE_PRIORITY = 10_000;
-    private static final int BURN_FRAME_WIDTH = 14;
-    private static final int BURN_FRAME_HEIGHT = 17;
     private static final int BURN_FRAME_COUNT = 7;
-    private static final int BURN_TEXTURE_HEIGHT = BURN_FRAME_HEIGHT * BURN_FRAME_COUNT;
 
     private static final Identifier EXECUTIONER_MOOD = Identifier.of(NoellesRolesCore.MOD_ID, "hud/mood_executioner");
-    private static final Identifier EXECUTIONER_BURN_TEXTURE = Identifier.of(NoellesRolesCore.MOD_ID, "textures/gui/sprites/hud/mood_executioner_burn.png");
+    private static final Identifier[] BURN_SPRITES = IntStream.range(0, BURN_FRAME_COUNT)
+            .mapToObj(frame -> NoellesRolesCore.id("hud/mood_executioner_burn/frame_" + frame)).toArray(Identifier[]::new);
     private static final MoodHudStyle EXECUTIONER_STYLE = MoodHudStyle
             .builder(EXECUTIONER_MOOD)
             .barColor(NoellesRoleRegistry.EXECUTIONER.color())
@@ -37,11 +39,12 @@ public final class ExecutionerMoodHud {
     private static final MoodHudStyle BURN_STYLE = MoodHudStyle
             .builder(context -> null)
             .icon(ExecutionerMoodHud::renderBurnIcon)
-            .bar(ExecutionerMoodHud::renderBurnBar)
+            // 转职动画期间仍使用新职业的条色，由 Wathe 统一设置宽度和透明度。
+            .barColor(context -> context.role() == null ? NoellesRoleRegistry.EXECUTIONER.color() : context.role().color())
             .build();
 
     private static Role previousRole = null;
-    private static int burnTicks = 0;
+    private static long burnStartedNanos;
 
     private ExecutionerMoodHud() {
     }
@@ -51,7 +54,7 @@ public final class ExecutionerMoodHud {
         MoodHudApi.registerMoodProvider(
                 Identifier.of(NoellesRolesCore.MOD_ID, "mood/executioner_burn"),
                 BURN_STYLE_PRIORITY,
-                context -> burnTicks > 0 ? BURN_STYLE : null
+                context -> elapsedBurnNanos() < BURN_DURATION_NANOS ? BURN_STYLE : null
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(ExecutionerMoodHud::tickBurnState);
@@ -70,7 +73,7 @@ public final class ExecutionerMoodHud {
         Role currentRole = gameWorld.getRole(player);
         if (!gameWorld.isRunning() || !WatheClient.isPlayerAliveAndInSurvival()) {
             previousRole = currentRole;
-            burnTicks = 0;
+            burnStartedNanos = 0L;
             return;
         }
 
@@ -78,7 +81,7 @@ public final class ExecutionerMoodHud {
          * Executioner 成功后服务端会直接把玩家 role 改成随机杀手职业，
          * 所以不能靠“当前仍是 Executioner”来判断 burn 图标。
          * 这里检测“上一 tick 是 Executioner、这一 tick 已经不是”的转职边沿，
-         * 然后本地显示 20 tick 的动态图标覆盖新杀手图标。
+         * 角色同步仍走客户端 tick，转职后仅记录一次起始时间，帧选择交给 HUD 渲染。
          */
         boolean justBecameKiller = previousRole == NoellesRoleRegistry.EXECUTIONER
                 && currentRole != null
@@ -87,60 +90,23 @@ public final class ExecutionerMoodHud {
         previousRole = currentRole;
 
         if (justBecameKiller) {
-            burnTicks = BURN_ICON_TICKS;
-        } else if (burnTicks > 0) {
-            burnTicks--;
+            burnStartedNanos = Util.getMeasuringTimeNano();
         }
     }
 
-    private static void renderBurnBar(MoodHudContext context, int width, float alpha) {
-        if (width <= 0 || alpha <= 0.0F) {
-            return;
-        }
-
-        /*
-         * burn 期间图标临时覆盖当前新职业；进度条颜色则跟随当前 role。
-         * 这样 1 秒动画结束后不会出现“图标是 burn，条还固定成仇杀客棕色”的割裂感。
-         *
-         * 注意：NoellesRoles 里不少职业色来自 java.awt.Color#getRGB()，这种颜色自带 0xFF alpha。
-         * 手写心情条不能直接 colour | (hudAlpha << 24)，否则 HUD alpha 淡到 0 时，
-         * 输入颜色里的 0xFF 仍会让心情条保持不透明。
-         * 因此这里先保留低 24 位 RGB，再叠加 Wathe 本帧算出的 alpha。
-         */
-        int colour = context.role() == null ? NoellesRoleRegistry.EXECUTIONER.color() : context.role().color();
-        int rgb = colour & 0x00FFFFFF;
-        int alphaByte = Math.max(0, Math.min(255, (int) (alpha * 255.0F)));
-        context.drawContext().fill(0, 0, width, 1, rgb | (alphaByte << 24));
+    private static long elapsedBurnNanos() {
+        return burnStartedNanos == 0L ? Long.MAX_VALUE : Util.getMeasuringTimeNano() - burnStartedNanos;
     }
 
     private static void renderBurnIcon(MoodHudContext context) {
-        /*
-         * 不再走 drawGuiTexture("hud/mood_executioner_burn")。
-         * 原因是 GUI sprite atlas 会按 .png.mcmeta 做全局循环动画：
-         * frametime=1 且 7 帧时，1 秒内会自动循环好几次，并且起始帧不受转职事件控制。
-         *
-         * 这里改成手动裁剪竖向 7 帧图：
-         * 1. burnTicks 从 20 倒数到 0；
-         * 2. elapsedTicks 表示这次转职动画已经播放了多久；
-         * 3. frameIndex 最多推进到最后一帧，然后保持最后一帧直到 1 秒效果结束。
-         */
-        int elapsedTicks = BURN_ICON_TICKS - burnTicks;
-        int frameIndex = Math.min(BURN_FRAME_COUNT - 1, Math.max(0, elapsedTicks * BURN_FRAME_COUNT / BURN_ICON_TICKS));
-        context.drawContext().drawTexture(
-                EXECUTIONER_BURN_TEXTURE,
-                5,
-                6,
-                0,
-                frameIndex * BURN_FRAME_HEIGHT,
-                BURN_FRAME_WIDTH,
-                BURN_FRAME_HEIGHT,
-                BURN_FRAME_WIDTH,
-                BURN_TEXTURE_HEIGHT
-        );
+        // 七帧在加载 GUI 图集时拆开。保留原始画幅，按已经过的时间只播放一轮，不使用图集的循环计时。
+        long elapsed = Math.min(BURN_DURATION_NANOS, elapsedBurnNanos());
+        int frame = Math.min(BURN_FRAME_COUNT - 1, (int) (elapsed * BURN_FRAME_COUNT / BURN_DURATION_NANOS));
+        context.drawIconSprite(BURN_SPRITES[frame], 1f);
     }
 
     public static void reset() {
         previousRole = null;
-        burnTicks = 0;
+        burnStartedNanos = 0L;
     }
 }

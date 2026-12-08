@@ -4,7 +4,6 @@ import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
 import dev.doctor4t.wathe.api.client.mood.MoodHudApi;
-import dev.doctor4t.wathe.api.client.mood.MoodHudContext;
 import dev.doctor4t.wathe.api.client.mood.MoodHudStyle;
 import net.minecraft.util.Identifier;
 
@@ -20,21 +19,13 @@ public final class ConvenerMoodHud {
     public static void register() {
         MoodHudApi.registerRoleStyle(NoellesRoleRegistry.CONVENER, MoodHudStyle
                 .builder(CONVENER_MOOD)
-                .bar(ConvenerMoodHud::renderGradientFlowBar)
+                .barGradient(context -> {
+                    // 一帧只读一次相位，保留蓝紫玫瑰色流动，条尾由 Wathe 按浮点坐标裁切。
+                    float phase = ConvenerColorHelper.getCurrentPhase();
+                    return position -> ConvenerColorHelper.getAnimatedColor(
+                            phase + (float) position * ConvenerColorHelper.FLOW_COLORS.length, 1f);
+                })
                 .build());
     }
 
-    private static void renderGradientFlowBar(MoodHudContext context, int width, float alpha) {
-        if (width <= 0 || alpha <= 0.0F) {
-            return;
-        }
-
-        /*
-         * Wathe 的 MoodHudApi 已经把坐标系移动到心情条原点。
-         * 这里按像素列逐段填色，复刻 StupidExpress 的流动渐变条。
-         */
-        for (int x = 0; x < width; ++x) {
-            context.drawContext().fill(x, 0, x + 1, 1, ConvenerColorHelper.getBarFlowColor(x, width, alpha));
-        }
-    }
 }

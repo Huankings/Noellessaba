@@ -25,7 +25,7 @@ public final class WizardMoodHud {
     public static void register() {
         MoodHudApi.registerRoleStyle(NoellesRoleRegistry.WIZARD, MoodHudStyle.builder(WizardMoodHud::sprite)
                 .arrows(NoellesRolesCore.id("hud/wizard_arrow_up"), NoellesRolesCore.id("hud/wizard_arrow_down"))
-                .bar(WizardMoodHud::renderBar).build());
+                .barColor(context -> barColor(context.moodRender())).build());
     }
 
     private static Identifier sprite(MoodHudContext context) {
@@ -34,15 +34,12 @@ public final class WizardMoodHud {
         return mood < GameConstants.MID_MOOD_THRESHOLD ? MID : HAPPY;
     }
 
-    private static void renderBar(MoodHudContext context, int width, float alpha) {
-        if (width <= 0 || alpha <= 0.0F) return;
-        float mood = context.moodRender();
+    private static int barColor(float mood) {
         float mid = GameConstants.MID_MOOD_THRESHOLD;
         float low = GameConstants.DEPRESSIVE_MOOD_THRESHOLD;
         // 同追忆者一样以 Wathe 阈值作插值端点，纹理换段时颜色不会跳变。
-        int rgb = mood >= mid ? interpolate(MID_COLOR, HAPPY_COLOR, (mood - mid) / (1.0F - mid))
+        return mood >= mid ? interpolate(MID_COLOR, HAPPY_COLOR, (mood - mid) / (1.0F - mid))
                 : interpolate(DEPRESSIVE_COLOR, MID_COLOR, (mood - low) / (mid - low));
-        context.drawContext().fill(0, 0, width, 1, ((int) (alpha * 255) << 24) | rgb);
     }
 
     private static int interpolate(int a, int b, float progress) {

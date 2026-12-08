@@ -23,7 +23,7 @@ public final class PikachuMoodHud {
     public static void register() {
         MoodHudApi.registerRoleStyle(NoellesRoleRegistry.PIKACHU, MoodHudStyle.builder(PikachuMoodHud::sprite)
                 .arrows(ARROW_UP, ARROW_DOWN)
-                .bar(PikachuMoodHud::renderBar)
+                .barColor(context -> barColor(context.moodRender()))
                 .build());
     }
 
@@ -32,9 +32,7 @@ public final class PikachuMoodHud {
         return context.moodRender() < GameConstants.MID_MOOD_THRESHOLD ? MID : HAPPY;
     }
 
-    private static void renderBar(MoodHudContext context, int width, float alpha) {
-        if (width <= 0 || alpha <= 0) return;
-        float mood = context.moodRender();
+    private static int barColor(float mood) {
         // 复用 Wathe 的心情断点作为两个渐变区间的端点，宽度和淡入淡出仍由 Wathe 控制。
         int color;
         if (mood >= GameConstants.MID_MOOD_THRESHOLD) {
@@ -47,6 +45,6 @@ public final class PikachuMoodHud {
             color = ColorHelper.Argb.lerp(MathHelper.clamp(delta, 0.0F, 1.0F),
                     PikachuConstants.MOOD_DEPRESSIVE_COLOR, PikachuConstants.MOOD_MID_COLOR);
         }
-        context.drawContext().fill(0, 0, width, 1, color | ((int) (alpha * 255.0F) << 24));
+        return color;
     }
 }

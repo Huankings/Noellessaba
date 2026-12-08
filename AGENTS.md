@@ -193,7 +193,7 @@ NoellesRoles 的职业 / 词条运行时资源在源码中按所有者拆分，�
 - 任务收入和任务完成后效果：`TaskCompletionApi`
 - 回放：`GameRecordManager` + `ReplayRegistry`
 - 本能透视：`InstinctApi`
-- 心情 HUD：`MoodHudApi`
+- 心情 HUD：`MoodHudApi`，逐帧样式和图集定位见 [心情 HUD 与动画资源](#心情-hud-与动画资源)。
 - 通用屏幕 HUD：`HudOverlayApi`、`HudOverlayContext`、`HudOverlayLayer`、`HudOverlayLayout`
 - 客户端最终雾效 / Iris 兼容：`FogOverrideApi`
 - 准心图标 / 准心下方小进度条：`CrosshairHudApi`
@@ -617,6 +617,15 @@ Wathe 的 `GameEvents.BEFORE_ROUND_END_SNAPSHOT` 和 `BEFORE_GAME_STOP` 是不�
 - 相机、输入控制、手臂动作、物品渲染等尚无公开 API 的客户端钩子才放 `src/client/java` 并注册到 `noellesroles.client.mixins.json`。
 - 服务端逻辑、死亡链、物品行为、任务处理放 `src/main/java`，并注册到 `noellesroles.mixins.json`。
 - mixin 条件必须尽量窄：判断玩家存活、当前职业、手持物品、世界是否 client/server、是否对局中。
+
+### 心情 HUD 与动画资源
+
+- 入口为 [NoellesClientRoleBootstrap](src/client/java/org/agmas/noellesroles/client/bootstrap/NoellesClientRoleBootstrap.java)。按职业在 `src/client/java/org/agmas/noellesroles/client/roles/<role>/*MoodHud.java` 注册。当前示例见 [README 的心情 HUD](README.md#心情-hud-与动画接入)。
+- 颜色交给 `barColor(int)`、`barColor(context -> rgb)` 或 `hsvMoodBar()`，空间渐变参考 `ConvenerMoodHud` 的 `barGradient(...)`。保持浮点条尾和 Wathe 的淡出，避免用旧整数宽度回调画新条或用 `hasMoodTasks()` 硬关条。自定义箭头继续通过 Wathe 的样式注册。
+- 星界使者在 `StarstruckMoodHud#renderSparkles` 区分普通和能力星芒，通过 `overlay(...)` 混合相邻帧。仇杀客用 `ExecutionerMoodHud` 检测转职、按单调时间播放七帧一次，播放窗口为一秒。
+- 动画声明集中在 [`shared/mood_hud` 的 GUI 图集文件](src/main/owned-resources/shared/mood_hud/assets/minecraft/atlases/gui.json)，原 PNG 和 `.png.mcmeta` 留在各自职业资源根。用 `unstitch` 输出 **14×17** 的 `frame_N`，再调用 `drawIconSprite(...)`。调整资源时核对三个帧表的裁切和打包后的 `assets/minecraft/atlases/gui.json`，避免恢复长纹理的即时裁切。
+- 自定义疯魔通过 `registerPsychoStyle` 提供完整面具、破损面具、眼睛和文字/条色。眼睛继续作为独立的透明精灵，位移、残影和护盾状态由 Wathe 处理。
+- 联编先更新 `libs` 中 Wathe 非 sources JAR。正常 HUD 实测要核对成对安装包与哈希，在整合包存档副本看星芒两态和转职画面。脱离正常绘制链的帧格或仅检查帧序不足以验证画面比例。
 
 ### 物品 Tooltip API
 

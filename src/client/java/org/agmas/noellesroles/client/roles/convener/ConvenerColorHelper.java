@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.convener;
 
+import net.minecraft.util.Util;
+
 import java.util.UUID;
 
 /**
@@ -42,8 +44,8 @@ public final class ConvenerColorHelper {
         return interpolateColor(FLOW_COLORS[leftIndex], FLOW_COLORS[rightIndex], blend, alpha);
     }
 
-    private static float getCurrentPhase() {
-        long current = System.currentTimeMillis() % FLOW_PERIOD_MS;
+    static float getCurrentPhase() {
+        long current = Math.floorMod(Util.getMeasuringTimeMs(), FLOW_PERIOD_MS);
         return ((float) current / (float) FLOW_PERIOD_MS) * FLOW_COLORS.length;
     }
 

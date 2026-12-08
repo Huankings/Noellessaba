@@ -25,7 +25,7 @@ public final class RemembererMoodHud {
         MoodHudApi.registerRoleStyle(NoellesRoleRegistry.REMEMBERER, MoodHudStyle
                 .builder(RemembererMoodHud::getMoodSprite)
                 .arrows(REMEMBERER_ARROW_UP, REMEMBERER_ARROW_DOWN)
-                .bar(RemembererMoodHud::renderMoodBar)
+                .barColor(context -> getRemembererMoodBarColor(context.moodRender()))
                 .build());
     }
 
@@ -39,19 +39,7 @@ public final class RemembererMoodHud {
         return REMEMBERER_MOOD_HAPPY;
     }
 
-    private static void renderMoodBar(MoodHudContext context, int width, float alpha) {
-        if (width <= 0 || alpha <= 0.0F) {
-            return;
-        }
-
-        /*
-         * 追忆者的心情条不是单色，而是按当前心情在三段颜色之间插值。
-         * Wathe 负责把 width 算好，这里只决定“这一帧该是什么 RGB”。
-         */
-        int colour = getRemembererMoodBarColor(context.moodRender());
-        context.drawContext().fill(0, 0, width, 1, colour | ((int) (alpha * 255.0F) << 24));
-    }
-
+    // 保留追忆者的三档颜色插值，条宽和亚像素末端统一由 Wathe 绘制。
     private static int getRemembererMoodBarColor(float moodRender) {
         if (moodRender >= GameConstants.MID_MOOD_THRESHOLD) {
             float delta = (moodRender - GameConstants.MID_MOOD_THRESHOLD) / (1.0F - GameConstants.MID_MOOD_THRESHOLD);

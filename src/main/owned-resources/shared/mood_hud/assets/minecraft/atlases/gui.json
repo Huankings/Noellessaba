@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "type": "unstitch",
+      "resource": "noellesroles:gui/sprites/hud/starstruck/sparkles",
+      "divisor_x": 14,
+      "divisor_y": 68,
+      "regions": [
+        { "sprite": "noellesroles:hud/starstruck/sparkles/frame_0", "x": 0, "y": 0, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/starstruck/sparkles/frame_1", "x": 0, "y": 17, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/starstruck/sparkles/frame_2", "x": 0, "y": 34, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/starstruck/sparkles/frame_3", "x": 0, "y": 51, "width": 14, "height": 17 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "noellesroles:gui/sprites/hud/starstruck/ability_sparkles",
+      "divisor_x": 14,
+      "divisor_y": 68,
+      "regions": [
+        { "sprite": "noellesroles:hud/starstruck/ability_sparkles/frame_0", "x": 0, "y": 0, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/starstruck/ability_sparkles/frame_1", "x": 0, "y": 17, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/starstruck/ability_sparkles/frame_2", "x": 0, "y": 34, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/starstruck/ability_sparkles/frame_3", "x": 0, "y": 51, "width": 14, "height": 17 }
+      ]
+    },
+    {
+      "type": "unstitch",
+      "resource": "noellesroles:gui/sprites/hud/mood_executioner_burn",
+      "divisor_x": 14,
+      "divisor_y": 119,
+      "regions": [
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_0", "x": 0, "y": 0, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_1", "x": 0, "y": 17, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_2", "x": 0, "y": 34, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_3", "x": 0, "y": 51, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_4", "x": 0, "y": 68, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_5", "x": 0, "y": 85, "width": 14, "height": 17 },
+        { "sprite": "noellesroles:hud/mood_executioner_burn/frame_6", "x": 0, "y": 102, "width": 14, "height": 17 }
+      ]
+    }
+  ]
+}
