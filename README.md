@@ -1185,3 +1185,13 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 - `ProfessorDoorHandler` 使用 Wathe `DoorCollisionApi` 放行 `WATHE` 门。`JasonAbilityDoorHandler` 在无恶不在期间也放行原版类型门、活板门和栅栏门。门组事务继续使用 `DoorApi`。
 - `ProfessorPowerHandler` 使用 `PlayerStaminaApi.registerConsumptionMultiplier(...)` 修正 `SPRINT` 与 `WALK`。其他扩展可独立注册倍率，Wathe 保留免耗顺序和移动 tick 的低频体力同步。
 - 可消耗护盾用 `DeathApi.markShieldAbsorbed(victim)` 上报已挡伤，供强化在同一次伤害上追加一段。判定点在伤害触发时，投掷或下毒的时间不会提前锁定强化状态。
+
+## Frisk 与宽恕球棒
+
+平民 `noellesroles:frisk` 每个任务获得 50 金币，另有 Wathe 被动收入。开局 30 秒后可在背包选中另一名参赛者。标记持续 15 秒，成功冷却 60 秒，选中死亡、狭缝或离线玩家冷却 30 秒。标记仅对施法者可见。被标记者第一次对 Frisk 发起致死请求时，Frisk 免死，标记消耗，攻击者收到提示。坠车沿用 Wathe 最后攻击者归因，魔术师皮套归给本人。
+
+宽恕时刻为 WEAPON 类即时商品，价格 275 金币，持续 45 秒，购买冷却 3 分 50 秒。期间只有坠车可以穿透宽恕时刻的护盾。亡命时刻和绝境逢生只抢占其背景音乐。宽恕球棒或标记反制将杀手、杀手中立、独立中立转成未禁用且没有存活玩家占用的平民，候选耗尽时回退到 Wathe 普通平民。影子小丑按正式配对一起转职。保留普通库存，追加开局物品，余额设为 200 金币，每人给 Frisk 恢复 0.5 心情。
+
+### 调试与依赖
+
+使用含 `BatAttackApi.HitMode.DEBUG_CUSTOM` 的 Wathe 构建。非存活创造玩家可从创造栏取出 `noellesroles:forgive_bat` 免蓄力调试自定义非致死命中。旁观交互优先。正常存活者仅在 Frisk 宽恕时刻使用 `CUSTOM`，仍需满蓄力。旧 `DEBUG_LETHAL` 仅用于明确需要击杀的球棒。更新 API 后先构建 Wathe，再以非 sources jar 覆盖各工程 libs 中的旧版本。

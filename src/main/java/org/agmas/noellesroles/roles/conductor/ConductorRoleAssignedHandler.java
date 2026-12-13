@@ -24,8 +24,9 @@ public final class ConductorRoleAssignedHandler {
             return;
         }
 
-        player.giveItemStack(ModItems.MASTER_KEY.getDefaultStack());
-        player.giveItemStack(WatheItems.LOCKPICK.getDefaultStack());
-        player.giveItemStack(ModItems.FAKE_REVOLVER.getDefaultStack());
+        // 宽恕转职沿用原库存，满包时让新增开局物品落在脚下，避免无声丢失。
+        player.getInventory().offerOrDrop(ModItems.MASTER_KEY.getDefaultStack());
+        player.getInventory().offerOrDrop(WatheItems.LOCKPICK.getDefaultStack());
+        player.getInventory().offerOrDrop(ModItems.FAKE_REVOLVER.getDefaultStack());
     }
 }

@@ -31,6 +31,7 @@ public final class NoellesRolesMovementBootstrap {
         WizardMovementHandler.init();
         DemonHunterMovementHandler.init();
         DemonHunterStaminaHandler.init();
+        org.agmas.noellesroles.roles.frisk.FriskStaminaHandler.init();
         CookStaminaHandler.init();
         ProfessorPowerHandler.registerStamina();
         HunterMovementHandler.init();

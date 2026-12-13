@@ -27,6 +27,7 @@ public final class RemembererRoleAssignedHandler {
 
         AbilityPlayerComponent.KEY.get(player).setCooldown(RemembererConstants.RECALL_START_COOLDOWN_TICKS);
         player.getItemCooldownManager().set(ModItems.SNIPER_RIFLE, RemembererConstants.SNIPER_START_COOLDOWN_TICKS);
-        player.giveItemStack(ModItems.SNIPER_RIFLE.getDefaultStack());
+        // 宽恕转职沿用原库存，满包时让新增开局物品落在脚下，避免无声丢失。
+        player.getInventory().offerOrDrop(ModItems.SNIPER_RIFLE.getDefaultStack());
     }
 }

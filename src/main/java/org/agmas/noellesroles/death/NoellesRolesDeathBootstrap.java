@@ -108,6 +108,7 @@ public final class NoellesRolesDeathBootstrap {
          * 这里不写业务逻辑，只维护启动顺序，避免以后又把 killPlayer 的局部变量注入点当成 API。
          */
         DeathProcessHandler.init();
+        org.agmas.noellesroles.roles.frisk.FriskDeathHandler.init();
         ProfessorPowerHandler.registerDeath();
         TimekeeperDeathHandler.init();
         WizardDeathHandler.init();

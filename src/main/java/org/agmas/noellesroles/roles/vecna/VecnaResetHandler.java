@@ -76,7 +76,15 @@ public final class VecnaResetHandler {
         return round == null ? null : round.ownerBatches.get(owner);
     }
 
-    static @Nullable UUID getOwnerRoleBatch(ServerWorld world, UUID owner) {
+    /** 宽恕回滚时与正式职业一同恢复，避免历史帧中的有效标记在下一刻被丢弃。 */
+    public static void restoreRoleBatch(ServerWorld world, UUID owner, @Nullable UUID batch) {
+        Round round = rounds.get(world);
+        if (round == null) return;
+        if (batch == null) round.roleBatches.remove(owner);
+        else round.roleBatches.put(owner, batch);
+    }
+
+    public static @Nullable UUID getOwnerRoleBatch(ServerWorld world, UUID owner) {
         Round round = rounds.get(world);
         return round == null ? null : round.roleBatches.get(owner);
     }

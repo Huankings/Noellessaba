@@ -12,6 +12,7 @@ public final class NoellesRolesMoodReductionBootstrap {
 
     public static void init() {
         AngelMoodProtectionHandler.init();
+        org.agmas.noellesroles.roles.frisk.FriskMoodProtectionHandler.init();
         CookMoodProtectionHandler.init();
         CowardMoodProtectionHandler.init();
         DemonHunterMoodProtectionHandler.init();

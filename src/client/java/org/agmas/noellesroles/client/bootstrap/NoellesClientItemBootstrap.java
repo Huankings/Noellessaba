@@ -3,6 +3,7 @@ package org.agmas.noellesroles.client.bootstrap;
 import org.agmas.noellesroles.client.roles.professor.ProfessorItemDisplays;
 import org.agmas.noellesroles.client.roles.wizard.WizardWandTooltip;
 
+import org.agmas.noellesroles.roles.frisk.FriskConstants;
 import dev.doctor4t.wathe.api.client.tooltip.ItemTooltipApi;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
@@ -73,6 +74,7 @@ public final class NoellesClientItemBootstrap {
                 ModItems.ICON_WEAPON_COOLDOWN_REFRESH, ModItems.ICON_ABILITY_COOLDOWN_REFRESH,
                 ModItems.ICON_POTION_EFFECT_REFRESH, ModItems.DYING_WATCH_PROTECT, ModItems.SLEEPING_BAG,
                 ModItems.BOOK, ModItems.RANDOM_FOOD, ModItems.RANDOM_DRINK, ModItems.RANDOM_POTION,
+                ModItems.FORGIVE_BAT, ModItems.FORGIVE_TIME,
                 ModItems.PSYCHO_VECNA, ModItems.VECNA_ADDTIME, ModItems.BUTCHER_KNIFE, ModItems.EVIL_POSSESS,
                 ModItems.ACID_SOLUTION, ModItems.MARKER_STAFF, ModItems.PSYCHO_KILLER_QUEEN
         );
@@ -85,6 +87,13 @@ public final class NoellesClientItemBootstrap {
                         LichConstants.PSYCHO_STAFF_ATTACK_SPEED
                 ).setStyle(Style.EMPTY.withColor(ItemTooltipApi.REGULAR_TOOLTIP_COLOR)))
         );
+        // 商店说明同样读取职业持续时间和冷却，调整平衡时不需要改两份语言文件。
+        ItemTooltipApi.registerAppender(NoellesRolesCore.id("forgive_time_timing"), ItemTooltipApi.DEFAULT_PRIORITY,
+                ModItems.FORGIVE_TIME, context -> context.tooltip().add(Text.translatable(
+                        "item.noellesroles.forgive_time.tooltip.timing",
+                        ItemTooltipApi.formatCooldownTicks(FriskConstants.FORGIVE_TIME_DURATION_TICKS),
+                        ItemTooltipApi.formatCooldownTicks(FriskConstants.FORGIVE_TIME_COOLDOWN_TICKS)
+                ).setStyle(Style.EMPTY.withColor(ItemTooltipApi.REGULAR_TOOLTIP_COLOR))));
         registerTimekeeperWatchTooltip();
         WizardWandTooltip.register();
         ProfessorItemDisplays.registerTooltips();

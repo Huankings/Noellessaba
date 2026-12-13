@@ -47,6 +47,7 @@ public final class NoellesClientResetHandler {
         WizardVisuals.reset();
         WizardInputRules.reset();
         DemonHunterMuzzleEffects.reset();
+        org.agmas.noellesroles.client.roles.frisk.FriskClient.reset();
         org.agmas.noellesroles.client.roles.medium.MediumClient.reset();
         NoellesAppearanceClientState.reset();
         InsaneObserverClientState.reset();

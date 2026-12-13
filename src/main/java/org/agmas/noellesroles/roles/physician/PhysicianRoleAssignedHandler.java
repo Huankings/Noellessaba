@@ -23,6 +23,7 @@ public final class PhysicianRoleAssignedHandler {
          * 医师开局携带医疗箱；药丸护盾状态则一定重置，避免换职业或新回合继承上一把护盾。
          */
         PhysicianPlayerComponent.KEY.get(player).reset();
-        player.giveItemStack(ModItems.MEDICAL_KIT.getDefaultStack());
+        // 宽恕转职沿用原库存，满包时让新增开局物品落在脚下，避免无声丢失。
+        player.getInventory().offerOrDrop(ModItems.MEDICAL_KIT.getDefaultStack());
     }
 }

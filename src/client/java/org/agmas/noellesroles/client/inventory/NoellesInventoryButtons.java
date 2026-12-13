@@ -35,6 +35,7 @@ public final class NoellesInventoryButtons {
     public static void register() {
         WizardInventoryButtons.register();
         PikachuInventoryButtons.register();
+        org.agmas.noellesroles.client.ui.roles.frisk.FriskInventoryButtons.register();
         org.agmas.noellesroles.client.ui.roles.medium.MediumInventoryButtons.register();
         SwapperInventoryButtons.register();
         ThiefInventoryButtons.register();

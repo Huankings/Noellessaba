@@ -185,6 +185,8 @@ public class NoellesRolesShops {
              */
             return BountyHunterPlayerComponent.KEY.get(player).tryStartBountyMode();
         }
+        // 只有成功启动宽恕时刻才允许统一结算扣款。
+        if (item == ModItems.FORGIVE_TIME) return org.agmas.noellesroles.roles.frisk.FriskPsychoHandler.start(player);
         if (item == ModItems.PSYCHO_COOK) {
             /*
              * 厨师疯魔是即时商店按钮：
@@ -271,6 +273,7 @@ public class NoellesRolesShops {
         return item == WatheItems.BLACKOUT
                 || item == WatheItems.PSYCHO_MODE
                 || item == ModItems.BOUNTY_MODE
+                || item == ModItems.FORGIVE_TIME
                 || item == ModItems.PSYCHO_COOK
                 || item == ModItems.PSYCHO_LICH
                 || item == ModItems.PSYCHO_VECNA

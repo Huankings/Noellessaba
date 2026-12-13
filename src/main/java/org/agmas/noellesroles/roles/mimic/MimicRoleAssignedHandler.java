@@ -22,6 +22,7 @@ public final class MimicRoleAssignedHandler {
             return;
         }
 
-        player.giveItemStack(ModItems.FAKE_KNIFE.getDefaultStack());
+        // 宽恕转职沿用原库存，满包时让新增开局物品落在脚下，避免无声丢失。
+        player.getInventory().offerOrDrop(ModItems.FAKE_KNIFE.getDefaultStack());
     }
 }

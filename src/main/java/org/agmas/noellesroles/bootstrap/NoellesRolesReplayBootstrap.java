@@ -26,6 +26,7 @@ public final class NoellesRolesReplayBootstrap {
         ProfessorReplay.register();
         WizardReplay.register();
         PikachuReplay.register();
+        org.agmas.noellesroles.roles.frisk.FriskReplay.register();
         org.agmas.noellesroles.roles.medium.MediumReplay.register();
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.DELUSION_SYRINGE), NoellesRolesReplayFormatters::formatSyringeInjectionUse);
         ReplayRegistry.registerItemUseFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.TIMED_BOMB), NoellesRolesReplayFormatters::formatTimedBombUse);

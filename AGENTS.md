@@ -855,3 +855,10 @@ HUD/UI/准星/本能/心情图标：普通屏幕 HUD 优先走 `HudOverlayApi`�
 - 修改正常体力消耗量走 `PlayerStaminaApi.registerConsumptionMultiplier(...)`，优先读 `StaminaConsumptionCause` 过滤疾跑、低心情行走或其他能力成本。旧免耗规则先执行，倍率之间累乘，强制扣值保留原值。教授强化的倍率和持续时间都放在 `ProfessorConstants`。
 - 在 `AllowPlayerDeath` 中消耗护盾并实际挡下一次伤害后，应使用 Wathe `DeathApi.markShieldAbsorbed(victim)`。免疫、替死与其他死亡转化不标记。教授强化通过 `DeathContext.blockedByShield()` 识别一段被挡伤害，并在现有死亡清理后追加一次相同死因的伤害。
 - 更新接口后先构建 Wathe，将新非 sources jar 替换 NoellesRoles `libs` 的同版本依赖，再编译 NoellesRoles；下游 StarryExpress 使用相同的 Wathe 和 NoellesRoles jar。
+
+## Frisk 宽恕机制和球棒调试
+
+- Wathe 新增 `BatAttackApi.HitMode.DEBUG_CUSTOM`。非致死球棒可参照 `roles/frisk/FriskForgiveBatHandler`，普通存活者使用 `CUSTOM`，只有 `isPlayerSpectatingOrCreative` 且非原版旁观的玩家可免蓄力调用自定义命中。两端都保留目标和遮挡校验，不能用 `DEBUG_LETHAL` 调试宽恕。先构建 Wathe 并覆盖四个工程 libs 中的非 sources jar。
+- `FriskDeathHandler` 早于普通护盾消费标记。魔术师本人按代理 owner 或 magician_owner 归因，replay_actor 只用于显示。转职由 `FriskConversionHandler` 批量预选并调用分配事件，余额最后覆盖。清理特殊能力时只回收来源明确的临时物品。
+- `FriskRewind.Frame` 只在最终帧静默纠正跨过宽恕的正式职业，配合 Wathe recordRoleCorrection 修正回放。勿重发开局物品、心情与金币。参赛名单按局维护，不进回溯。魔术师播放上下文仅在服务端内存里捕获。
+- 宽恕时刻是亡命优先规则的例外。亡命时刻和绝境逢生只压制宽恕曲，保留宽恕所有服务端效果。回归应包含皮套反制、同刻多次挡伤、坠车救援、成对转职、回溯跨越转职与回合主动停止。

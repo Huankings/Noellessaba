@@ -322,6 +322,17 @@ public final class ShadowJesterManager {
         recordStage(requester, ShadowJesterConstants.PHASE_THREE_TEXT_KEY, ShadowJesterConstants.PHASE_THREE_DEFINITION_KEY);
     }
 
+    /** 宽恕属于整组转职，清掉誓言和谢幕专属补给，避免失伴逻辑在下一刻误触发死亡或转狂信。 */
+    public static void releaseForForgiveness(ServerWorld world, java.util.List<ServerPlayerEntity> players) {
+        ShadowJesterComponent component = ShadowJesterComponent.KEY.get(world);
+        if (!component.hasPair()) return;
+        removeCurtainCallGrantedItems(world);
+        for (ServerPlayerEntity player : players) {
+            ShadowJesterTaskHandler.clearAllTasks(player);
+        }
+        component.clear();
+    }
+
     public static void transformToJester(ServerPlayerEntity player, boolean clearTasks) {
         if (clearTasks) {
             ShadowJesterTaskHandler.clearAllTasks(player);

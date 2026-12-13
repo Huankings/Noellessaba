@@ -24,6 +24,7 @@ public final class NoellesClientNetworkingBootstrap {
                 context.client().execute(() -> WizardVisuals.receive(context.client(), payload)));
         ClientPlayNetworking.registerGlobalReceiver(PikachuLightningS2C.ID, (payload, context) ->
                 context.client().execute(() -> PikachuLightningVisuals.receive(context.client(), payload)));
+        org.agmas.noellesroles.client.roles.frisk.FriskClient.registerPackets();
         org.agmas.noellesroles.client.roles.medium.MediumClient.registerPackets();
         SpiritualistClientController.init();
         ClientPlayNetworking.registerGlobalReceiver(DemonHunterMuzzleS2C.ID, (payload, context) ->

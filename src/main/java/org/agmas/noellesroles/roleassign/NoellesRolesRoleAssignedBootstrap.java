@@ -148,6 +148,7 @@ public final class NoellesRolesRoleAssignedBootstrap {
             InsaneDamnedKillerRoleAssignedHandler.onRoleAssigned(player, role);
             JasonRoleAssignedHandler.onRoleAssigned(player, role);
             LichRoleAssignedHandler.onRoleAssigned(player, role);
+            org.agmas.noellesroles.roles.frisk.FriskRoleAssignedHandler.onRoleAssigned(player, role);
             VecnaRoleAssignedHandler.onRoleAssigned(player, role);
             CommonerRoleAssignedHandler.onRoleAssigned(player, role);
             OutlawRoleAssignedHandler.onRoleAssigned(player, role);

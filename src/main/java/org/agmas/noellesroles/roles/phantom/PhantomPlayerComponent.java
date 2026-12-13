@@ -57,12 +57,17 @@ public class PhantomPlayerComponent implements AutoSyncedComponent, ServerTickin
         this.sync();
     }
 
-    /**
-     * 无声清空状态。
-     *
-     * <p>用于回合重置、玩家死亡、对局结束等场景。
-     * 这些情况不属于“正常结束隐身”，因此不应该播报回放事件。</p>
-     */
+    /** 被宽恕转职时同时结束职业隐身与计时。 */
+    public void releaseForRoleChange() {
+        // 宽恕不清空玩家的通用药水，只收回仍与自身隐身倒计时匹配的职业效果。
+        var effect = player.getStatusEffect(StatusEffects.INVISIBILITY);
+        if (invisibilityActive && effect != null && effect.isAmbient() && Math.abs(effect.getDuration() - remainingTicks) <= 1) {
+            player.removeStatusEffect(StatusEffects.INVISIBILITY);
+        }
+        reset();
+    }
+
+    /** 回合重置、死亡或提前退出隐身时静默清空状态，不重复播报正常结束事件。 */
     public void reset() {
         this.invisibilityActive = false;
         this.remainingTicks = 0;

@@ -115,7 +115,8 @@ public class TimekeeperWorldComponent implements AutoSyncedComponent, ServerTick
         org.agmas.noellesroles.roles.medium.MediumRewind.includeCurrentPartners(player.getServerWorld(), this.protectedPlayers);
         // 遇到只有单方能恢复的灵媒历史帧，停在相邻的完整帧，避免拆开借用库存。
         for (int i = this.playbackCursor; i >= this.targetIndex; i--) {
-            if (!org.agmas.noellesroles.roles.medium.MediumRewind.canRestoreFrame(player.getServerWorld(),
+            if (!this.snapshots.get(i).forgiveness.canRestore(player.getServerWorld(), this.protectedPlayers)
+                    || !org.agmas.noellesroles.roles.medium.MediumRewind.canRestoreFrame(player.getServerWorld(),
                     this.snapshots.get(i).mediumSessionState(), this.protectedPlayers)) {
                 if (i == this.playbackCursor) {
                     this.snapshots.add(TimekeeperSnapshots.capture(player.getServerWorld()));
@@ -244,7 +245,9 @@ public class TimekeeperWorldComponent implements AutoSyncedComponent, ServerTick
         boolean finalFrame = this.playbackCursor <= this.targetIndex;
         TimekeeperSnapshots.GlobalSnapshot snapshot = this.snapshots.get(this.playbackCursor);
         snapshot.apply(serverWorld, this.protectedPlayers, finalFrame);
-        if (this.actorPostUseState != null) {
+        // 若发动者本身是宽恕产生的时停者且已恢复原职业，不能把未来的怀表写回旧背包。
+        if (this.actorPostUseState != null && (!finalFrame || GameWorldComponent.KEY.get(serverWorld)
+                .getAssignedRole(this.actorPostUseState.actorUuid) == NoellesRoleRegistry.TIMEKEEPER)) {
             this.actorPostUseState.restore(serverWorld, finalFrame);
         }
         /*

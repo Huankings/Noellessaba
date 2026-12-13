@@ -74,6 +74,7 @@ public final class NoellesRolesCombatBootstrap {
         ShadowJesterGunHandler.init();
         MorphlingGunPenaltyHandler.init();
         VecnaGunHandler.init();
+        org.agmas.noellesroles.roles.frisk.FriskForgiveBatHandler.init();
         VecnaMarkBatHandler.init();
         DemonHunterGunHandler.init();
         KillerQueenGunHandler.init();

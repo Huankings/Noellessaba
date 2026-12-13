@@ -131,6 +131,7 @@ public final class NoellesRolesResetBootstrap {
         TimekeeperResetHandler.init();
         ThiefResetHandler.init();
         TrapperResetHandler.init();
+        org.agmas.noellesroles.roles.frisk.FriskResetHandler.init();
         VecnaResetHandler.init();
         VoodooResetHandler.init();
         VultureResetHandler.init();

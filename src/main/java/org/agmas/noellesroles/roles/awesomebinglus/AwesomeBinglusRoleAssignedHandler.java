@@ -27,8 +27,9 @@ public final class AwesomeBinglusRoleAssignedHandler {
         }
 
         for (int i = 0; i < STARTING_NOTE_COUNT; i++) {
-            player.giveItemStack(WatheItems.NOTE.getDefaultStack());
+            // 宽恕转职沿用原库存，满包时让新增开局物品落在脚下，避免无声丢失。
+            player.getInventory().offerOrDrop(WatheItems.NOTE.getDefaultStack());
         }
-        player.giveItemStack(WatheItems.CROWBAR.getDefaultStack());
+        player.getInventory().offerOrDrop(WatheItems.CROWBAR.getDefaultStack());
     }
 }

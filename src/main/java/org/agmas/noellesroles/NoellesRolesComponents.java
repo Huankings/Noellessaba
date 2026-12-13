@@ -88,6 +88,7 @@ import org.agmas.noellesroles.roles.vulture.VulturePlayerComponent;
 import org.agmas.noellesroles.roles.waiter.WaiterPlayerComponent;
 import org.agmas.noellesroles.roles.winder.WindMarkPlayerComponent;
 import org.agmas.noellesroles.roles.winder.WinderPlayerComponent;
+import org.agmas.noellesroles.roles.frisk.FriskPlayerComponent;
 import org.agmas.noellesroles.roles.vecna.VecnaPlayerComponent;
 import org.agmas.noellesroles.roles.outlaw.OutlawPlayerComponent;
 import org.agmas.noellesroles.roles.outlaw.OutlawWorldComponent;
@@ -148,6 +149,7 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         registry.beginRegistration(PlayerEntity.class, BountyHunterPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(BountyHunterPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, EngineerPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(EngineerPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, WinderPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(WinderPlayerComponent::new);
+        registry.beginRegistration(PlayerEntity.class, FriskPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(FriskPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, VecnaPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(VecnaPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, OutlawPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(OutlawPlayerComponent::new);
         registry.beginRegistration(PlayerEntity.class, MyersPlayerComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(MyersPlayerComponent::new);

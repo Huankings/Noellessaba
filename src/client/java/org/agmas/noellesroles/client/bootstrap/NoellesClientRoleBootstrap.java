@@ -55,6 +55,7 @@ public final class NoellesClientRoleBootstrap {
         RemembererMoodHud.register();
         DreamerMoodHud.register();
         HackerMoodHud.register();
+        org.agmas.noellesroles.client.roles.frisk.FriskMoodHud.register();
         CookMoodHud.register();
         StarstruckMoodHud.register();
         RobotMoodHud.register();

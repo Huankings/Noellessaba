@@ -57,6 +57,13 @@ public final class NoellesRolesEconomyBootstrap {
         TaskCompletionApi.registerTaskIncomeProvider(NoellesRolesCore.id("demon_hunter_task_income"),
                 TaskCompletionApi.DEFAULT_PRIORITY, context -> context.role() == NoellesRoleRegistry.DEMON_HUNTER
                         ? DemonHunterConstants.TASK_INCOME : 0);
+        // Frisk 走 Wathe 默认被动收入和词条修正，任务单独读取职业常量以免重复发放。
+        EconomyApi.registerBalanceHudRole(NoellesRoleRegistry.FRISK);
+        EconomyApi.registerPassiveIncomeRole(NoellesRoleRegistry.FRISK);
+        TaskCompletionApi.registerTaskIncomeProvider(NoellesRolesCore.id("frisk_task_income"),
+                TaskCompletionApi.DEFAULT_PRIORITY, context -> context.role() == NoellesRoleRegistry.FRISK
+                        ? org.agmas.noellesroles.roles.frisk.FriskConstants.TASK_INCOME_COINS : 0);
+
         EconomyApi.registerBalanceHudRoles(List.of(
                 NoellesRoleRegistry.DEMON_HUNTER,
                 NoellesRoleRegistry.BARTENDER,

@@ -63,6 +63,7 @@ public final class NoellesHudHandlers {
 
     public static void register() {
         MuzzlerStatusHud.register();
+        org.agmas.noellesroles.client.roles.frisk.FriskStatusHud.register();
         MediumStatusHud.register();
         CommonerRevivalHud.register();
         LoversPartnerHud.register();

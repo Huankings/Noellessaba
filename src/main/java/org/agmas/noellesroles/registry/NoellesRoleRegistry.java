@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.registry;
 
+import org.agmas.noellesroles.roles.frisk.FriskConstants;
+
 import org.agmas.noellesroles.roles.professor.ProfessorConstants;
 import org.agmas.noellesroles.roles.wizard.WizardConstants;
 import org.agmas.noellesroles.roles.pikachu.PikachuConstants;
@@ -62,6 +64,8 @@ public final class NoellesRoleRegistry {
 /**
  * 好人：存活到最后即可胜利
  */
+    //Frisk(平民)：通过宽恕球棒和一次性宽恕标记使敌对职业转为平民
+    public static final Role FRISK = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.FRISK_ID, FriskConstants.ROLE_COLOR, true, false, WatheRoles.CIVILIAN.getMoodType(), WatheRoles.CIVILIAN.getMaxSprintTime(), WatheRoles.CIVILIAN.canSeeTime()));
     //灵媒(好人)：可以让死者玩家附身自己，附身状态受到普通伤害会让灵魂抵消并且让自己解除被附身状态
     public static final Role MEDIUM = WatheRoles.registerCivilianRole(new Role(NoellesRoleIds.MEDIUM_ID,MediumConstants.ROLE_COLOR, true, false, Role.MoodType.REAL,WatheRoles.CIVILIAN.getMaxSprintTime(), false));
     //天使(好人)：自身san值下降速度减缓一半，可安抚周围人san值不掉一段时间，可保护其中一个玩家，在该玩家被伤害的时候牺牲自己而保护别人

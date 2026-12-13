@@ -48,6 +48,8 @@ import org.agmas.noellesroles.roles.timekeeper.TimekeeperConstants;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperWatchMode;
 import org.agmas.noellesroles.roles.timekeeper.TimekeeperWatchState;
 import org.agmas.noellesroles.roles.myers.MyersConstants;
+import org.agmas.noellesroles.roles.frisk.FriskConstants;
+import org.agmas.noellesroles.roles.frisk.FriskForgiveBatItem;
 import org.agmas.noellesroles.roles.vecna.VecnaMarkBatItem;
 
 public class ModItems {
@@ -104,6 +106,7 @@ public class ModItems {
         // 疯魔飞锅的使用限制来自厨师疯魔状态本身，不消耗也不需要额外冷却。
         GameConstants.ITEM_COOLDOWNS.put(PSYCHO_THROWING_PAN, GameConstants.getInTicks(0, 0));
         // 厨师疯魔商店图标使用独立 3 分 45 秒冷却，方便 tooltip 显示真实剩余时间。
+        GameConstants.ITEM_COOLDOWNS.put(FORGIVE_TIME, FriskConstants.FORGIVE_TIME_COOLDOWN_TICKS);
         GameConstants.ITEM_COOLDOWNS.put(PSYCHO_COOK, CookConstants.PSYCHO_COOK_COOLDOWN_TICKS);
         GameConstants.ITEM_COOLDOWNS.put(PILL, PhysicianConstants.PILL_COOLDOWN_TICKS);
         // 静语者胶带冷却来自原 StarryExpress Muzzler 配置，现固定为 NoellesRoles 常量。
@@ -202,6 +205,7 @@ public class ModItems {
             entries.add(PSYCHO_STAFF);
             entries.add(MARKER_STAFF);
             entries.add(MARK_BAT);
+            entries.add(FORGIVE_BAT); // 宽恕时刻仅是商店按钮，不加入创造物品栏。
             entries.add(MAGIC_BARRIER);
             entries.add(PHONE);
             entries.add(DEFENSE_VIAL);
@@ -714,6 +718,9 @@ public class ModItems {
     public static final Item PSYCHO_VECNA = register(new Item(new Item.Settings().maxCount(1)), "psycho_vecna");
     // 颠倒疯魔临时授予的实物球棒，创造栏也可拿取未绑定的调试副本。
     public static final Item MARK_BAT = register(new VecnaMarkBatItem(), "mark_bat");
+    // Frisk 的球棒保留独立攻击速度，图标只作为即时购买及物品冷却的标识。
+    public static final Item FORGIVE_BAT = register(new FriskForgiveBatItem(), "forgive_bat");
+    public static final Item FORGIVE_TIME = register(new Item(new Item.Settings().maxCount(FriskConstants.MAX_STACK)), "forgive_time");
     /** 迈尔斯恶灵附身期间授予的屠刀。 */
     public static final Item BUTCHER_KNIFE = register(
             new MyersButcherKnifeItem(new Item.Settings().maxCount(1)), "butcher_knife"

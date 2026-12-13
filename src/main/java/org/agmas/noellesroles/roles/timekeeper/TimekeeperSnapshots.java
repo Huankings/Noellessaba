@@ -194,6 +194,8 @@ public final class TimekeeperSnapshots {
             component("wathe:grenade_throw_mode", PlayerGrenadeComponent.KEY),
             component("wathe:instinct", PlayerInstinctComponent.KEY),
             component("wathe:note", PlayerNoteComponent.KEY),
+            // 宽恕效果的目标、计时和坠车安全位置与通用能力冷却一起回滚。
+            component("noellesroles:frisk", org.agmas.noellesroles.roles.frisk.FriskPlayerComponent.KEY),
             component("noellesroles:ability", AbilityPlayerComponent.KEY),
             /* 悦灵召唤冷却、号数和 HUD 状态必须与悦灵实体处于同一历史帧。 */
             component("noellesroles:thief_player", ThiefPlayerComponent.KEY),
@@ -505,6 +507,7 @@ public final class TimekeeperSnapshots {
     }
 
     public static final class GlobalSnapshot {
+        final org.agmas.noellesroles.roles.frisk.FriskRewind.Frame forgiveness;
         private final long worldTime;
         private final Map<String, NbtCompound> worldComponents = new LinkedHashMap<>();
         private final Map<String, NbtCompound> participantWorldData = new LinkedHashMap<>();
@@ -518,6 +521,7 @@ public final class TimekeeperSnapshots {
         private GlobalSnapshot(@NotNull ServerWorld world) {
             RegistryWrapper.WrapperLookup registryLookup = world.getRegistryManager();
             this.worldTime = world.getTime();
+            this.forgiveness = new org.agmas.noellesroles.roles.frisk.FriskRewind.Frame(world);
 
             for (ComponentEntry entry : allWorldComponents()) {
                 this.worldComponents.put(entry.id(), captureComponent(entry.key(), world, registryLookup));
@@ -558,6 +562,7 @@ public final class TimekeeperSnapshots {
 
         private GlobalSnapshot(@NotNull GlobalSnapshot other) {
             this.worldTime = other.worldTime;
+            this.forgiveness = other.forgiveness; // 帧数据只读，可在快照副本间共享。
             this.worldStateSnapshot = new TimekeeperWorldStateSnapshot(other.worldStateSnapshot);
             copyNbtMap(other.worldComponents, this.worldComponents);
             copyNbtMap(other.participantWorldData, this.participantWorldData);
@@ -617,6 +622,7 @@ public final class TimekeeperSnapshots {
                 playerSnapshot.apply(player, syncClientState);
                 restoreParticipantPlayerData(player, registryLookup, syncClientState);
             }
+            if (syncClientState) forgiveness.restore(world, protectedPlayers);
         }
 
         private void captureParticipantWorldData(

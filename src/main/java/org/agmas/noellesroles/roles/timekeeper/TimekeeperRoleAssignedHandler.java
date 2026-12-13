@@ -18,6 +18,7 @@ public final class TimekeeperRoleAssignedHandler {
         }
 
         TimekeeperPlayerComponent.KEY.get(player).onAssigned();
-        player.giveItemStack(TimekeeperWatchItem.createStack(TimekeeperWatchState.NORMAL));
+        // 宽恕转职沿用原库存，满包时让新增开局物品落在脚下，避免无声丢失。
+        player.getInventory().offerOrDrop(TimekeeperWatchItem.createStack(TimekeeperWatchState.NORMAL));
     }
 }

@@ -77,6 +77,7 @@ public final class NoellesRolesShopBootstrap {
         registerStatic(NoellesRoleRegistry.NOISEMAKER, NoisemakerShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.CORONER, CoronerShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.COWARD, CowardShopHandler::getShopEntries);
+        registerStatic(NoellesRoleRegistry.FRISK, org.agmas.noellesroles.roles.frisk.FriskShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.COOK, CookShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.PHYSICIAN, PhysicianShopHandler::getShopEntries);
         registerStatic(NoellesRoleRegistry.WAITER, WaiterShopHandler::getShopEntries);

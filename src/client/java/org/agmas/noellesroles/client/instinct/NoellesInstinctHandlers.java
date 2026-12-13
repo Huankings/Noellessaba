@@ -77,6 +77,7 @@ public final class NoellesInstinctHandlers {
         DemonHunterInstinctHandler.register();
         JesterInstinctHandler.register();
         WinderInstinctHandler.register();
+        org.agmas.noellesroles.client.instinct.roles.frisk.FriskInstinctHandler.register();
         VecnaInstinctHandler.register();
         OutlawInstinctHandler.register();
         BartenderInstinctHandler.register();

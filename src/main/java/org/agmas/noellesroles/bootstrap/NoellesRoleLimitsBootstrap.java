@@ -33,6 +33,7 @@ public final class NoellesRoleLimitsBootstrap {
         Harpymodloader.setRoleMaximum(NoellesRoleIds.DEMON_HUNTER_ID, DemonHunterConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.WIZARD_ID, WizardConstants.RANDOM_LIMIT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.PIKACHU_ID, PikachuConstants.RANDOM_LIMIT);
+        Harpymodloader.setRoleMaximum(NoellesRoleIds.FRISK_ID, org.agmas.noellesroles.roles.frisk.FriskConstants.MAX_ROLE_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.MEDIUM_ID, org.agmas.noellesroles.roles.medium.MediumConstants.MAX_RANDOM_COUNT);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.CONDUCTOR_ID, 1);
         Harpymodloader.setRoleMaximum(NoellesRoleIds.EXECUTIONER_ID, 1);

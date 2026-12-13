@@ -40,6 +40,7 @@ public final class NoellesRolesPsychoBootstrap {
         CookPsychoHandler.init();
         JasonPsychoHandler.init();
         LichPsychoHandler.init();
+        org.agmas.noellesroles.roles.frisk.FriskPsychoHandler.init();
         VecnaPsychoHandler.init();
         MyersPsychoHandler.init();
         DemonHunterPsychoHandler.init();

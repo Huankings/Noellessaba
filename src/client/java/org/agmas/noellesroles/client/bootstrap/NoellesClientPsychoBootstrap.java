@@ -20,6 +20,7 @@ public final class NoellesClientPsychoBootstrap {
                 NoellesRolesSounds.AMBIENT_LICH,
                 LichConstants.PSYCHO_LICH_BACKGROUND_FADE_TICKS
         );
+        org.agmas.noellesroles.client.roles.frisk.FriskClient.registerMusic();
         PsychoModeClientApi.registerBackgroundAmbience(NoellesRolesSounds.AMBIENT_VECNA, 20);
         PsychoModeClientApi.registerBackgroundAmbience(NoellesRolesSounds.AMBIENT_DEMON_HUNTER, DemonHunterConstants.MUSIC_FADE_TICKS);
     }

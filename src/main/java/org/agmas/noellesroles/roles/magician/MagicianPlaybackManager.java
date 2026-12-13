@@ -487,6 +487,81 @@ public final class MagicianPlaybackManager {
         SILENT
     }
 
+    /** 宽恕转职时，普通 CCA 存档不包含的录制状态由服务端历史帧单独保存。 */
+    public static final class RewindState {
+        // 只持有不可变的录制帧与动作，不能跨时间线复用代理实体或把整段录制发到客户端。
+        private final MagicianStage stage;
+        private final int ticks, recorded, cursor;
+        private final RecordingData data;
+        private final GameProfile profile;
+        private final double startX, startY, startZ, endX, endY, endZ;
+        private final float startYaw, startPitch, endYaw, endPitch;
+
+        public RewindState(ServerPlayerEntity player) {
+            var c = MagicianPlayerComponent.KEY.get(player);
+            var active = ACTIVE_PLAYBACKS.get(player.getUuid());
+            stage = c.stage;
+            ticks = c.stageTicksRemaining;
+            recorded = c.recordedTicks;
+            cursor = active == null ? 0 : active.frameIndex;
+            profile = c.selectedTargetProfileSnapshot;
+            startX = c.recordStartX;
+            startY = c.recordStartY;
+            startZ = c.recordStartZ;
+            startYaw = c.recordStartYaw;
+            startPitch = c.recordStartPitch;
+            endX = c.recordEndX;
+            endY = c.recordEndY;
+            endZ = c.recordEndZ;
+            endYaw = c.recordEndYaw;
+            endPitch = c.recordEndPitch;
+            // 正在录制的列表会继续增长，冻结列表结构。已经播放的帧不在恢复时重放。
+            data = c.inventorySnapshot == null ? READY_RECORDINGS.get(player.getUuid())
+                    : new RecordingData(c.inventorySnapshot, List.copyOf(c.recordedFrames), List.copyOf(c.recordedActions));
+        }
+
+        public void restore(ServerPlayerEntity player) {
+            var c = MagicianPlayerComponent.KEY.get(player);
+            c.selectedTargetProfileSnapshot = profile;
+            if (data == null || stage == MagicianStage.IDLE) return;
+            c.inventorySnapshot = data.inventorySnapshot;
+            c.recordedFrames = new ArrayList<>(data.frames);
+            c.recordedActions = new ArrayList<>(data.actions);
+            c.recordedTicks = recorded;
+            c.recordStartX = startX;
+            c.recordStartY = startY;
+            c.recordStartZ = startZ;
+            c.recordStartYaw = startYaw;
+            c.recordStartPitch = startPitch;
+            c.recordEndX = endX;
+            c.recordEndY = endY;
+            c.recordEndZ = endZ;
+            c.recordEndYaw = endYaw;
+            c.recordEndPitch = endPitch;
+            c.stage = stage;
+            c.stageTicksRemaining = ticks;
+            if (c.isReadyPlayback()) READY_RECORDINGS.put(player.getUuid(), data);
+            if (c.isPlaying()) {
+                // 仅重建皮套及游标，不调用 startPlayback，避免重写开始事件或再次执行历史攻击。
+                ActivePlayback playback = data.frames.isEmpty() ? null : ActivePlayback.create(player, c, data);
+                if (playback == null || !playback.spawnVisibleEntity()) {
+                    c.finishPlaybackStage();
+                    return;
+                }
+                ACTIVE_PLAYBACKS.put(player.getUuid(), playback);
+                PLAYBACK_ENTITY_TO_OWNER.put(playback.visibleEntity.getId(), player.getUuid());
+                playback.frameIndex = playback.performedTicks = Math.min(cursor, data.durationTicks());
+                playback.remainingTicks = data.durationTicks() - playback.frameIndex;
+                playback.lastAppliedFrame = data.frames.get(Math.max(0, playback.frameIndex - 1));
+                playback.applyFrame(playback.lastAppliedFrame, false);
+                playback.lastTickedWorldTime = player.getServerWorld().getTime();
+                c.beginPlaybackLock(playback.remainingTicks);
+                c.playbackPerformedTicks = playback.performedTicks;
+            }
+            c.sync();
+        }
+    }
+
     /**
      * 录制完成后可播放的数据快照。
      *
@@ -692,8 +767,11 @@ public final class MagicianPlaybackManager {
 
             if (actions != null) {
                 for (MagicianRecordedAction action : actions) {
+                    // 宽恕可能在上一个动作的死亡回调中立即结束播放，不能让同帧剩余动作继续伤人。
+                    if (ACTIVE_PLAYBACKS.get(this.magician.getUuid()) != this) return false;
                     MagicianPlaybackActionExecutor.performAction(this.magician, this.proxyPlayer, this.visibleEntity, action, this.disguiseName);
                 }
+                if (ACTIVE_PLAYBACKS.get(this.magician.getUuid()) != this) return false;
                 syncVisibleStateFromProxy(this.proxyPlayer, this.visibleEntity);
             }
 
