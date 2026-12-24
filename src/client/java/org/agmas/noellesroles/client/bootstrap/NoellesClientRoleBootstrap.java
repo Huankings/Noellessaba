@@ -1,5 +1,9 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterTimeHud;
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMoodHud;
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
+
 import org.agmas.noellesroles.client.roles.jason.JasonBlindnessSprintHandler;
 
 import org.agmas.noellesroles.client.roles.wizard.WizardBlindnessSprintHandler;
@@ -49,6 +53,9 @@ public final class NoellesClientRoleBootstrap {
         CowardGunTargetHandler.init();
         DualPersonalityTimeHud.register();
         OutlawTimeHud.register();
+        ExploiterTimeHud.register();
+        ExploiterMoodHud.register();
+        ExploiterMusicController.register();
         DualPersonalityKeybinds.init();
         ExecutionerMoodHud.register();
         JesterMoodHud.register();

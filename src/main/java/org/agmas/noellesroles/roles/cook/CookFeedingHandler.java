@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.cook;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import dev.doctor4t.wathe.api.task.MoodTaskApi;
 import dev.doctor4t.wathe.api.visibility.TargetVisibilityApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -128,7 +130,8 @@ public final class CookFeedingHandler {
          */
         CookPlayerComponent.KEY.get(target).markAteFood();
 
-        if (completedEatTask) {
+        // 剥削期间保留投喂、透视和目标任务成绩，只暂停代办任务的金币奖励。
+        if (completedEatTask && !ExploiterEconomyHandler.suppress(cook)) {
             PlayerShopComponent.KEY.get(cook).addToBalance(CookConstants.FEED_HELP_BONUS);
         }
 

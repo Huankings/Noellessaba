@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterAbility;
+
 import org.agmas.noellesroles.roles.professor.ProfessorFeeding;
 import org.agmas.noellesroles.roles.professor.ProfessorReagent;
 import org.agmas.noellesroles.packet.role.professor.ProfessorRemoteFeedC2S;
@@ -330,6 +332,9 @@ public final class NoellesRolesPacketReceivers {
                 DetectiveAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.PHANTOM)) {
                 PhantomAbility.handle(player);
+            } else if (gameWorld.isRole(player, NoellesRoleRegistry.EXPLOITER)) {
+                // 剥削时刻由公共能力键直接发动，无需背包选人；费用和冷却由职业处理器校验。
+                ExploiterAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.WINDER)) {
                 WinderAbility.handle(player);
             } else if (gameWorld.isRole(player, NoellesRoleRegistry.MAGICIAN)) {

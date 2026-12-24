@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.reset;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterResetHandler;
+
 import org.agmas.noellesroles.roles.detective.DetectiveResetHandler;
 
 import org.agmas.noellesroles.roles.wizard.WizardResetHandler;
@@ -106,6 +108,7 @@ public final class NoellesRolesResetBootstrap {
         DemonHunterLifecycle.init();
         KillerQueenResetHandler.init();
         LicensedVillainResetHandler.init();
+        ExploiterResetHandler.init();
         MagicianResetHandler.init();
         MorphlingResetHandler.init();
         MuzzlerResetHandler.init();

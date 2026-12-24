@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import org.agmas.noellesroles.roles.professor.ProfessorEconomyHandler;
 import org.agmas.noellesroles.roles.prophet.ProphetEconomyHandler;
 import org.agmas.noellesroles.roles.wizard.WizardEconomyHandler;
@@ -131,6 +133,8 @@ public final class NoellesRolesEconomyBootstrap {
                 NoellesRoleRegistry.LICENSED_VILLAIN,
                 NoellesRoleRegistry.THE_INSANE_DAMNED_PARANOID_KILLER_OF_DOOM_DEATH_DESTRUCTION_AND_WAFFLES
         ));
+        // 复用普通金币任务白名单，避免考核给原本没有任务收入的角色新增金币来源。
+        ExploiterEconomyHandler.init(Set.copyOf(taskIncomeRoles));
         TaskCompletionApi.registerTaskIncomeProvider(
                 org.agmas.noellesroles.registry.NoellesRolesCore.id("task_income"),
                 TaskCompletionApi.DEFAULT_PRIORITY,
@@ -183,6 +187,8 @@ public final class NoellesRolesEconomyBootstrap {
         ));
 
         TaskCompletionApi.AFTER_TASK_COMPLETE.register(context -> {
+            // 时间货币由完成事件另行发放，需单独遵守剥削期间的经济限制。
+            if (ExploiterEconomyHandler.suppress(context.player())) return;
             if (context.role() == NoellesRoleRegistry.TIMEKEEPER) {
                 PlayerShopComponent.KEY.get(context.player()).addCurrencyAmount(
                         TimekeeperConstants.TIME_CURRENCY_ID,

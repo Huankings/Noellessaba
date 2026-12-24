@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.modifiers.taskmaster;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import org.agmas.noellesroles.registry.NoellesModifierRegistry;
 import org.agmas.noellesroles.registry.NoellesRolesCore;
 
@@ -38,6 +40,8 @@ public final class TaskmasterTaskIncomeHandler {
         );
 
         TaskCompletionApi.AFTER_TASK_COMPLETE.register(context -> {
+            // 该奖励直接写入账户，需要和公共任务收入一起暂停，非经济类完成效果照常执行。
+            if (ExploiterEconomyHandler.suppress(context.player())) return;
             if (!context.gameWorld().canUseKillerFeatures(context.player())) {
                 return;
             }

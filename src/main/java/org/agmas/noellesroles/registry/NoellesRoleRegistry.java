@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.registry;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterConstants;
+
 import org.agmas.noellesroles.roles.frisk.FriskConstants;
 
 import org.agmas.noellesroles.roles.professor.ProfessorConstants;
@@ -222,6 +224,8 @@ public final class NoellesRoleRegistry {
 /**
  * 独立中立：达成自己的胜利条件获胜
  */
+    //剥削者(独立中立)：发动剥削时刻，淘汰业绩未达标或排名靠后的玩家，独自存活获胜
+    public static final Role EXPLOITER = WatheRoles.registerNeutralRole(new Role(NoellesRoleIds.EXPLOITER_ID, ExploiterConstants.ROLE_COLOR, false, false, Role.MoodType.FAKE, ExploiterConstants.getMaxSprintTimeTicks(), true));
     //纵火犯(独立中立)：给所有玩家浇上油后点燃，只剩下自己的时候获得胜利
     public static final Role ARSONIST = WatheRoles.registerNeutralRole(new Role(NoellesRoleIds.ARSONIST_ID, ArsonistConstants.ROLE_COLOR, false, false, Role.MoodType.FAKE, -1, true));
     //召集者(独立中立)：召集尸体到一定次数或者全场只剩下自己的时候获胜

@@ -9,6 +9,10 @@ import net.minecraft.util.Identifier;
  * 新增死因时不需要再翻入口类里的大段初始化代码。</p>
  */
 public final class NoellesDeathReasons {
+    /** 剥削者考核未达标或末位淘汰。 */
+    public static final Identifier GOT_FIRED_DEATH_REASON = NoellesRolesCore.id("got_fired");
+    /** 最终业绩对决双方达标后，剥削者未能严格领先。 */
+    public static final Identifier FAILED_MANAGEMENT_DEATH_REASON = NoellesRolesCore.id("failed_management");
     public static final Identifier FAKE_DEATH_REASON = NoellesRolesCore.id("fake");
     public static final Identifier STALKER_EXECUTION_DEATH = NoellesRolesCore.id("stalker_execution");
     public static final Identifier DEATH_REASON_BOMB = NoellesRolesCore.id("bomb");

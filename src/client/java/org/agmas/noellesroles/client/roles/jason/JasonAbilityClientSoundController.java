@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.jason;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
+
 import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
 
 import net.minecraft.client.MinecraftClient;
@@ -29,7 +31,7 @@ public final class JasonAbilityClientSoundController {
             return;
         }
 
-        if (WizardMusicController.supersedes(client)
+        if ((WizardMusicController.supersedes(client) || ExploiterMusicController.supersedes(client))
                 && action != org.agmas.noellesroles.packet.role.jason.JasonAbilitySoundS2CPacket.Action.PLAY_JUMP_SCARE
                 && action != org.agmas.noellesroles.packet.role.jason.JasonAbilitySoundS2CPacket.Action.STOP_LOOP) return;
 
@@ -51,7 +53,8 @@ public final class JasonAbilityClientSoundController {
     }
 
     public static void tick(MinecraftClient client) {
-        if (WizardMusicController.supersedes(client)) {
+        // 仅让出音乐，原职业阶段和实际效果继续运行。
+        if (WizardMusicController.supersedes(client) || ExploiterMusicController.supersedes(client)) {
             stopLoopImmediately();
             return;
         }

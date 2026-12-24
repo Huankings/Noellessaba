@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterVictoryRule;
+
 import org.agmas.noellesroles.roles.detective.DetectiveBodyExamineHandler;
 
 import org.agmas.noellesroles.roles.professor.ProfessorResetHandler;
@@ -186,6 +188,7 @@ public final class NoellesRolesBootstrap {
         OutlawVictoryRule.init();
         ThiefVictoryRule.init();
         LicensedVillainVictoryRule.init();
+        ExploiterVictoryRule.init();
         ShadowJesterVictoryRule.init();
         KillerQueenVictoryRule.init();
         NoellesRoleLimitsBootstrap.initStaticLimits();

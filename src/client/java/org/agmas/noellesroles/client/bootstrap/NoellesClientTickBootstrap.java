@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
+
 import org.agmas.noellesroles.client.roles.wizard.WizardVisuals;
 
 import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
@@ -37,6 +39,7 @@ public final class NoellesClientTickBootstrap {
 
     private static void tick(MinecraftClient client) {
         WizardMusicController.tick(client);
+        ExploiterMusicController.tick(client);
         WizardVisuals.tick(client);
         org.agmas.noellesroles.client.roles.medium.MediumPoseClientHandler.tick(client);
         DemonHunterMuzzleEffects.tick();

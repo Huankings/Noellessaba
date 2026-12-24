@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.timekeeper;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterVictoryRule;
+
 import org.agmas.noellesroles.roles.wizard.WizardPlayerComponent;
 
 import org.agmas.noellesroles.roles.wizard.WizardMoment;
@@ -331,6 +333,15 @@ public final class TimekeeperRiftHandler {
          */
         if (alivePlayers.stream().anyMatch(player -> gameWorld.isRole(player, NoellesRoleRegistry.OUTLAW)
                 && OutlawPlayerComponent.KEY.get(player).isOutlawActive())) {
+            return true;
+        }
+
+        // 排除狭缝后仍存活的剥削者阻拦普通阵营结算；只有本轮考核未结束时才阻拦超时。
+        if (hasAliveRole(alivePlayers, gameWorld, NoellesRoleRegistry.EXPLOITER)
+                && (vanillaWinStatus == GameFunctions.WinStatus.KILLERS
+                || vanillaWinStatus == GameFunctions.WinStatus.PASSENGERS
+                || (vanillaWinStatus == GameFunctions.WinStatus.TIME
+                && ExploiterVictoryRule.delaysTimeout(alivePlayers.getFirst().getServerWorld())))) {
             return true;
         }
 

@@ -30,6 +30,8 @@ public interface NoellesRolesSounds {
     SoundEvent ITEM_BUTCHER_KNIFE_HIT_1 = REGISTRAR.create("item.butcher_knife_hit_1");
     SoundEvent ITEM_BUTCHER_KNIFE_HIT_2 = REGISTRAR.create("item.butcher_knife_hit_2");
     SoundEvent AMBIENT_RESURRECTED_OUTLAW = REGISTRAR.create("ambient.resurrected_outlaw");
+    /** 剥削时刻全场流式音乐。 */
+    SoundEvent AMBIENT_EXPLOITER = REGISTRAR.create("ambient.exploiter");
     SoundEvent AMBIENT_HOPES_AND_DREAMS = REGISTRAR.create("ambient.hopes_and_dreams");
     SoundEvent AMBIENT_WIZARD = REGISTRAR.create("ambient.wizard");
     SoundEvent AMBIENT_DEMON_HUNTER = REGISTRAR.create("ambient.demon_hunter");

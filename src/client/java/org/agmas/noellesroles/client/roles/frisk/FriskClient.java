@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.frisk;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
+
 import dev.doctor4t.ratatouille.client.util.ambience.AmbienceUtil;
 import dev.doctor4t.ratatouille.client.util.ambience.BackgroundAmbience;
 import dev.doctor4t.wathe.api.psycho.PsychoModeApi;
@@ -32,6 +34,7 @@ public final class FriskClient {
         var sound = NoellesRolesSounds.AMBIENT_HOPES_AND_DREAMS;
         AmbienceUtil.registerBackgroundAmbience(new BackgroundAmbience(sound,
                 player -> !WizardMusicController.supersedes(MinecraftClient.getInstance())
+                        && !ExploiterMusicController.supersedes(MinecraftClient.getInstance())
                         && !OutlawWorldComponent.KEY.get(player.getWorld()).hasActiveOutlaw()
                         && PsychoModeApi.shouldPlayBackgroundSound(player.getWorld(), sound),
                 FriskConstants.MUSIC_FADE_TICKS));

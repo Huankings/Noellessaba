@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.waiter;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import org.agmas.noellesroles.registry.NoellesEventIds;
 import org.agmas.noellesroles.registry.NoellesRoleRegistry;
 import org.agmas.noellesroles.roles.muzzler.MuzzlerConsumeHandler;
@@ -222,8 +224,10 @@ public final class WaiterInteractionHandler {
             blind(target);
         }
 
-        // 帮别人完成任务时，目标收入被 suppress，服务员本人一次性拿 60。
-        PlayerShopComponent.KEY.get(waiter).addToBalance(WaiterConstants.SERVE_OTHER_INCOME);
+        // 代办报酬独立于 Wathe 默认任务收入；考核期间仍能递送物品和帮助目标计分。
+        if (!ExploiterEconomyHandler.suppress(waiter)) {
+            PlayerShopComponent.KEY.get(waiter).addToBalance(WaiterConstants.SERVE_OTHER_INCOME);
+        }
         decrementServedStack(waiter, hand);
         sendServeSuccess(waiter, target, replaySnapshot.getName());
         recordServe(waiter, target, replaySnapshot, serviceType);

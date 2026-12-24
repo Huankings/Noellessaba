@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.roles.licensed_villain;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
+
 import org.agmas.noellesroles.client.roles.wizard.WizardMusicController;
 
 import net.minecraft.client.MinecraftClient;
@@ -21,7 +23,8 @@ public final class LicensedVillainMusicController {
     }
 
     public static void tick(MinecraftClient client) {
-        if (WizardMusicController.supersedes(client)) {
+        // 仅让出音乐，原职业阶段和实际效果继续运行。
+        if (WizardMusicController.supersedes(client) || ExploiterMusicController.supersedes(client)) {
             reset(client);
             return;
         }

@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.bootstrap;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
+
 import org.agmas.noellesroles.client.roles.wizard.WizardInputRules;
 
 import org.agmas.noellesroles.client.roles.wizard.WizardVisuals;
@@ -44,6 +46,7 @@ public final class NoellesClientResetHandler {
 
     public static void reset() {
         WizardMusicController.reset(MinecraftClient.getInstance());
+        ExploiterMusicController.reset(MinecraftClient.getInstance());
         WizardVisuals.reset();
         WizardInputRules.reset();
         DemonHunterMuzzleEffects.reset();

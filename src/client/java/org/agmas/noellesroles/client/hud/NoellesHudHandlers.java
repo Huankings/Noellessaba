@@ -1,5 +1,8 @@
 package org.agmas.noellesroles.client.hud;
 
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterStatusHud;
+import org.agmas.noellesroles.client.roles.exploiter.ExploiterTaskHud;
+
 import org.agmas.noellesroles.client.hud.modifiers.dual_personality.DualPersonalityPartnerHud;
 import org.agmas.noellesroles.client.hud.modifiers.lovers.LoversPartnerHud;
 import org.agmas.noellesroles.client.roles.angel.AngelStatusHud;
@@ -63,6 +66,8 @@ public final class NoellesHudHandlers {
 
     public static void register() {
         MuzzlerStatusHud.register();
+        ExploiterStatusHud.register();
+        ExploiterTaskHud.register();
         org.agmas.noellesroles.client.roles.frisk.FriskStatusHud.register();
         MediumStatusHud.register();
         CommonerRevivalHud.register();

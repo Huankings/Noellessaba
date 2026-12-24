@@ -113,6 +113,14 @@
       }
     ]
   },
+  "ambient.exploiter": {
+    "sounds": [
+      {
+        "name": "noellesroles:ambient/exploiter",
+        "stream": true
+      }
+    ]
+  },
   "ambient.resurrected_outlaw": {
     "sounds": [
       {

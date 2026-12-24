@@ -36,6 +36,7 @@ public final class NoellesRolesPsychoBootstrap {
         BountyHunterPsychoHandler.init();
         MuzzlerPsychoHandler.init();
         RemembererPsychoShieldHandler.init();
+        org.agmas.noellesroles.roles.exploiter.ExploiterPsychoHandler.init();
         SpringTrapPsychoHandler.init();
         CookPsychoHandler.init();
         JasonPsychoHandler.init();

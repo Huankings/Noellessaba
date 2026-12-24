@@ -1,5 +1,7 @@
 package org.agmas.noellesroles;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterWorldComponent;
+
 import org.agmas.noellesroles.roles.professor.ProfessorCooldownComponent;
 import org.agmas.noellesroles.roles.professor.ProfessorEffectComponent;
 import org.agmas.noellesroles.roles.wizard.WizardWorldComponent;
@@ -216,6 +218,7 @@ public class NoellesRolesComponents implements EntityComponentInitializer, World
         worldComponentFactoryRegistry.register(OutlawWorldComponent.KEY, OutlawWorldComponent::new);
         /* 执照恶棍时刻需要向所有客户端同步音乐状态，并随世界时间线一起保存。 */
         worldComponentFactoryRegistry.register(LicensedVillainMomentWorldComponent.KEY, LicensedVillainMomentWorldComponent::new);
+        worldComponentFactoryRegistry.register(ExploiterWorldComponent.KEY, ExploiterWorldComponent::new);
         /* 杀手皇后的标记、招募和疯魔暂停均为整局共享关系。 */
         worldComponentFactoryRegistry.register(KillerQueenWorldComponent.KEY, KillerQueenWorldComponent::new);
     }

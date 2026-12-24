@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.client.instinct;
 
+import org.agmas.noellesroles.client.instinct.roles.exploiter.ExploiterInstinctHandler;
+
 import org.agmas.noellesroles.client.instinct.roles.professor.ProfessorInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.wizard.WizardInstinctHandler;
 import org.agmas.noellesroles.client.instinct.roles.pikachu.PikachuInstinctHandler;
@@ -106,6 +108,7 @@ public final class NoellesInstinctHandlers {
         InitiateInstinctHandler.register();
         ThiefInstinctHandler.register();
         LicensedVillainInstinctHandler.register();
+        ExploiterInstinctHandler.register();
         ShadowJesterInstinctHandler.register();
         AllergicInstinctHandler.register();
         LoversInstinctHandler.register();

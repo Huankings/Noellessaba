@@ -40,6 +40,7 @@ public final class NoellesNeutralRoleCategories {
         ));
         registerRoles("independent_neutral", NeutralRoleCategories.INDEPENDENT_NEUTRAL_ID, List.of(
                 NoellesRoleRegistry.ARSONIST,
+                NoellesRoleRegistry.EXPLOITER,
                 NoellesRoleRegistry.CONVENER,
                 NoellesRoleRegistry.THIEF,
                 NoellesRoleRegistry.LICENSED_VILLAIN,

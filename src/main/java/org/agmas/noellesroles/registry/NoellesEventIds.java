@@ -9,6 +9,10 @@ import net.minecraft.util.Identifier;
  * 拆出来后，记录事件的业务代码和注册 formatter 的代码可以共享同一份定义。</p>
  */
 public final class NoellesEventIds {
+    /** 剥削时刻首次发动、真正结束、每次任务成绩快照。 */
+    public static final Identifier EXPLOITER_MOMENT_STARTED_EVENT = NoellesRolesCore.id("exploiter_moment_started");
+    public static final Identifier EXPLOITER_MOMENT_ENDED_EVENT = NoellesRolesCore.id("exploiter_moment_ended");
+    public static final Identifier EXPLOITER_TASK_COMPLETED_EVENT = NoellesRolesCore.id("exploiter_task_completed");
     // 宽恕目标只写 UUID，显示名和职业颜色交给 Wathe 回放时间线。
     public static final Identifier FRISK_APPLIED = NoellesRolesCore.id("frisk_forgiveness_applied");
     public static final Identifier FRISK_ENDED = NoellesRolesCore.id("frisk_forgiveness_ended");

@@ -35,6 +35,9 @@ public final class ProfessorPowerHandler {
     }
 
     private static void capture(DeathContext context) {
+        // 每轮考核每人只请求一次伤害，护盾挡下后即使发动者服用力量试剂也不能补第二次。
+        if (org.agmas.noellesroles.registry.NoellesDeathReasons.GOT_FIRED_DEATH_REASON.equals(context.deathReason())
+                || org.agmas.noellesroles.registry.NoellesDeathReasons.FAILED_MANAGEMENT_DEATH_REASON.equals(context.deathReason())) return;
         var attacker = context.serverKiller();
         var victim = context.serverVictim();
         if (Boolean.TRUE.equals(FOLLOW_UP.get()) || attacker == null || victim == null || victim == attacker

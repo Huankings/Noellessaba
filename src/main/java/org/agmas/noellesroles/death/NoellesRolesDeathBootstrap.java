@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.death;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterDeathHandler;
+
 import org.agmas.noellesroles.roles.detective.DetectiveDeathHandler;
 
 import org.agmas.noellesroles.roles.bartender.BartenderPlayerComponent;
@@ -135,6 +137,7 @@ public final class NoellesRolesDeathBootstrap {
         MagicianPlaybackDeathHandler.init();
         JasonDeathHandler.init();
         LicensedVillainDeathHandler.init();
+        ExploiterDeathHandler.init();
         ShadowJesterDeathHandler.init();
         VecnaDeathHandler.init();
         OutlawDeathHandler.init();

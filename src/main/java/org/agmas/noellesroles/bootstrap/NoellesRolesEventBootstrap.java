@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterMomentManager;
+
 import org.agmas.noellesroles.registry.NoellesRoleIds;
 import dev.doctor4t.wathe.api.event.AllowPlayerPunching;
 import dev.doctor4t.wathe.api.event.CanSeePoison;
@@ -97,6 +99,8 @@ public final class NoellesRolesEventBootstrap {
                  */
                 TimekeeperRiftHandler.tickActiveRifts(world);
                 OutlawManager.tickWorld(world);
+                // 先处理亡命复活和让位，再推进剥削考核。
+                ExploiterMomentManager.tickWorld(world);
                 ShadowJesterManager.tickWorld(world);
                 /* 先让影子小丑完成阶段重算，再判断低优先级的执照恶棍时刻是否可以进入。 */
                 LicensedVillainMomentManager.tickWorld(world);

@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.wizard;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import dev.doctor4t.wathe.api.PlayerParticipationApi;
 import dev.doctor4t.wathe.api.economy.EconomyApi;
 import dev.doctor4t.wathe.api.task.TaskCompletionApi;
@@ -21,6 +23,8 @@ public final class WizardEconomyHandler {
                 context -> context.role() == NoellesRoleRegistry.WIZARD
                         ? TaskCompletionApi.TaskIncomeDecision.SUPPRESS_DEFAULT_INCOME : TaskCompletionApi.TaskIncomeDecision.PASS);
         TaskCompletionApi.AFTER_TASK_COMPLETE.register(context -> {
+            // 该奖励直接写入账户，需要和公共任务收入一起暂停，非经济类完成效果照常执行。
+            if (ExploiterEconomyHandler.suppress(context.player())) return;
             var player = context.player();
             if (context.role() == NoellesRoleRegistry.WIZARD && WizardSpells.canUse(player)
                     && PlayerParticipationApi.canUseShop(player) && !WizardSpells.isDebug(player)) {

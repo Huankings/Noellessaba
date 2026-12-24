@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.shadow_jester;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterMoodTaskHandler;
+
 import dev.doctor4t.wathe.api.task.MoodTaskApi;
 import dev.doctor4t.wathe.api.task.TaskCompletionApi;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
@@ -68,11 +70,13 @@ public final class ShadowJesterTaskHandler {
 
             int completed = component.incrementCompletedTasks(player.getUuid());
             if (completed >= ShadowJesterConstants.REQUIRED_COMPLETED_TASKS) {
-                /*
-                 * 做满 4 个后立即清掉剩余任务，避免玩家进入第二阶段后任务 HUD 继续占用目标。
-                 * 这条清理也会在第一/第二阶段同伴死亡转狂信者时复用。
-                 */
-                clearAllTasks(player);
+                // 通常进入第二阶段就清空任务。考核期间还需要继续冲排名，只清小丑的补发记录，
+                // 保留已经派发的任务，避免第四个任务完成时把第五个即将完成的任务一并删掉。
+                if (ExploiterMoodTaskHandler.managed(player)) {
+                    clearTaskBookkeepingOutsideTaskPhase(player, component);
+                } else {
+                    clearAllTasks(player);
+                }
                 ShadowJesterManager.enterPhaseTwo(player);
                 return;
             }
@@ -101,6 +105,8 @@ public final class ShadowJesterTaskHandler {
     }
 
     public static void tickTaskRefill(ServerPlayerEntity player, ShadowJesterComponent component) {
+        // 剥削考核时沿用统一补发节奏；保留小丑自己的阶段进度及下一次补发冷却。
+        if (ExploiterMoodTaskHandler.managed(player)) return;
         if (!component.contains(player.getUuid())) {
             return;
         }

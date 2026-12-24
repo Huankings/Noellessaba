@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterMoodTaskHandler;
+
 import org.agmas.noellesroles.roles.spiritualist.SpiritualistMoodTaskHandler;
 import org.agmas.noellesroles.roles.shadow_jester.ShadowJesterTaskHandler;
 import org.agmas.noellesroles.roles.outlaw.OutlawMoodTaskHandler;
@@ -29,5 +31,6 @@ public final class NoellesRolesMoodTaskBootstrap {
         SpiritualistMoodTaskHandler.init();
         ShadowJesterTaskHandler.init();
         OutlawMoodTaskHandler.init();
+        ExploiterMoodTaskHandler.init();
     }
 }

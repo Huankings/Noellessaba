@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.bartender;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import dev.doctor4t.wathe.api.task.MoodTaskApi;
 import dev.doctor4t.wathe.api.tray.TrayEffectRegistry;
 import dev.doctor4t.wathe.api.tray.TrayEffectReplayInfo;
@@ -93,7 +95,8 @@ public final class BartenderFeedingHandler {
         boolean completedTask = MoodTaskApi.completeTask(target, COCKTAIL.task(), true).success();
         WaiterDeliveryEffects.applyDeliveredStackEffects(target, drink, COCKTAIL);
         BartenderPlayerComponent.KEY.get(target).startGlow();
-        if (completedTask) {
+        // 调酒师的代办收入绕过了默认任务收入，需要在此处单独过滤。
+        if (completedTask && !ExploiterEconomyHandler.suppress(bartender)) {
             PlayerShopComponent.KEY.get(bartender).addToBalance(BartenderConstants.FEED_TASK_BONUS_COINS);
         }
 

@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.bootstrap;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterReplay;
+
 import org.agmas.noellesroles.roles.professor.ProfessorReplay;
 import org.agmas.noellesroles.roles.wizard.WizardReplay;
 import org.agmas.noellesroles.roles.pikachu.PikachuReplay;
@@ -69,6 +71,7 @@ public final class NoellesRolesReplayBootstrap {
         ReplayRegistry.registerItemHitFormatter(net.minecraft.registry.Registries.ITEM.getId(ModItems.BLOWGUN), NoellesRolesReplayFormatters::formatBlowgunHit);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.MYERS_DOOR_BROKEN_EVENT, NoellesRolesReplayFormatters::formatMyersDoorBroken);
         DemonHunterReplay.init();
+        ExploiterReplay.register();
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.KILLER_QUEEN_ACID_MARK_EVENT, NoellesRolesReplayFormatters::formatKillerQueenAcidMark);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.KILLER_QUEEN_SPEED_START_EVENT, NoellesRolesReplayFormatters::formatKillerQueenSpeedStart);
         ReplayRegistry.registerGlobalEventFormatter(NoellesEventIds.KILLER_QUEEN_SPEED_END_EVENT, NoellesRolesReplayFormatters::formatKillerQueenSpeedEnd);

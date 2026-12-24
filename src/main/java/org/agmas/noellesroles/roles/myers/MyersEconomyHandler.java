@@ -1,5 +1,7 @@
 package org.agmas.noellesroles.roles.myers;
 
+import org.agmas.noellesroles.roles.exploiter.ExploiterEconomyHandler;
+
 import dev.doctor4t.wathe.api.task.TaskCompletionApi;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
@@ -19,6 +21,8 @@ public final class MyersEconomyHandler {
         if (initialized) return;
         initialized = true;
         TaskCompletionApi.AFTER_TASK_COMPLETE.register(context -> {
+            // 该奖励直接写入账户，需要和公共任务收入一起暂停，非经济类完成效果照常执行。
+            if (ExploiterEconomyHandler.suppress(context.player())) return;
             if (!(context.player() instanceof ServerPlayerEntity player)
                     || GameWorldComponent.KEY.get(player.getWorld()).getRole(player) != NoellesRoleRegistry.MYERS
                     || !GameFunctions.isPlayerAliveAndSurvival(player)) {
