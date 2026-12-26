@@ -208,10 +208,10 @@ public final class NoellesRolesEventBootstrap {
         }
 
         /*
-         * Harpy 的 disabled / disabledModifiers 是持久配置，必须先 load 再追加。
-         * 这里用“有变更才 save”的方式，避免每次启动都无意义重写用户配置文件。
+         * fabric.mod.json 强依赖 Harpy。Harpymodloader.onInitialize 已在本入口之前加载配置，
+         * 直接在同一实例追加默认禁用项，避免启动时再次解析 JSON5 并覆盖先注册扩展的内存修改。
+         * 仅有新增项才保存。局内每轮重新读取磁盘仍由 ModdedMurderGameMode.initializeGame 负责。
          */
-        HarpyModLoaderConfig.HANDLER.load();
         boolean changed = false;
 
         if (disableShitpostRoles) {
