@@ -289,6 +289,8 @@ NoellesRoles 里的疯魔相关改动必须按职业拆分，不要把所有规�
 - 判断状态用 `PsychoModeApi.isActive(...)`、`getRemainingTicks(...)`、`getArmour(...)`；只有 `TimekeeperSnapshots` 这种组件快照白名单才应直接引用 Wathe 的 CCA key。
 - 疯魔护盾的穿透/强制抵挡用 `PsychoModeApi.registerShieldRule(...)`，不要再 mixin `PlayerPsychoComponent#getArmour()`。
 - 静音或自定义音乐用 profile 的 `hitSound(null)`、`backgroundSound(sound, false/true)`；客户端新增音乐时再调用 `PsychoModeClientApi.registerBackgroundAmbience(...)`。
+- 普通疯魔由 `NoellesClientPsychoBootstrap` 统一登记。只有需要独立让位条件的循环音才参照 `FriskClient.registerMusic`，使用 `dev.doctor4t.wathe.api.client.sound.BackgroundAmbienceApi.register(sound, condition, fadeTicks)`。条件只读当前世界同步状态，显式检查优先曲与活跃 profile。同曲不要走两个入口，也不要直接构造 Ratatouille 的 `BackgroundAmbience`。
+- 首次进世界短促叠音的已知原因是 Ratatouille 1.4.3 在实例为空时跳过条件。先核对编译用 `libs` 和副本的 Wathe 非 sources JAR 哈希。每组冷启动用新 JVM，在进世界前监听声音 ID，验证加载及前 100 个可操作 tick 内没有不符合条件的请求。再测激活、多人同曲、Wizard / Exploiter 压制和亡命对 Frisk 的让位。不要以全局静音或削减职业音量掩盖误播。
 - 疯魔皮肤采用“profile 默认皮肤 + 客户端 visual provider 按优先级覆盖”。职业需要特殊皮肤时，先在 profile 给默认值；临时状态覆盖再放客户端 provider。
 - 疯魔 Mood 显示采用 Wathe `MoodHudApi.registerPsychoStyle(...)`。职业要自定义完整/破损图标、跑马文本、文本颜色或倒计时条颜色时返回自己的 `PsychoMoodHudStyle`；Wathe 会按当前护盾是否大于 0 切换 body / hitBody，0 护盾 profile 从启动开始就应显示破损态。颜色 provider 可返回 `0xRRGGBB` 或 `0xAARRGGBB`。
 - 已被 Wathe API 覆盖的 mixin 不要重新加回：Jester 触发疯魔、BountyHunter 锁槽/防丢弃、Muzzler 静音、Rememberer 狙击穿盾都应走各职业 handler。

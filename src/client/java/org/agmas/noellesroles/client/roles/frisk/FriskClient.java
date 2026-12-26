@@ -2,8 +2,7 @@ package org.agmas.noellesroles.client.roles.frisk;
 
 import org.agmas.noellesroles.client.roles.exploiter.ExploiterMusicController;
 
-import dev.doctor4t.ratatouille.client.util.ambience.AmbienceUtil;
-import dev.doctor4t.ratatouille.client.util.ambience.BackgroundAmbience;
+import dev.doctor4t.wathe.api.client.sound.BackgroundAmbienceApi;
 import dev.doctor4t.wathe.api.psycho.PsychoModeApi;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
@@ -32,12 +31,13 @@ public final class FriskClient {
         // Wathe 全局背景压制会同时静音其他疯魔。这里单独给宽恕曲加亡命优先条件，
         // 仍由 Wathe 扫描活跃 profile，并使用同一套环境音乐渐变，多个 Frisk 也只开一条音轨。
         var sound = NoellesRolesSounds.AMBIENT_HOPES_AND_DREAMS;
-        AmbienceUtil.registerBackgroundAmbience(new BackgroundAmbience(sound,
+        // 宽恕曲有独立的让位条件，走 Wathe 通用环境音入口，首次进世界也必须在创建声源前逐项判断。
+        BackgroundAmbienceApi.register(sound,
                 player -> !WizardMusicController.supersedes(MinecraftClient.getInstance())
                         && !ExploiterMusicController.supersedes(MinecraftClient.getInstance())
                         && !OutlawWorldComponent.KEY.get(player.getWorld()).hasActiveOutlaw()
                         && PsychoModeApi.shouldPlayBackgroundSound(player.getWorld(), sound),
-                FriskConstants.MUSIC_FADE_TICKS));
+                FriskConstants.MUSIC_FADE_TICKS);
     }
 
     public static void reset() { roster = List.of(); }

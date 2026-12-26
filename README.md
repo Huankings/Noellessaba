@@ -1186,6 +1186,14 @@ NoellesRoles 的职业输入限制已统一迁移到 Wathe `ClientInputApi`。�
 - `ProfessorPowerHandler` 使用 `PlayerStaminaApi.registerConsumptionMultiplier(...)` 修正 `SPRINT` 与 `WALK`。其他扩展可独立注册倍率，Wathe 保留免耗顺序和移动 tick 的低频体力同步。
 - 可消耗护盾用 `DeathApi.markShieldAbsorbed(victim)` 上报已挡伤，供强化在同一次伤害上追加一段。判定点在伤害触发时，投掷或下毒的时间不会提前锁定强化状态。
 
+## 职业背景音乐与首次进世界
+
+Ratatouille 1.4.3 在第一次创建循环实例时会跳过播放条件。未开局时也可能听到巫妖等多条音乐短暂叠播，退出重进后又消失。Wathe 在创建声源前补上了条件检查，使用新版 NoellesRoles 时须同步更新 Wathe。
+
+- 普通职业在 profile 中配置 `backgroundSound(sound, true)`，由 [NoellesClientPsychoBootstrap](src/client/java/org/agmas/noellesroles/client/bootstrap/NoellesClientPsychoBootstrap.java) 调用 `PsychoModeClientApi.registerBackgroundAmbience`。Spring Trap、Jason、巫妖、Vecna 和 Demon Hunter 共用此路径。
+- [FriskClient.registerMusic](src/client/java/org/agmas/noellesroles/client/roles/frisk/FriskClient.java) 通过 Wathe 的 `BackgroundAmbienceApi.register` 单独注册宽恕曲。它先检查 Wizard、Exploiter 和亡命状态，再匹配活跃的宽恕 profile。让位只影响音乐，宽恕效果继续。不要再在普通疯魔入口重复登记这条曲子。
+- 验证时需完全重启客户端，首次进入无疯魔的存档和服务器，确认没有上述六条音乐的播放请求。随后触发对应 profile，检查多人同曲只播一次、优先曲结束后仍生效的音乐可恢复。
+
 ## Frisk 与宽恕球棒
 
 平民 `noellesroles:frisk` 每个任务获得 50 金币，另有 Wathe 被动收入。开局 30 秒后可在背包选中另一名参赛者。标记持续 15 秒，成功冷却 60 秒，选中死亡、狭缝或离线玩家冷却 30 秒。标记仅对施法者可见。被标记者第一次对 Frisk 发起致死请求时，Frisk 免死，标记消耗，攻击者收到提示。坠车沿用 Wathe 最后攻击者归因，魔术师皮套归给本人。
